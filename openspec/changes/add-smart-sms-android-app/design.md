@@ -58,16 +58,18 @@ SMS_DELIVER broadcast ─► SmsDeliverReceiver (Kotlin)
 
 ### D6. Categorization — open source, on device
 - Stage 1 rules (fast, explainable): saved contact → Personal; OTP detected → OTP; India TRAI DLT header suffix (`-S` service, `-T` transactional, `-P` promotional, `-G` government) and bank/wallet sender list → Transactions/Updates/Promotions; user override table wins over everything.
-- Stage 2 model: **MediaPipe Tasks Text Classifier** (`com.google.mediapipe:tasks-text`, Apache-2.0) running a bundled average-word-embedding/MobileBERT-lite `.tflite` trained with **MediaPipe Model Maker** on open SMS datasets (UCI SMS Spam Collection + a labeled transactional/promotional set). Used when rules are not decisive. Model ~1–5 MB in `assets/`.
+- Stage 2 model: **MediaPipe Tasks Text Classifier** (`com.google.mediapipe:tasks-text`, Apache-2.0) running a bundled average-word-embedding/MobileBERT-lite `.tflite` trained with **MediaPipe Model Maker** on an in-repo synthetic labeled SMS corpus (`ml/data/`, generated from templates covering Indian and global bank, OTP, promotional, update, spam and personal messages); retrain later with real consented data without spec change. Used when rules are not decisive. Model ~1–5 MB in `assets/`.
 - Backfill via `WorkManager` (no network constraint, charging not required, batches of 500) with progress events to JS.
 - Alternative: ML Kit (closed source, collects usage metrics through Play services). Rejected for openness and privacy.
 - Alternative: on-device LLM (Gemma via MediaPipe LLM). Rejected: 1+ GB model, latency, battery.
 
 ### D7. Smart reply
-- Bundled open-source **TensorFlow Lite smart reply** model (Apache-2.0, TF Lite examples) via `org.tensorflow:tensorflow-lite`, wrapped in `SmartReplyModule`.
-- Guard rails in Kotlin: only for Personal threads with numeric senders; drop suggestions containing profanity/blocklist; cap at 3; dedupe.
+- On-device **intent classifier + curated templates**: a second small MediaPipe Tasks Text Classifier model (same Apache-2.0 runtime as D6, ~1 MB average-word-embedding) predicts the intent of the latest incoming message (yes/no question, time question, location question, greeting, thanks, apology, congrats, call request, ack-needed, other). Each intent maps to 3 curated replies in `smart-reply/templates`.
+- A deterministic keyword intent detector runs first and is the fallback if the model is missing, so suggestions never depend on the model file.
+- Guard rails in Kotlin: only for Personal threads with numeric senders; cap at 3; dedupe; English templates first (extendable per locale).
 - Context chips (e.g. "Copy code") are rule-based and computed in JS from message metadata.
 - Notification: `RemoteInput.setChoices()` with the same suggestions; `setAllowGeneratedReplies(false)` to avoid duplicating system-generated ones.
+- Alternative: TensorFlow Lite 2017 smart-reply model. Rejected: needs custom C++ ops (NDK build), English-only, model host not reachable from the build environment.
 - Alternative: ML Kit Smart Reply. Rejected (closed source, telemetry).
 
 ### D8. Native theming
@@ -94,8 +96,8 @@ SMS_DELIVER broadcast ─► SmsDeliverReceiver (Kotlin)
 - [Clipboard auto-clear cannot verify contents when the app is backgrounded on Android 10+] → only clear when we can confirm the clip is ours; otherwise leave it. Sensitive flag still masks previews.
 - [OxygenOS aggressive battery management may delay receivers] → SMS_DELIVER to the default SMS app is exempt-class broadcast; still verify on real device and prompt "Allow background activity" only if delays are observed.
 - [OxygenOS has its own OTP features (e.g. OTP protection) that may conflict] → test on real device; app never assumes it is the only OTP surface.
-- [Small classifier accuracy on Indian promotional SMS] → rules stage handles DLT headers; user corrections persist; model can be retrained later without spec change.
-- [TFLite smart-reply model is old/English-only] → limit to English heuristically; swap model later behind the same module.
+- [Synthetic training data may not match real SMS] → rules stage handles DLT headers; user corrections persist; model can be retrained later without spec change.
+- [Template replies feel generic] → curated per-intent sets, rotate by context; model can be swapped later behind the same module.
 - [Default SMS role is a big ask; users may decline] → clear limited mode and easy role handback (spec `sms-messaging`).
 - [Debug builds need INTERNET for Metro] → enforced only for release variant; CI checks release manifest.
 

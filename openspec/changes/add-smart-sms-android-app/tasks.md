@@ -64,7 +64,7 @@
 ## 8. Categorization (sms-categorization)
 
 - [ ] 8.1 Implement rule stage (contact → Personal, OTP, DLT header suffixes -S/-T/-P/-G, bank/wallet sender list, user override); verify unit tests per rule
-- [ ] 8.2 Train text classifier with MediaPipe Model Maker on open SMS datasets (`ml/train_classifier.py`, documented), export `.tflite` ≤5 MB into `assets/`; verify held-out accuracy reported in `ml/README.md`
+- [ ] 8.2 Generate synthetic labeled SMS corpus (`ml/data/`) and train text classifier with MediaPipe Model Maker (`ml/train_classifier.py`, documented), export `.tflite` ≤5 MB into `assets/`; verify held-out accuracy reported in `ml/README.md`
 - [ ] 8.3 Integrate MediaPipe Tasks Text classifier in `Categorizer` behind rules; verify unit/instrumentation tests and <200 ms per message on AVD benchmark
 - [ ] 8.4 Implement WorkManager backfill for existing messages with progress events; verify 10,000 seeded messages classify while the All tab stays responsive
 - [ ] 8.5 Build category tabs/chips with "All" default and per-category unread counts; verify Maestro flow launches on All and filters correctly
@@ -73,7 +73,7 @@
 
 ## 9. Smart reply (smart-reply)
 
-- [ ] 9.1 Integrate TFLite smart-reply model in `SmartReplyModule` with guard rails (Personal + numeric sender, blocklist, max 3, dedupe); verify unit tests and <300 ms latency benchmark
+- [ ] 9.1 Implement `SmartReplyModule`: keyword intent detector + MediaPipe intent model (trained via `ml/train_intent.py` on synthetic data) + curated templates, guard rails (Personal + numeric sender, max 3, dedupe); verify unit tests and <300 ms latency benchmark
 - [ ] 9.2 Show suggestion chips above compose; tap fills compose without sending; "Copy code" chip for OTP threads; verify Jest + Maestro flows
 - [ ] 9.3 Add RemoteInput reply with suggestion choices to Personal notifications and send on tap; verify on AVD reply from notification updates the thread
 - [ ] 9.4 Add smart reply on/off setting; verify chips and notification choices disappear when off
