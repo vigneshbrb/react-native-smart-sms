@@ -85,7 +85,22 @@ android {
         versionCode 1
         versionName "1.0"
     }
+    // Upload key for Google Play (Play App Signing holds the app signing key).
+    // Reads android/keystore.properties (gitignored):
+    //   storeFile=../../smartsms-upload.jks  storePassword=...  keyAlias=upload  keyPassword=...
+    def ksFile = rootProject.file("keystore.properties")
+    def ks = new Properties()
+    if (ksFile.exists()) ksFile.withInputStream { ks.load(it) }
+
     signingConfigs {
+        if (ksFile.exists()) {
+            upload {
+                storeFile file(ks["storeFile"])
+                storePassword ks["storePassword"]
+                keyAlias ks["keyAlias"]
+                keyPassword ks["keyPassword"]
+            }
+        }
         debug {
             storeFile file('debug.keystore')
             storePassword 'android'
@@ -107,9 +122,8 @@ android {
             signingConfig signingConfigs.debug
         }
         release {
-            // Caution! In production, you need to generate your own keystore file.
-            // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
+            // Without keystore.properties the release build is unsigned-for-Play (debug key, local testing only).
+            signingConfig ksFile.exists() ? signingConfigs.upload : signingConfigs.debug
             minifyEnabled enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }
