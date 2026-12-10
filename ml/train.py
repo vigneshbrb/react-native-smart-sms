@@ -9,6 +9,7 @@ exports a small .tflite with metadata that MediaPipe Tasks TextClassifier loads 
 Needs Python 3.11 with: mediapipe-model-maker==0.2.1.4 mediapipe==0.10.21 "setuptools<70"
 """
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -32,7 +33,7 @@ def main(csv_path: str, name: str) -> None:
     work = Path(tempfile.mkdtemp())
     options = text_classifier.TextClassifierOptions(
         supported_model=text_classifier.SupportedModels.AVERAGE_WORD_EMBEDDING_CLASSIFIER,
-        hparams=text_classifier.AverageWordEmbeddingHParams(epochs=15, batch_size=32, learning_rate=0.01, shuffle=True, export_dir=str(work)),
+        hparams=text_classifier.AverageWordEmbeddingHParams(epochs=int(os.environ.get("EPOCHS", "15")), batch_size=32, learning_rate=0.01, shuffle=True, export_dir=str(work)),
         model_options=text_classifier.AverageWordEmbeddingModelOptions(seq_len=48, wordvec_dim=16, vocab_size=6000),
     )
     model = text_classifier.TextClassifier.create(train, val, options)

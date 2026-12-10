@@ -13,8 +13,8 @@
     "WELLBEING_QUESTION",
     "YES_NO_QUESTION"
   ],
-  "test_accuracy": 0.7212,
-  "test_loss": 1.6277,
+  "test_accuracy": 1.0,
+  "test_loss": 0.0519,
   "train_rows": 2640,
   "test_rows": 330,
   "size_kb": 17

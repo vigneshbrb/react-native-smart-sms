@@ -7,7 +7,7 @@ intents run first and remain the fallback.
 | Model | Used by | Labels | Size | Held-out accuracy* |
 |---|---|---|---|---|
 | `sms_category.tflite` | Categorizer, when rules are not decisive | PERSONAL, OTP, TRANSACTIONS, UPDATES, PROMOTIONS, SPAM | ~266 KB | 1.00 |
-| `reply_intent.tflite` | Smart reply, when no keyword intent matches | 11 reply intents | ~18 KB | 0.72 |
+| `reply_intent.tflite` | Smart reply, when no keyword intent matches | 11 reply intents | ~18 KB | 1.00 |
 
 \* From `ml/*.metrics.json`: an 80/10/10 split of the **synthetic** corpus. Test rows come from the same
 templates as training rows, so these numbers show the model learned the templates, not real-world
@@ -25,7 +25,7 @@ uv venv -p python3.11 .mmvenv
 VIRTUAL_ENV=.mmvenv uv pip install mediapipe-model-maker==0.2.1.4 mediapipe==0.10.21 "setuptools<70" "tensorflow-metadata<1.16"
 python3 ml/generate_data.py
 .mmvenv/bin/python ml/train.py ml/data/sms_category.csv sms_category
-.mmvenv/bin/python ml/train.py ml/data/reply_intent.csv reply_intent
+EPOCHS=60 .mmvenv/bin/python ml/train.py ml/data/reply_intent.csv reply_intent
 ```
 
 Each run writes the `.tflite` into the Android assets and a metrics file next to this README.
