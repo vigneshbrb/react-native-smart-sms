@@ -13,8 +13,8 @@ Stock SMS apps bury OTPs inside notifications, mix promotions with personal and 
 - OTP in keyboard suggestions as soon as it arrives:
   - Default: OTP copied to clipboard flagged sensitive, so Gboard and other keyboards show it as a suggestion chip. Auto-cleared after 60 s.
   - Opt-in: Android Autofill service with inline suggestions in the keyboard strip (Android 11+).
-- Automatic category segregation via an open-source on-device classifier (MediaPipe Text Classifier, Apache-2.0) plus a rule engine. Category tabs, with **All** as the default.
-- On-device smart reply suggestions (open-source TensorFlow Lite smart-reply model) plus context chips (for example "Copy code" on OTP threads).
+- Automatic category segregation via an open-source on-device classifier (Model Maker text classifier on LiteRT, Apache-2.0) plus a rule engine. Category tabs, with **All** as the default.
+- On-device smart reply suggestions (keyword + on-device intent model mapped to curated templates) plus context chips (for example "Copy code" on OTP threads).
 - Contacts permission for names and avatars; notifications permission for alerts.
 - Local-only data: no `INTERNET` permission, no analytics, no cloud backup, encrypted local metadata store.
 - Does not affect other apps: no accessibility service, no overlays, Autofill off by default, clipboard cleared only if it still holds our OTP.
@@ -39,7 +39,7 @@ Stock SMS apps bury OTPs inside notifications, mix promotions with personal and 
 ## Impact
 
 - New code: React Native app (`/app` JS/TS), Android native Kotlin modules (SMS receiver, notification, clipboard, Autofill service, classifier, smart reply), Gradle config.
-- Dependencies: React Native 0.8x (New Architecture), MediaPipe Tasks Text (Apache-2.0), TensorFlow Lite (Apache-2.0), SQLCipher-backed SQLite, React Navigation.
+- Dependencies: React Native 0.8x (New Architecture), LiteRT (Apache-2.0), TensorFlow Lite (Apache-2.0), SQLCipher-backed SQLite, React Navigation.
 - Android permissions: `RECEIVE_SMS`, `READ_SMS`, `SEND_SMS`, `RECEIVE_MMS`, `RECEIVE_WAP_PUSH`, `READ_CONTACTS`, `POST_NOTIFICATIONS`. Explicitly no `INTERNET`.
 - Distribution: Google Play SMS/Call Log policy requires default-handler use, which this design meets.
 - Testing: Android emulator with a OnePlus 13 hardware profile; emulator `sms send` console command for incoming SMS.

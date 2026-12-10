@@ -42,7 +42,7 @@ object OtpExtractor {
     // Optional 1-3 capital-letter prefix + dash, then 4-8 digits, not glued to other digits,
     // letters, decimal/thousand separators, slashes, colons or currency.
     private val NUMERIC = Regex(
-        "(?<![\\p{L}\\p{N}.,₹$/:+\\-*#@])(?:([A-Z]{1,3})-)?(\\d{4,8})(?!\\p{N}|\\p{L}|[.,:/]\\p{N}|\\s?%)",
+        "(?<![\\p{L}\\p{N}.,₹$/+\\-*#@])(?<!\\p{N}:)(?:([A-Z]{1,3})-)?(\\d{4,8})(?!\\p{N}|\\p{L}|[.,:/]\\p{N}|\\s?%)",
     )
     private val ALNUM_AFTER_KEYWORD = Regex(
         "(?:otp|code|passcode|pin)\\s*(?:is|:|-|=)?\\s*([A-Z0-9]{4,8})\\b",

@@ -3,18 +3,18 @@
 ## 1. Project scaffold and OnePlus 13 test device
 
 - [ ] 1.1 Scaffold bare React Native 0.8x app (TypeScript, New Architecture, Hermes) at repo root; verify `npx react-native run-android` launches the starter screen on an emulator
-- [ ] 1.2 Add `minSdk 26`, `targetSdk 35`, Kotlin, and TurboModule codegen config; verify `./gradlew :app:assembleDebug` succeeds
+- [x] 1.2 Add `minSdk 26`, `targetSdk 35`, Kotlin, and TurboModule codegen config; verify `./gradlew :app:assembleDebug` succeeds
 - [ ] 1.3 Add `scripts/avd-oneplus13.sh` that creates the `oneplus13` AVD (1440×3168, 510 dpi, API 35 Google APIs, x86_64/arm64 by host); verify the script creates and boots the AVD and `adb shell wm size` reports 1440x3168
 - [ ] 1.4 Add Jest, Kotlin unit test (JUnit5 + Robolectric) and Maestro setup with one smoke flow; verify `npm test`, `./gradlew testDebugUnitTest` and `maestro test e2e/smoke.yaml` pass on the AVD
 - [ ] 1.5 Document setup, AVD and test commands in `README.md`; verify a clean checkout follows it to a running app
 
 ## 2. Privacy hardening (local-data-privacy)
 
-- [ ] 2.1 Set `allowBackup=false`, add `dataExtractionRules` excluding all data; verify with a unit test parsing the merged release manifest
-- [ ] 2.2 Add Gradle task `verifyNoInternetPermission` wired into `assembleRelease`, plus `tools:node="remove"` for INTERNET/ACCESS_NETWORK_STATE in release; verify the task fails when INTERNET is injected and passes otherwise
+- [x] 2.1 Set `allowBackup=false`, add `dataExtractionRules` excluding all data; verify with a unit test parsing the merged release manifest
+- [x] 2.2 Add Gradle task `verifyNoInternetPermission` wired into `assembleRelease`, plus `tools:node="remove"` for INTERNET/ACCESS_NETWORK_STATE in release; verify the task fails when INTERNET is injected and passes otherwise
 - [ ] 2.3 Add release log scrubbing (Kotlin log wrapper no-op in release, Babel `transform-remove-console`); verify release build logcat shows no message text during an `adb emu sms send` test
 - [ ] 2.4 Add SQLCipher metadata DB with Keystore-wrapped key and schema (thread_category, sender_override, otp_record, settings); verify instrumentation test that the DB file is unreadable as plain SQLite
-- [ ] 2.5 Add dependency audit script that fails on analytics/ads/crash/telemetry packages (npm + Gradle); verify it runs in CI and passes
+- [x] 2.5 Add dependency audit script that fails on analytics/ads/crash/telemetry packages (npm + Gradle); verify it runs in CI and passes
 
 ## 3. Native theming (native-theming)
 
@@ -30,7 +30,7 @@
 - [ ] 4.2 Implement `RoleModule` (request ROLE_SMS, query held, open change-default settings) and onboarding screens with rationale in order: SMS role, notifications, contacts; verify Maestro flow grants all three on a fresh install
 - [ ] 4.3 Implement limited mode banners for declined role, notifications or contacts with settings deep links; verify Maestro flows for each denial path
 - [ ] 4.4 Implement role-loss handling (stop writes/notifications, prompt on resume); verify by switching default to Google Messages on AVD and sending an SMS: no Smart SMS notification
-- [ ] 4.5 Add manifest permission audit test (only allowed permissions present); verify it passes on release merged manifest
+- [x] 4.5 Add manifest permission audit test (only allowed permissions present); verify it passes on release merged manifest
 
 ## 5. Core messaging (sms-messaging)
 
@@ -47,11 +47,11 @@
 
 ## 6. OTP detection and notification (otp-detection)
 
-- [ ] 6.1 Implement `OtpExtractor` (keywords incl. Hindi, candidate regex, reject amounts/dates/times/phones/masked accounts, scoring); verify a unit-test corpus of ≥100 real-format samples passes with zero false positives on the negative set
+- [x] 6.1 Implement `OtpExtractor` (keywords incl. Hindi, candidate regex, reject amounts/dates/times/phones/masked accounts, scoring); verify a unit-test corpus of ≥100 real-format samples passes with zero false positives on the negative set
 - [ ] 6.2 Implement `OtpNotifier` heads-up notification (OTP as large title, sender, Copy action, lock-screen public version without code, 10 min timeout, dismiss on copy/open); verify on AVD with `adb emu sms send` and lock-screen check
 - [ ] 6.3 Add "Show OTP on lock screen" setting; verify toggle changes lock-screen content on AVD
 - [ ] 6.4 Expose extractor to JS and add OTP chip in message bubble with tap-to-copy; verify Jest + Maestro flow
-- [ ] 6.5 Implement `OtpCache` with 10 min expiry and purge from encrypted DB; verify unit test with fake clock
+- [x] 6.5 Implement `OtpCache` with 10 min expiry and purge from encrypted DB; verify unit test with fake clock
 
 ## 7. OTP keyboard suggestion (otp-keyboard-suggestion)
 
@@ -63,9 +63,9 @@
 
 ## 8. Categorization (sms-categorization)
 
-- [ ] 8.1 Implement rule stage (contact → Personal, OTP, DLT header suffixes -S/-T/-P/-G, bank/wallet sender list, user override); verify unit tests per rule
+- [x] 8.1 Implement rule stage (contact → Personal, OTP, DLT header suffixes -S/-T/-P/-G, bank/wallet sender list, user override); verify unit tests per rule
 - [ ] 8.2 Generate synthetic labeled SMS corpus (`ml/data/`) and train text classifier with MediaPipe Model Maker (`ml/train_classifier.py`, documented), export `.tflite` ≤5 MB into `assets/`; verify held-out accuracy reported in `ml/README.md`
-- [ ] 8.3 Integrate MediaPipe Tasks Text classifier in `Categorizer` behind rules; verify unit/instrumentation tests and <200 ms per message on AVD benchmark
+- [ ] 8.3 Integrate the classifier (LiteRT interpreter + Kotlin tokenizer) in `Categorizer` behind rules; verify unit/instrumentation tests and <200 ms per message on AVD benchmark
 - [ ] 8.4 Implement WorkManager backfill for existing messages with progress events; verify 10,000 seeded messages classify while the All tab stays responsive
 - [ ] 8.5 Build category tabs/chips with "All" default and per-category unread counts; verify Maestro flow launches on All and filters correctly
 - [ ] 8.6 Implement "Move to category" with sender override persistence; verify Maestro flow and a new SMS from same sender lands in chosen category
@@ -73,7 +73,7 @@
 
 ## 9. Smart reply (smart-reply)
 
-- [ ] 9.1 Implement `SmartReplyModule`: keyword intent detector + MediaPipe intent model (trained via `ml/train_intent.py` on synthetic data) + curated templates, guard rails (Personal + numeric sender, max 3, dedupe); verify unit tests and <300 ms latency benchmark
+- [ ] 9.1 Implement `SmartReplyModule`: keyword intent detector + on-device intent model (trained via `ml/train_intent.py` on synthetic data) + curated templates, guard rails (Personal + numeric sender, max 3, dedupe); verify unit tests and <300 ms latency benchmark
 - [ ] 9.2 Show suggestion chips above compose; tap fills compose without sending; "Copy code" chip for OTP threads; verify Jest + Maestro flows
 - [ ] 9.3 Add RemoteInput reply with suggestion choices to Personal notifications and send on tap; verify on AVD reply from notification updates the thread
 - [ ] 9.4 Add smart reply on/off setting; verify chips and notification choices disappear when off
@@ -83,7 +83,7 @@
 - [ ] 10.1 Run full Maestro suite on `oneplus13` AVD (onboarding → receive → OTP notification → Gboard chip → categories → smart reply → role handback); verify all flows pass and attach report
 - [ ] 10.2 Run airplane-mode end-to-end (receive, classify, OTP, smart reply all work offline); verify flow passes
 - [ ] 10.3 Run 24 h idle battery check (`adb shell dumpsys batterystats`, no wake locks/foreground services); verify report shows none
-- [ ] 10.4 Build release APK; verify `verifyNoInternetPermission`, permission audit and dependency audit pass
+- [x] 10.4 Build release APK; verify `verifyNoInternetPermission`, permission audit and dependency audit pass
 
 ## Workflow follow-up
 

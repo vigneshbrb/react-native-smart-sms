@@ -1,7 +1,7 @@
 """Train an on-device MediaPipe text classifier from a labeled CSV (text,label).
 
 Uses the average-word-embedding model (trained from scratch, no pretrained download), which
-exports a small .tflite with metadata that MediaPipe Tasks TextClassifier loads on Android.
+exports a small .tflite plus vocab/labels files that the app runs with the LiteRT interpreter.
 
     python ml/train.py ml/data/sms_category.csv sms_category      # category model
     python ml/train.py ml/data/reply_intent.csv reply_intent      # smart-reply intent model
@@ -11,6 +11,7 @@ Needs Python 3.11 with: mediapipe-model-maker==0.2.1.4 mediapipe==0.10.21 "setup
 import json
 import os
 import shutil
+import zipfile
 import sys
 import tempfile
 from pathlib import Path
@@ -44,6 +45,10 @@ def main(csv_path: str, name: str) -> None:
     ASSETS.mkdir(parents=True, exist_ok=True)
     out = ASSETS / f"{name}.tflite"
     shutil.copy(work / f"{name}.tflite", out)
+    # The app tokenizes in Kotlin, so ship the vocab and labels the model packs as associated files.
+    with zipfile.ZipFile(out) as z:
+        for f in ("vocab.txt", "labels.txt"):
+            (ASSETS / f"{name}.{f}").write_bytes(z.read(f))
     report = {"model": name, "labels": labels, "test_accuracy": round(float(acc), 4), "test_loss": round(float(loss), 4),
               "train_rows": len(train), "test_rows": len(test), "size_kb": out.stat().st_size // 1024}
     (ROOT / "ml" / f"{name}.metrics.json").write_text(json.dumps(report, indent=2) + "\n")

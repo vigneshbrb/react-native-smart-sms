@@ -14,6 +14,6 @@ object OtpFieldMatcher {
         if (EXCLUDE.containsMatchIn(text) && !WORDS.containsMatchIn(text)) return false
         if (WORDS.containsMatchIn(text)) return true
         // Numeric short field labelled "code"/"pin" is very likely an OTP box.
-        return numeric && maxLength in 1..8 && Regex("\\b(code|pin)\\b", RegexOption.IGNORE_CASE).containsMatchIn(text)
+        return numeric && maxLength in 1..8 && Regex("(?<![a-z])(code|pin)(?![a-z])", RegexOption.IGNORE_CASE).containsMatchIn(text)
     }
 }

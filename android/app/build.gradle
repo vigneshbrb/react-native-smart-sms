@@ -112,6 +112,12 @@ android {
         unitTests {
             includeAndroidResources = true
             returnDefaultValues = true
+            // Optional mirror for Robolectric's android-all jars: -ProbolectricRepo=<maven url>
+            all {
+                if (project.hasProperty("robolectricRepo")) {
+                    systemProperty "robolectric.dependency.repo.url", project.property("robolectricRepo")
+                }
+            }
         }
     }
     buildFeatures { buildConfig true }
@@ -136,7 +142,7 @@ dependencies {
     implementation("androidx.core:core-ktx:1.17.0")
     implementation("net.zetetic:sqlcipher-android:4.12.0@aar")
     implementation("androidx.sqlite:sqlite-ktx:2.6.1")
-    implementation("com.google.mediapipe:tasks-text:0.10.26")
+    implementation("com.google.ai.edge.litert:litert:1.4.0") // plain TFLite runtime; no transitive deps, no logging
     implementation("androidx.autofill:autofill:1.3.0")
 
     testImplementation("junit:junit:4.13.2")

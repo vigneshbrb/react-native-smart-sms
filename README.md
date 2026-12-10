@@ -13,8 +13,8 @@ Spec and design: `openspec/changes/add-smart-sms-android-app/`.
 | Default SMS app | Receive, send (multipart, delivery status, retry), delete, search, MMS display. Hand back the role any time. No RCS. |
 | OTP | Native extractor → heads-up notification with the code as the title + **Copy**. Hidden on lock screen by default. Auto-dismiss after 10 min. |
 | Keyboard OTP | Default: OTP copied as a *sensitive* clip so Gboard shows it in the suggestion strip, then cleared after 60 s if still ours. Opt-in: Autofill service with inline keyboard suggestions (Android 11+). |
-| Categories | Rules (contacts, OTP, India DLT header suffixes, keywords) then an on-device MediaPipe classifier. **All** is the default tab. User moves persist per sender. |
-| Smart reply | Keyword intents + on-device MediaPipe intent model → curated replies. Personal threads only. In-thread chips and notification reply choices. |
+| Categories | Rules (contacts, OTP, India DLT header suffixes, keywords) then an on-device LiteRT classifier. **All** is the default tab. User moves persist per sender. |
+| Smart reply | Keyword intents + on-device LiteRT intent model → curated replies. Personal threads only. In-thread chips and notification reply choices. |
 | Look | Material You dynamic colors from the system, system font (OnePlus Sans on OxygenOS), live dark mode, edge-to-edge, predictive back. |
 | Privacy | No `INTERNET` in release, no analytics, no backup, SQLCipher metadata with a Keystore-wrapped key, no message content in release logs. |
 
@@ -72,7 +72,7 @@ scripts/send-sms.sh HDFCBK "845210 is your OTP for login. Do not share it."
 | JS unit (Jest) | `npm test` |
 | Lint (bans `fontFamily`) | `npm run lint` |
 | Types | `npx tsc --noEmit` |
-| Kotlin unit (JUnit4 + Robolectric) | `cd android && ./gradlew testDebugUnitTest` |
+| Kotlin unit (JUnit4 + Robolectric) | `cd android && ./gradlew testDebugUnitTest` (if Maven Central rate-limits Robolectric: add `-ProbolectricRepo=https://maven-central.storage-download.googleapis.com/maven2`) |
 | Release manifest audit | `cd android && ./gradlew :app:verifyReleaseManifest` (also runs on every `assembleRelease`) |
 | Dependency audit | `scripts/audit-deps.sh` |
 | E2E on the AVD | `e2e/run.sh` |

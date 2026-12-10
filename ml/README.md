@@ -1,7 +1,8 @@
 # On-device models
 
-Two small MediaPipe text classifiers ship in `android/app/src/main/assets/`. Both run offline through
-MediaPipe Tasks Text (Apache-2.0). The app works without them: deterministic rules and keyword
+Two small Model Maker text classifiers ship in `android/app/src/main/assets/` (`<name>.tflite` plus
+`<name>.vocab.txt` and `<name>.labels.txt`). Both run offline through the plain LiteRT interpreter
+(Apache-2.0). MediaPipe Tasks is not used: it ships remote usage logging. The app works without them: deterministic rules and keyword
 intents run first and remain the fallback.
 
 | Model | Used by | Labels | Size | Held-out accuracy* |

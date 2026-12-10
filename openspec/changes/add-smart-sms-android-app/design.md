@@ -31,7 +31,7 @@
 SMS_DELIVER broadcast ─► SmsDeliverReceiver (Kotlin)
    ├─ write to Telephony.Sms inbox (system store = source of truth)
    ├─ OtpExtractor ─► OtpNotifier (heads-up) + ClipboardOtp (if enabled) + OtpCache (10 min, in-memory + encrypted DB)
-   ├─ Categorizer (rules → MediaPipe classifier) ─► metadata DB
+   ├─ Categorizer (rules → LiteRT classifier) ─► metadata DB
    ├─ MessageNotifier (MessagingStyle + RemoteInput + smart-reply choices)
    └─ emit event to JS if app is alive (TurboModule event emitter)
 ```
@@ -58,13 +58,13 @@ SMS_DELIVER broadcast ─► SmsDeliverReceiver (Kotlin)
 
 ### D6. Categorization — open source, on device
 - Stage 1 rules (fast, explainable): saved contact → Personal; OTP detected → OTP; India TRAI DLT header suffix (`-S` service, `-T` transactional, `-P` promotional, `-G` government) and bank/wallet sender list → Transactions/Updates/Promotions; user override table wins over everything.
-- Stage 2 model: **MediaPipe Tasks Text Classifier** (`com.google.mediapipe:tasks-text`, Apache-2.0) running a bundled average-word-embedding/MobileBERT-lite `.tflite` trained with **MediaPipe Model Maker** on an in-repo synthetic labeled SMS corpus (`ml/data/`, generated from templates covering Indian and global bank, OTP, promotional, update, spam and personal messages); retrain later with real consented data without spec change. Used when rules are not decisive. Model ~1–5 MB in `assets/`.
+- Stage 2 model: **LiteRT/TensorFlow Lite interpreter** (`com.google.ai.edge.litert:litert`, Apache-2.0; no transitive dependencies) running a bundled average-word-embedding/MobileBERT-lite `.tflite` trained with **MediaPipe Model Maker** on an in-repo synthetic labeled SMS corpus (`ml/data/`, generated from templates covering Indian and global bank, OTP, promotional, update, spam and personal messages); retrain later with real consented data without spec change. Used when rules are not decisive. Model ~1–5 MB in `assets/`, with its `vocab.txt`/`labels.txt` beside it; a Kotlin tokenizer reproduces Model Maker preprocessing (parity unit test). MediaPipe Tasks was rejected at build time: its `tasks-core` ships remote usage logging (Google datatransport/Clearcut), which the dependency audit forbids.
 - Backfill via `WorkManager` (no network constraint, charging not required, batches of 500) with progress events to JS.
 - Alternative: ML Kit (closed source, collects usage metrics through Play services). Rejected for openness and privacy.
 - Alternative: on-device LLM (Gemma via MediaPipe LLM). Rejected: 1+ GB model, latency, battery.
 
 ### D7. Smart reply
-- On-device **intent classifier + curated templates**: a second small MediaPipe Tasks Text Classifier model (same Apache-2.0 runtime as D6, ~1 MB average-word-embedding) predicts the intent of the latest incoming message (yes/no question, time question, location question, greeting, thanks, apology, congrats, call request, ack-needed, other). Each intent maps to 3 curated replies in `smart-reply/templates`.
+- On-device **intent classifier + curated templates**: a second small Model Maker text classifier (same LiteRT runtime as D6, ~1 MB average-word-embedding) predicts the intent of the latest incoming message (yes/no question, time question, location question, greeting, thanks, apology, congrats, call request, ack-needed, other). Each intent maps to 3 curated replies in `smart-reply/templates`.
 - A deterministic keyword intent detector runs first and is the fallback if the model is missing, so suggestions never depend on the model file.
 - Guard rails in Kotlin: only for Personal threads with numeric senders; cap at 3; dedupe; English templates first (extendable per locale).
 - Context chips (e.g. "Copy code") are rule-based and computed in JS from message metadata.

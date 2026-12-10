@@ -79,3 +79,4 @@ android/keystore.properties
 *.jks
 *.keystore
 !android/app/debug.keystore
+__pycache__/
