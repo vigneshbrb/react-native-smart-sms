@@ -1,0 +1,16 @@
+{
+  "model": "sms_category",
+  "labels": [
+    "OTP",
+    "PERSONAL",
+    "PROMOTIONS",
+    "SPAM",
+    "TRANSACTIONS",
+    "UPDATES"
+  ],
+  "test_accuracy": 1.0,
+  "test_loss": 0.1315,
+  "train_rows": 2880,
+  "test_rows": 360,
+  "size_kb": 265
+}

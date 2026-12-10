@@ -1,0 +1,21 @@
+{
+  "model": "reply_intent",
+  "labels": [
+    "ACK_NEEDED",
+    "APOLOGY",
+    "CALL_REQUEST",
+    "CONGRATS",
+    "GREETING",
+    "LOCATION_QUESTION",
+    "OTHER",
+    "THANKS",
+    "TIME_QUESTION",
+    "WELLBEING_QUESTION",
+    "YES_NO_QUESTION"
+  ],
+  "test_accuracy": 0.7212,
+  "test_loss": 1.6277,
+  "train_rows": 2640,
+  "test_rows": 330,
+  "size_kb": 17
+}

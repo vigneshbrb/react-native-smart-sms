@@ -8,7 +8,7 @@ import {Avatar} from './Avatar';
 
 type Props = {thread: Thread; onPress: () => void; onLongPress: () => void};
 
-export const ConversationRow = React.memo(function ConversationRow({thread, onPress, onLongPress}: Props) {
+export const ConversationRow = React.memo(function Row({thread, onPress, onLongPress}: Props) {
   const {scheme} = useScheme();
   const unread = thread.unread > 0;
   const spam = thread.category === 'SPAM';

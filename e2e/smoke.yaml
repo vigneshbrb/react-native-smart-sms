@@ -1,0 +1,5 @@
+appId: app.smartsms
+---
+- launchApp
+- assertVisible:
+    text: "Make Smart SMS your SMS app|Messages"

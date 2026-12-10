@@ -135,3 +135,58 @@ dependencies {
         implementation jscFlavor
     }
 }
+
+// ---------------------------------------------------------------------------------------------
+// Privacy / permission audit of the merged release manifest (specs: local-data-privacy,
+// app-permissions). Fails the release build if a network permission or any permission outside
+// the allowed set appears, or if backup is enabled.
+// Self-test: ./gradlew :app:verifyReleaseManifest -PmanifestOverride=/path/to/AndroidManifest.xml
+// ---------------------------------------------------------------------------------------------
+def ALLOWED_PERMISSIONS = [
+    "android.permission.RECEIVE_SMS", "android.permission.READ_SMS", "android.permission.SEND_SMS",
+    "android.permission.RECEIVE_MMS", "android.permission.RECEIVE_WAP_PUSH",
+    "android.permission.READ_CONTACTS", "android.permission.POST_NOTIFICATIONS",
+    "android.permission.RECEIVE_BOOT_COMPLETED",
+    "app.smartsms.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION", // androidx signature-level, app-internal
+] as Set
+def FORBIDDEN_PERMISSIONS = ["android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE"] as Set
+
+def auditManifest = { File f ->
+    def xml = new groovy.xml.XmlSlurper(false, true).parse(f)
+    def ns = "http://schemas.android.com/apk/res/android"
+    def perms = xml.'uses-permission'.collect { it.attributes()["{${ns}}name"] ?: it.@'android:name'.text() }
+    def errors = []
+    perms.each { p ->
+        if (p in FORBIDDEN_PERMISSIONS) errors << "forbidden network permission: ${p}"
+        else if (!(p in ALLOWED_PERMISSIONS)) errors << "permission not in allowed set: ${p}"
+    }
+    def app = xml.application
+    def backup = app.attributes()["{${ns}}allowBackup"] ?: app.@'android:allowBackup'.text()
+    if (backup != "false") errors << "android:allowBackup must be false (was '${backup}')"
+    if (!errors.isEmpty()) throw new GradleException("Manifest audit failed for ${f}:\n  - " + errors.join("\n  - "))
+    println "Manifest audit OK: ${perms.size()} permissions, no network, backup disabled (${f.name})"
+}
+
+tasks.register("verifyReleaseManifest") {
+    group = "verification"
+    description = "Fails if the merged release manifest has network or non-allowed permissions."
+    if (!project.hasProperty("manifestOverride")) dependsOn "processReleaseMainManifest"
+    doLast {
+        File f
+        if (project.hasProperty("manifestOverride")) {
+            f = file(project.property("manifestOverride"))
+        } else {
+            f = fileTree(layout.buildDirectory.dir("intermediates").get().asFile) {
+                include "merged_manifest/release/**/AndroidManifest.xml"
+            }.files.find()
+        }
+        if (f == null || !f.exists()) throw new GradleException("Merged release manifest not found")
+        auditManifest(f)
+    }
+}
+
+afterEvaluate {
+    tasks.matching { it.name == "assembleRelease" || it.name == "bundleRelease" }.configureEach {
+        dependsOn "verifyReleaseManifest"
+    }
+}

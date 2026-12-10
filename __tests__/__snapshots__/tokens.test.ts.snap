@@ -1,0 +1,63 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`theme tokens maps every M3 role to a system dynamic color resource: dark 1`] = `
+{
+  "background": "system_neutral1_900",
+  "inverseOnSurface": "system_neutral1_800",
+  "inversePrimary": "system_accent1_600",
+  "inverseSurface": "system_neutral1_100",
+  "onBackground": "system_neutral1_100",
+  "onPrimary": "system_accent1_800",
+  "onPrimaryContainer": "system_accent1_100",
+  "onSecondary": "system_accent2_800",
+  "onSecondaryContainer": "system_accent2_100",
+  "onSurface": "system_neutral1_100",
+  "onSurfaceVariant": "system_neutral2_200",
+  "onTertiary": "system_accent3_800",
+  "onTertiaryContainer": "system_accent3_100",
+  "outline": "system_neutral2_400",
+  "outlineVariant": "system_neutral2_700",
+  "primary": "system_accent1_200",
+  "primaryContainer": "system_accent1_700",
+  "secondary": "system_accent2_200",
+  "secondaryContainer": "system_accent2_700",
+  "surface": "system_neutral1_900",
+  "surfaceContainer": "system_neutral1_800",
+  "surfaceContainerHigh": "system_neutral2_800",
+  "surfaceContainerLow": "system_neutral1_900",
+  "surfaceVariant": "system_neutral2_700",
+  "tertiary": "system_accent3_200",
+  "tertiaryContainer": "system_accent3_700",
+}
+`;
+
+exports[`theme tokens maps every M3 role to a system dynamic color resource: light 1`] = `
+{
+  "background": "system_neutral1_10",
+  "inverseOnSurface": "system_neutral1_50",
+  "inversePrimary": "system_accent1_200",
+  "inverseSurface": "system_neutral1_800",
+  "onBackground": "system_neutral1_900",
+  "onPrimary": "system_accent1_0",
+  "onPrimaryContainer": "system_accent1_900",
+  "onSecondary": "system_accent2_0",
+  "onSecondaryContainer": "system_accent2_900",
+  "onSurface": "system_neutral1_900",
+  "onSurfaceVariant": "system_neutral2_700",
+  "onTertiary": "system_accent3_0",
+  "onTertiaryContainer": "system_accent3_900",
+  "outline": "system_neutral2_500",
+  "outlineVariant": "system_neutral2_200",
+  "primary": "system_accent1_600",
+  "primaryContainer": "system_accent1_100",
+  "secondary": "system_accent2_600",
+  "secondaryContainer": "system_accent2_100",
+  "surface": "system_neutral1_10",
+  "surfaceContainer": "system_neutral2_50",
+  "surfaceContainerHigh": "system_neutral2_100",
+  "surfaceContainerLow": "system_neutral1_50",
+  "surfaceVariant": "system_neutral2_100",
+  "tertiary": "system_accent3_600",
+  "tertiaryContainer": "system_accent3_100",
+}
+`;

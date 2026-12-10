@@ -1,0 +1,10 @@
+appId: app.smartsms
+---
+- launchApp
+- tapOn: "Settings"
+- assertVisible: "Keyboard OTP suggestion"
+- tapOn: "Enable Autofill OTP"
+- assertVisible: "Replace your Autofill service?"
+- tapOn: "Cancel"
+- tapOn: "Smart reply"
+- pressKey: back

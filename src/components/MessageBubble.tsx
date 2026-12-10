@@ -11,7 +11,7 @@ type Props = {message: Message; query?: string; onLongPress: () => void; onRetry
 
 const STATE_LABEL = {received: '', sending: 'Sending…', sent: 'Sent', delivered: 'Delivered', failed: 'Not sent'};
 
-export const MessageBubble = React.memo(function MessageBubble({message: m, query, onLongPress, onRetry}: Props) {
+export const MessageBubble = React.memo(function Bubble({message: m, query, onLongPress, onRetry}: Props) {
   const {scheme} = useScheme();
   const mine = m.type !== 1;
   const bg = mine ? scheme.primary : scheme.surfaceContainerHigh;
@@ -72,13 +72,13 @@ export const MessageBubble = React.memo(function MessageBubble({message: m, quer
         )}
       </Pressable>
       <View style={[styles.meta, mine && styles.metaRight]}>
-        <Text style={[TYPE.labelSmall, {color: m.state === 'failed' ? scheme.error ?? '#B3261E' : scheme.onSurfaceVariant}]}>
+        <Text style={[TYPE.labelSmall, {color: m.state === 'failed' ? scheme.error : scheme.onSurfaceVariant}]}>
           {shortTime(m.date)}{STATE_LABEL[m.state] ? ` · ${STATE_LABEL[m.state]}` : ''}
         </Text>
         {m.state === 'delivered' && <Icon name="doneAll" size={14} color={scheme.primary} />}
         {m.state === 'failed' && (
           <Pressable onPress={onRetry} accessibilityRole="button" accessibilityLabel="Retry sending" hitSlop={12} style={styles.retry}>
-            <Icon name="error" size={16} color="#B3261E" />
+            <Icon name="error" size={16} color={scheme.error} />
             <Text style={[TYPE.labelMedium, {color: scheme.primary}]}>Retry</Text>
           </Pressable>
         )}

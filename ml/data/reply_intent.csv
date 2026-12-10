@@ -1,0 +1,3301 @@
+text,label
+Ring me asap,CALL_REQUEST
+THANKS FOR COFFEE,THANKS
+Apologies for the delay,APOLOGY
+Thanks a lot!,THANKS
+Hi,GREETING
+thanks for dinner,THANKS
+let me know,ACK_NEEDED
+Really appreciate it,THANKS
+Do you want anything from the shop?,YES_NO_QUESTION
+SEND ME THE ADDRESS,LOCATION_QUESTION
+we got engaged!,CONGRATS
+Sorry I'm late 🙂,APOLOGY
+should i book the tickets?,YES_NO_QUESTION
+Can you come tomorrow,YES_NO_QUESTION
+Should I book the tickets?,YES_NO_QUESTION
+I'm here,ACK_NEEDED
+Is it okay if I come over,YES_NO_QUESTION
+Let me know,ACK_NEEDED
+THE TRAFFIC IS CRAZY TODAY,OTHER
+really appreciate it,THANKS
+HI,GREETING
+when will you reach?,TIME_QUESTION
+That's funny,OTHER
+The match is crazy today 🙂,OTHER
+Are you okay?,WELLBEING_QUESTION
+Hey there 🙂,GREETING
+Can you call me back?,CALL_REQUEST
+CAN YOU HELP IN 10 MINS?,YES_NO_QUESTION
+the match is crazy today,OTHER
+All good at home,WELLBEING_QUESTION
+"Sorry, missed your call",APOLOGY
+Are you coming for coffee?,YES_NO_QUESTION
+We got engaged!,CONGRATS
+Watching a movie 🙂,OTHER
+How long will it take?,TIME_QUESTION
+will you be at the temple?,YES_NO_QUESTION
+Sorry about yesterday,APOLOGY
+That's funny,OTHER
+the match is crazy today,OTHER
+We got engaged! 🙂,CONGRATS
+i'm here,ACK_NEEDED
+Can you call me back?,CALL_REQUEST
+good morning,GREETING
+When will you reach? 🙂,TIME_QUESTION
+How are you? 🙂,WELLBEING_QUESTION
+Really appreciate it,THANKS
+Let me know,ACK_NEEDED
+ON MY WAY,ACK_NEEDED
+We got engaged! 🙂,CONGRATS
+Will you be at the cafe? 🙂,YES_NO_QUESTION
+"Sorry, missed your call 🙂",APOLOGY
+see you soon,ACK_NEEDED
+Thx for the help,THANKS
+How have you been?,WELLBEING_QUESTION
+Cleared the interview,CONGRATS
+Where are you?,LOCATION_QUESTION
+Thank you so much,THANKS
+I saw Sara at the station,OTHER
+Thank you so much,THANKS
+Watching a movie,OTHER
+Is it okay if I come over?,YES_NO_QUESTION
+Which place is it?,LOCATION_QUESTION
+Please confirm,ACK_NEEDED
+HELLO!,GREETING
+All good at home?,WELLBEING_QUESTION
+Sorry I'm late,APOLOGY
+Thank you so much,THANKS
+call me,CALL_REQUEST
+Namaste 🙂,GREETING
+Sorry about yesterday,APOLOGY
+Got promoted today,CONGRATS
+"Sorry, missed your call",APOLOGY
+THX FOR THE HELP,THANKS
+I saw Arjun at the gym,OTHER
+Hey there,GREETING
+On my way,ACK_NEEDED
+How long will it take,TIME_QUESTION
+Let me know 🙂,ACK_NEEDED
+Got promoted today 🙂,CONGRATS
+Where r u now,LOCATION_QUESTION
+How have you been?,WELLBEING_QUESTION
+The weather is crazy today,OTHER
+"my bad, forgot",APOLOGY
+really appreciate it,THANKS
+Where r u now,LOCATION_QUESTION
+GOOD NIGHT,GREETING
+I got the job!!,CONGRATS
+Give me a call when free 🙂,CALL_REQUEST
+Good night 🙂,GREETING
+Got promoted today,CONGRATS
+Sorry I'm late,APOLOGY
+Is it okay if I come over?,YES_NO_QUESTION
+Will you be at the mall? 🙂,YES_NO_QUESTION
+Have you reached,LOCATION_QUESTION
+What's your ETA?,TIME_QUESTION
+when are we leaving for the airport?,TIME_QUESTION
+Hey there,GREETING
+thx for the help,THANKS
+See you soon,ACK_NEEDED
+THX FOR THE HELP,THANKS
+Which place is it?,LOCATION_QUESTION
+How are you? 🙂,WELLBEING_QUESTION
+Should I book the tickets? 🙂,YES_NO_QUESTION
+how are you?,WELLBEING_QUESTION
+Thanks a lot,THANKS
+Watching a movie,OTHER
+CAN YOU CALL ME BACK?,CALL_REQUEST
+I saw Priya at the cafe,OTHER
+Thank you so much,THANKS
+What's your ETA? 🙂,TIME_QUESTION
+HII,GREETING
+THX FOR THE HELP,THANKS
+See you soon,ACK_NEEDED
+SORRY ABOUT YESTERDAY,APOLOGY
+hey there,GREETING
+THE MATCH IS CRAZY TODAY,OTHER
+Where r u now? 🙂,LOCATION_QUESTION
+lol,OTHER
+Give me a call when free,CALL_REQUEST
+Hi,GREETING
+hii,GREETING
+Let me know 🙂,ACK_NEEDED
+good morning,GREETING
+Leaving now,ACK_NEEDED
+Hi 🙂,GREETING
+How long will it take,TIME_QUESTION
+Did you eat?,YES_NO_QUESTION
+Just finished cricket 🙂,OTHER
+that's funny,OTHER
+Thx for the help,THANKS
+Pick up the phone,CALL_REQUEST
+watching a movie,OTHER
+See you soon,ACK_NEEDED
+We got engaged! 🙂,CONGRATS
+Are you coming for lunch? 🙂,YES_NO_QUESTION
+How are you?,WELLBEING_QUESTION
+can you call me back?,CALL_REQUEST
+I'm here,ACK_NEEDED
+I saw Akka at the gym,OTHER
+On my way 🙂,ACK_NEEDED
+where are you?,LOCATION_QUESTION
+how r u feeling now?,WELLBEING_QUESTION
+Will you be at home?,YES_NO_QUESTION
+Really appreciate it,THANKS
+let me know,ACK_NEEDED
+Ring me asap,CALL_REQUEST
+Hi 🙂,GREETING
+are you okay?,WELLBEING_QUESTION
+where should we meet?,LOCATION_QUESTION
+GOT PROMOTED TODAY,CONGRATS
+Apologies for the delay,APOLOGY
+What's your ETA?,TIME_QUESTION
+where are you?,LOCATION_QUESTION
+CALL ME,CALL_REQUEST
+On my way,ACK_NEEDED
+Got promoted today,CONGRATS
+Which place is it?,LOCATION_QUESTION
+What's your ETA?,TIME_QUESTION
+On my way,ACK_NEEDED
+Good morning,GREETING
+On my way,ACK_NEEDED
+Thx for the help,THANKS
+THAT'S FUNNY,OTHER
+Thanks for coffee,THANKS
+Really appreciate it,THANKS
+Apologies for the delay 🙂,APOLOGY
+How's it going? 🙂,WELLBEING_QUESTION
+Hii,GREETING
+WE GOT ENGAGED!,CONGRATS
+That's funny,OTHER
+how long will it take?,TIME_QUESTION
+Where should we meet?,LOCATION_QUESTION
+cleared the interview,CONGRATS
+It's a girl!,CONGRATS
+Ring me asap,CALL_REQUEST
+Sorry I'm late,APOLOGY
+Sorry I'm late 🙂,APOLOGY
+Call me,CALL_REQUEST
+Have you reached? 🙂,LOCATION_QUESTION
+Please confirm,ACK_NEEDED
+Leaving now 🙂,ACK_NEEDED
+I passed the exam,CONGRATS
+Just finished the meeting,OTHER
+Good morning 🙂,GREETING
+THANKS FOR THE MOVIE,THANKS
+IS IT OKAY IF I COME OVER?,YES_NO_QUESTION
+By when can you send it?,TIME_QUESTION
+How r u feeling now?,WELLBEING_QUESTION
+APOLOGIES FOR THE DELAY,APOLOGY
+Sorry I'm late 🙂,APOLOGY
+Really appreciate it,THANKS
+call me,CALL_REQUEST
+Call me,CALL_REQUEST
+HELLO!,GREETING
+Hey there,GREETING
+Give me a call when free,CALL_REQUEST
+can you help in 10 mins?,YES_NO_QUESTION
+ALL GOOD AT HOME?,WELLBEING_QUESTION
+CAN YOU CALL ME BACK?,CALL_REQUEST
+HOW R U FEELING NOW?,WELLBEING_QUESTION
+I got the job,CONGRATS
+CAN YOU HELP 8 PM?,YES_NO_QUESTION
+on my way,ACK_NEEDED
+Have you reached? 🙂,LOCATION_QUESTION
+It's a girl!,CONGRATS
+thank you so much,THANKS
+Give me a call when free,CALL_REQUEST
+That's funny,OTHER
+THX FOR THE HELP,THANKS
+cleared the interview,CONGRATS
+How long will it take?,TIME_QUESTION
+Hii,GREETING
+HAVE YOU REACHED?,LOCATION_QUESTION
+The traffic is crazy today,OTHER
+How's it going?,WELLBEING_QUESTION
+Hii,GREETING
+Thank you so much,THANKS
+How's it going?,WELLBEING_QUESTION
+I passed the exam,CONGRATS
+when are we leaving for the station?,TIME_QUESTION
+WE GOT ENGAGED!,CONGRATS
+It's a girl,CONGRATS
+Just finished cricket,OTHER
+How are you? 🙂,WELLBEING_QUESTION
+How r u feeling now?,WELLBEING_QUESTION
+How are you? 🙂,WELLBEING_QUESTION
+by when can you send it?,TIME_QUESTION
+Leaving now 🙂,ACK_NEEDED
+APOLOGIES FOR THE DELAY,APOLOGY
+SORRY ABOUT YESTERDAY,APOLOGY
+WILL YOU BE AT THE AIRPORT?,YES_NO_QUESTION
+Sorry I'm late,APOLOGY
+Cleared the interview,CONGRATS
+On my way,ACK_NEEDED
+I got the job!! 🙂,CONGRATS
+Where should we meet?,LOCATION_QUESTION
+Can you call 10 am,YES_NO_QUESTION
+Apologies for the delay,APOLOGY
+How long will it take,TIME_QUESTION
+Ring me asap,CALL_REQUEST
+See you soon 🙂,ACK_NEEDED
+what time should i come?,TIME_QUESTION
+PICK UP THE PHONE,CALL_REQUEST
+Good night 🙂,GREETING
+We got engaged!,CONGRATS
+Cleared the interview 🙂,CONGRATS
+Really appreciate it 🙂,THANKS
+Good night,GREETING
+where r u now?,LOCATION_QUESTION
+Thx for the help,THANKS
+Let me know,ACK_NEEDED
+when are we leaving for home?,TIME_QUESTION
+"My bad, forgot",APOLOGY
+Just finished the movie,OTHER
+BY WHEN CAN YOU SEND IT?,TIME_QUESTION
+Thank you so much,THANKS
+Good morning,GREETING
+can you come 6?,YES_NO_QUESTION
+Just finished biryani 🙂,OTHER
+Just finished the movie,OTHER
+"Sorry, missed your call 🙂",APOLOGY
+Ring me asap 🙂,CALL_REQUEST
+Really appreciate it,THANKS
+can you call me back?,CALL_REQUEST
+Cleared the interview,CONGRATS
+Cleared the interview,CONGRATS
+Hii,GREETING
+I got the job!!,CONGRATS
+lol,OTHER
+Thanks a lot,THANKS
+Namaste,GREETING
+When are we leaving for the gym,TIME_QUESTION
+Is it okay if I come over?,YES_NO_QUESTION
+how have you been?,WELLBEING_QUESTION
+let me know,ACK_NEEDED
+Thank you so much,THANKS
+Which place is it? 🙂,LOCATION_QUESTION
+where are you?,LOCATION_QUESTION
+How have you been?,WELLBEING_QUESTION
+Hi 🙂,GREETING
+We got engaged! 🙂,CONGRATS
+It's a girl!,CONGRATS
+Are you coming for biryani?,YES_NO_QUESTION
+By when can you send it? 🙂,TIME_QUESTION
+Just finished coffee 🙂,OTHER
+Can you call me back?,CALL_REQUEST
+Give me a call when free,CALL_REQUEST
+WHERE SHOULD WE MEET?,LOCATION_QUESTION
+How are you? 🙂,WELLBEING_QUESTION
+Leaving now,ACK_NEEDED
+Have you reached,LOCATION_QUESTION
+Thanks for dinner 🙂,THANKS
+Can you call me back,CALL_REQUEST
+Watching a movie 🙂,OTHER
+We got engaged!,CONGRATS
+Thank you so much,THANKS
+just finished coffee,OTHER
+Thanks for dinner,THANKS
+Is it okay if I come over?,YES_NO_QUESTION
+Send me the address,LOCATION_QUESTION
+By when can you send it?,TIME_QUESTION
+it's a girl!,CONGRATS
+How have you been?,WELLBEING_QUESTION
+Where should we meet? 🙂,LOCATION_QUESTION
+Give me a call when free,CALL_REQUEST
+hii,GREETING
+where are you?,LOCATION_QUESTION
+all good at home?,WELLBEING_QUESTION
+Send me the address,LOCATION_QUESTION
+Good morning 🙂,GREETING
+Are you coming for coffee?,YES_NO_QUESTION
+Watching a movie,OTHER
+Where r u now?,LOCATION_QUESTION
+"My bad, forgot 🙂",APOLOGY
+Thx for the help,THANKS
+We got engaged!,CONGRATS
+Good night,GREETING
+Are you okay?,WELLBEING_QUESTION
+It's a girl!,CONGRATS
+Really appreciate it,THANKS
+When are we leaving for home?,TIME_QUESTION
+Thanks for the movie,THANKS
+Really appreciate it 🙂,THANKS
+all good at home?,WELLBEING_QUESTION
+Where r u now?,LOCATION_QUESTION
+I passed the exam,CONGRATS
+That's funny,OTHER
+Sorry about yesterday,APOLOGY
+Give me a call when free,CALL_REQUEST
+All good at home? 🙂,WELLBEING_QUESTION
+HEY THERE,GREETING
+Can you call me back?,CALL_REQUEST
+Just finished lunch,OTHER
+lol,OTHER
+How's it going?,WELLBEING_QUESTION
+I'm here 🙂,ACK_NEEDED
+really appreciate it,THANKS
+"my bad, forgot",APOLOGY
+Hey there,GREETING
+Call me,CALL_REQUEST
+Can you call me back?,CALL_REQUEST
+How are you,WELLBEING_QUESTION
+Where should we meet?,LOCATION_QUESTION
+All good at home?,WELLBEING_QUESTION
+just finished the movie,OTHER
+When will you reach?,TIME_QUESTION
+Where are you? 🙂,LOCATION_QUESTION
+sorry about yesterday,APOLOGY
+Will you be at your place,YES_NO_QUESTION
+thx for the help,THANKS
+RING ME ASAP,CALL_REQUEST
+Will you be at home,YES_NO_QUESTION
+where should we meet?,LOCATION_QUESTION
+Thanks for cricket,THANKS
+Give me a call when free,CALL_REQUEST
+Will you be at home? 🙂,YES_NO_QUESTION
+give me a call when free,CALL_REQUEST
+Pick up the phone,CALL_REQUEST
+do you want anything from the shop?,YES_NO_QUESTION
+Where r u now? 🙂,LOCATION_QUESTION
+Call me 🙂,CALL_REQUEST
+Give me a call when free,CALL_REQUEST
+Please confirm,ACK_NEEDED
+Can you call me back? 🙂,CALL_REQUEST
+Hello! 🙂,GREETING
+Where r u now,LOCATION_QUESTION
+what's your eta?,TIME_QUESTION
+Where r u now? 🙂,LOCATION_QUESTION
+That's funny,OTHER
+how r u feeling now?,WELLBEING_QUESTION
+thanks for coffee,THANKS
+Send me the address,LOCATION_QUESTION
+I'M HERE,ACK_NEEDED
+Really appreciate it,THANKS
+Can you call me back?,CALL_REQUEST
+LOL,OTHER
+I SAW DIVYA AT THE AIRPORT,OTHER
+lol,OTHER
+how's it going?,WELLBEING_QUESTION
+Watching a movie,OTHER
+SEE YOU SOON,ACK_NEEDED
+Thank you so much,THANKS
+Call me,CALL_REQUEST
+ON MY WAY,ACK_NEEDED
+The weather is crazy today,OTHER
+What's your ETA,TIME_QUESTION
+Namaste,GREETING
+Got promoted today 🙂,CONGRATS
+WHEN ARE WE LEAVING FOR THE MALL?,TIME_QUESTION
+I got the job!! 🙂,CONGRATS
+Have you reached?,LOCATION_QUESTION
+Send me the address,LOCATION_QUESTION
+I'm here,ACK_NEEDED
+Good morning,GREETING
+GOOD MORNING,GREETING
+hi,GREETING
+Call me,CALL_REQUEST
+"Sorry, missed your call",APOLOGY
+Did you eat? 🙂,YES_NO_QUESTION
+Pick up the phone,CALL_REQUEST
+What's your ETA,TIME_QUESTION
+Sorry about yesterday 🙂,APOLOGY
+When are we leaving for office? 🙂,TIME_QUESTION
+HOW'S IT GOING?,WELLBEING_QUESTION
+thanks for coffee,THANKS
+We got engaged,CONGRATS
+NAMASTE,GREETING
+By when can you send it? 🙂,TIME_QUESTION
+THE WEATHER IS CRAZY TODAY,OTHER
+WHEN WILL YOU REACH?,TIME_QUESTION
+All good at home? 🙂,WELLBEING_QUESTION
+thank you so much,THANKS
+How r u feeling now?,WELLBEING_QUESTION
+"Sorry, missed your call",APOLOGY
+Did you eat,YES_NO_QUESTION
+HOW HAVE YOU BEEN?,WELLBEING_QUESTION
+HI,GREETING
+is it okay if i come over?,YES_NO_QUESTION
+The match is crazy today,OTHER
+Leaving now,ACK_NEEDED
+CALL ME,CALL_REQUEST
+Ring me asap,CALL_REQUEST
+Is it okay if I come over? 🙂,YES_NO_QUESTION
+"Sorry, missed your call",APOLOGY
+How's it going?,WELLBEING_QUESTION
+Good night,GREETING
+"My bad, forgot",APOLOGY
+Thanks a lot!,THANKS
+On my way,ACK_NEEDED
+send me the address,LOCATION_QUESTION
+Leaving now 🙂,ACK_NEEDED
+Should I book the tickets?,YES_NO_QUESTION
+How's it going?,WELLBEING_QUESTION
+Namaste 🙂,GREETING
+i got the job!!,CONGRATS
+WHEN ARE WE LEAVING FOR THE AIRPORT?,TIME_QUESTION
+"Sorry, missed your call",APOLOGY
+How are you?,WELLBEING_QUESTION
+Call me,CALL_REQUEST
+WHAT'S YOUR ETA?,TIME_QUESTION
+Have you reached?,LOCATION_QUESTION
+It's a girl! 🙂,CONGRATS
+How's it going,WELLBEING_QUESTION
+i'm here,ACK_NEEDED
+How are you,WELLBEING_QUESTION
+Thx for the help,THANKS
+Good night,GREETING
+hello!,GREETING
+Let me know 🙂,ACK_NEEDED
+SORRY I'M LATE,APOLOGY
+Are you coming for cricket,YES_NO_QUESTION
+Hello!,GREETING
+I'm here,ACK_NEEDED
+All good at home?,WELLBEING_QUESTION
+Give me a call when free 🙂,CALL_REQUEST
+Just finished the movie,OTHER
+I PASSED THE EXAM,CONGRATS
+Where are you?,LOCATION_QUESTION
+I passed the exam,CONGRATS
+i got the job!!,CONGRATS
+Please confirm,ACK_NEEDED
+Please confirm,ACK_NEEDED
+Sorry about yesterday,APOLOGY
+I saw Vikram at college,OTHER
+Just finished dinner,OTHER
+good morning,GREETING
+Have you reached? 🙂,LOCATION_QUESTION
+all good at home?,WELLBEING_QUESTION
+Hello!,GREETING
+Please confirm,ACK_NEEDED
+Are you okay? 🙂,WELLBEING_QUESTION
+Thanks for biryani,THANKS
+I saw Vikram at the temple,OTHER
+Send me the address,LOCATION_QUESTION
+Are you coming for the movie?,YES_NO_QUESTION
+The traffic is crazy today,OTHER
+"SORRY, MISSED YOUR CALL",APOLOGY
+Apologies for the delay 🙂,APOLOGY
+HOW HAVE YOU BEEN?,WELLBEING_QUESTION
+When will you reach?,TIME_QUESTION
+Where r u now?,LOCATION_QUESTION
+Have you reached,LOCATION_QUESTION
+SORRY I'M LATE,APOLOGY
+will you be at the mall?,YES_NO_QUESTION
+RING ME ASAP,CALL_REQUEST
+Thank you so much,THANKS
+Really appreciate it,THANKS
+It's a girl! 🙂,CONGRATS
+Really appreciate it,THANKS
+See you soon 🙂,ACK_NEEDED
+We got engaged!,CONGRATS
+Let me know,ACK_NEEDED
+I passed the exam 🙂,CONGRATS
+Did you eat?,YES_NO_QUESTION
+I got the job!!,CONGRATS
+Which place is it?,LOCATION_QUESTION
+Should I book the tickets,YES_NO_QUESTION
+I saw Divya at your place,OTHER
+Send me the address,LOCATION_QUESTION
+WHERE SHOULD WE MEET?,LOCATION_QUESTION
+Is it okay if I come over,YES_NO_QUESTION
+WATCHING A MOVIE,OTHER
+got promoted today,CONGRATS
+We got engaged!,CONGRATS
+hii,GREETING
+Are you coming for dinner? 🙂,YES_NO_QUESTION
+i'm here,ACK_NEEDED
+Namaste,GREETING
+THAT'S FUNNY,OTHER
+Please confirm,ACK_NEEDED
+HII,GREETING
+How's it going,WELLBEING_QUESTION
+have you reached?,LOCATION_QUESTION
+Hello!,GREETING
+Can you call me back,CALL_REQUEST
+thanks for coffee,THANKS
+I'm here,ACK_NEEDED
+Sorry I'm late 🙂,APOLOGY
+Are you coming for the party?,YES_NO_QUESTION
+Hey there,GREETING
+The traffic is crazy today 🙂,OTHER
+It's a girl!,CONGRATS
+That's funny,OTHER
+Hey there,GREETING
+I saw Dad at college,OTHER
+Thx for the help,THANKS
+let me know,ACK_NEEDED
+By when can you send it? 🙂,TIME_QUESTION
+Thanks for the movie,THANKS
+are you coming for biryani?,YES_NO_QUESTION
+THAT'S FUNNY,OTHER
+Where should we meet?,LOCATION_QUESTION
+i saw sara at the mall,OTHER
+Leaving now,ACK_NEEDED
+Did you eat?,YES_NO_QUESTION
+Hey there,GREETING
+DID YOU EAT?,YES_NO_QUESTION
+HOW'S IT GOING?,WELLBEING_QUESTION
+Have you reached,LOCATION_QUESTION
+"my bad, forgot",APOLOGY
+Thanks for dinner,THANKS
+Pick up the phone 🙂,CALL_REQUEST
+Thanks for cricket,THANKS
+are you okay?,WELLBEING_QUESTION
+on my way,ACK_NEEDED
+Can you call tomorrow?,YES_NO_QUESTION
+are you okay?,WELLBEING_QUESTION
+The match is crazy today,OTHER
+thanks a lot!,THANKS
+LEAVING NOW,ACK_NEEDED
+Call me,CALL_REQUEST
+All good at home,WELLBEING_QUESTION
+We got engaged!,CONGRATS
+Ring me asap 🙂,CALL_REQUEST
+Good morning 🙂,GREETING
+When are we leaving for the airport?,TIME_QUESTION
+Thanks a lot!,THANKS
+Where are you?,LOCATION_QUESTION
+The match is crazy today,OTHER
+Have you reached?,LOCATION_QUESTION
+How are you,WELLBEING_QUESTION
+"sorry, missed your call",APOLOGY
+Hi,GREETING
+Did you eat? 🙂,YES_NO_QUESTION
+"My bad, forgot 🙂",APOLOGY
+Got promoted today,CONGRATS
+Good night,GREETING
+How r u feeling now?,WELLBEING_QUESTION
+What time should I come?,TIME_QUESTION
+How have you been?,WELLBEING_QUESTION
+Watching a movie 🙂,OTHER
+By when can you send it?,TIME_QUESTION
+SHOULD I BOOK THE TICKETS?,YES_NO_QUESTION
+Thanks a lot!,THANKS
+LEAVING NOW,ACK_NEEDED
+Thanks for the meeting,THANKS
+What's your ETA? 🙂,TIME_QUESTION
+See you soon,ACK_NEEDED
+Please confirm 🙂,ACK_NEEDED
+What time should I come,TIME_QUESTION
+How r u feeling now?,WELLBEING_QUESTION
+How r u feeling now?,WELLBEING_QUESTION
+Really appreciate it,THANKS
+I'm here 🙂,ACK_NEEDED
+Cleared the interview 🙂,CONGRATS
+Pick up the phone,CALL_REQUEST
+I got the job!!,CONGRATS
+Where r u now?,LOCATION_QUESTION
+I passed the exam,CONGRATS
+That's funny,OTHER
+Give me a call when free,CALL_REQUEST
+Give me a call when free,CALL_REQUEST
+That's funny,OTHER
+Thank you so much,THANKS
+Ring me asap,CALL_REQUEST
+When are we leaving for the gym,TIME_QUESTION
+Should I book the tickets?,YES_NO_QUESTION
+Apologies for the delay,APOLOGY
+I saw Meera at the temple,OTHER
+Send me the address,LOCATION_QUESTION
+Call me 🙂,CALL_REQUEST
+SHOULD I BOOK THE TICKETS?,YES_NO_QUESTION
+Just finished lunch,OTHER
+Leaving now,ACK_NEEDED
+How are you,WELLBEING_QUESTION
+I saw Mom at the mall 🙂,OTHER
+THX FOR THE HELP,THANKS
+i got the job!!,CONGRATS
+Thanks a lot!,THANKS
+All good at home? 🙂,WELLBEING_QUESTION
+I'm here,ACK_NEEDED
+"Sorry, missed your call",APOLOGY
+really appreciate it,THANKS
+The traffic is crazy today,OTHER
+When will you reach?,TIME_QUESTION
+Thank you so much,THANKS
+how have you been?,WELLBEING_QUESTION
+Thanks a lot,THANKS
+It's a girl!,CONGRATS
+by when can you send it?,TIME_QUESTION
+HOW LONG WILL IT TAKE?,TIME_QUESTION
+We got engaged!,CONGRATS
+We got engaged,CONGRATS
+Which place is it? 🙂,LOCATION_QUESTION
+i'm here,ACK_NEEDED
+APOLOGIES FOR THE DELAY,APOLOGY
+I saw Mom at home,OTHER
+"Sorry, missed your call 🙂",APOLOGY
+Is it okay if I come over?,YES_NO_QUESTION
+That's funny,OTHER
+ON MY WAY,ACK_NEEDED
+Are you coming for coffee?,YES_NO_QUESTION
+Leaving now,ACK_NEEDED
+IS IT OKAY IF I COME OVER?,YES_NO_QUESTION
+How r u feeling now?,WELLBEING_QUESTION
+I'm here 🙂,ACK_NEEDED
+did you eat?,YES_NO_QUESTION
+Let me know,ACK_NEEDED
+how r u feeling now?,WELLBEING_QUESTION
+That's funny,OTHER
+Hii,GREETING
+Have you reached,LOCATION_QUESTION
+Sorry about yesterday,APOLOGY
+i'm here,ACK_NEEDED
+Apologies for the delay,APOLOGY
+It's a girl!,CONGRATS
+watching a movie,OTHER
+Hello,GREETING
+lol,OTHER
+Hi,GREETING
+Where are you?,LOCATION_QUESTION
+Sorry about yesterday 🙂,APOLOGY
+I saw Divya at the gym,OTHER
+Apologies for the delay,APOLOGY
+How's it going?,WELLBEING_QUESTION
+WHERE SHOULD WE MEET?,LOCATION_QUESTION
+"My bad, forgot",APOLOGY
+leaving now,ACK_NEEDED
+Did you eat,YES_NO_QUESTION
+have you reached?,LOCATION_QUESTION
+Good morning,GREETING
+When will you reach?,TIME_QUESTION
+Are you coming for the meeting?,YES_NO_QUESTION
+Call me,CALL_REQUEST
+Hii,GREETING
+"Sorry, missed your call",APOLOGY
+got promoted today,CONGRATS
+Call me,CALL_REQUEST
+Hi,GREETING
+Hey there,GREETING
+is it okay if i come over?,YES_NO_QUESTION
+On my way 🙂,ACK_NEEDED
+Which place is it?,LOCATION_QUESTION
+When will you reach?,TIME_QUESTION
+ON MY WAY,ACK_NEEDED
+I saw Rahul at home,OTHER
+How long will it take? 🙂,TIME_QUESTION
+On my way,ACK_NEEDED
+see you soon,ACK_NEEDED
+Thx for the help,THANKS
+Thanks for the meeting,THANKS
+APOLOGIES FOR THE DELAY,APOLOGY
+the match is crazy today,OTHER
+GIVE ME A CALL WHEN FREE,CALL_REQUEST
+We got engaged,CONGRATS
+Should I book the tickets? 🙂,YES_NO_QUESTION
+Got promoted today,CONGRATS
+apologies for the delay,APOLOGY
+How's it going,WELLBEING_QUESTION
+Where r u now?,LOCATION_QUESTION
+Can you call this evening?,YES_NO_QUESTION
+When will you reach?,TIME_QUESTION
+Can you call me back,CALL_REQUEST
+How have you been?,WELLBEING_QUESTION
+how have you been?,WELLBEING_QUESTION
+sorry i'm late,APOLOGY
+"My bad, forgot",APOLOGY
+On my way,ACK_NEEDED
+Which place is it?,LOCATION_QUESTION
+I PASSED THE EXAM,CONGRATS
+Got promoted today,CONGRATS
+Thanks a lot!,THANKS
+apologies for the delay,APOLOGY
+See you soon,ACK_NEEDED
+Is it okay if I come over? 🙂,YES_NO_QUESTION
+Let me know,ACK_NEEDED
+i passed the exam,CONGRATS
+I'm here,ACK_NEEDED
+That's funny,OTHER
+can you call me back?,CALL_REQUEST
+Will you be at college?,YES_NO_QUESTION
+By when can you send it?,TIME_QUESTION
+WHERE SHOULD WE MEET?,LOCATION_QUESTION
+Got promoted today,CONGRATS
+HOW R U FEELING NOW?,WELLBEING_QUESTION
+Pick up the phone,CALL_REQUEST
+what's your eta?,TIME_QUESTION
+Ring me asap 🙂,CALL_REQUEST
+How r u feeling now? 🙂,WELLBEING_QUESTION
+Thank you so much 🙂,THANKS
+Watching a movie,OTHER
+WATCHING A MOVIE,OTHER
+i got the job!!,CONGRATS
+GIVE ME A CALL WHEN FREE,CALL_REQUEST
+Hii,GREETING
+Pick up the phone,CALL_REQUEST
+Hello! 🙂,GREETING
+Can you call me back?,CALL_REQUEST
+Namaste 🙂,GREETING
+Have you reached?,LOCATION_QUESTION
+"My bad, forgot",APOLOGY
+Thanks a lot! 🙂,THANKS
+LEAVING NOW,ACK_NEEDED
+I saw Anna at the mall 🙂,OTHER
+All good at home,WELLBEING_QUESTION
+I passed the exam 🙂,CONGRATS
+I'm here,ACK_NEEDED
+Will you be at the station?,YES_NO_QUESTION
+When will you reach,TIME_QUESTION
+Good morning,GREETING
+Leaving now,ACK_NEEDED
+"My bad, forgot 🙂",APOLOGY
+All good at home,WELLBEING_QUESTION
+have you reached?,LOCATION_QUESTION
+Call me,CALL_REQUEST
+Hey there 🙂,GREETING
+Sorry I'm late,APOLOGY
+Just finished lunch,OTHER
+HELLO!,GREETING
+Thanks a lot!,THANKS
+Give me a call when free,CALL_REQUEST
+I'm here,ACK_NEEDED
+HOW HAVE YOU BEEN?,WELLBEING_QUESTION
+Thanks a lot! 🙂,THANKS
+Which place is it?,LOCATION_QUESTION
+GOT PROMOTED TODAY,CONGRATS
+Are you coming for cricket,YES_NO_QUESTION
+THANKS FOR CRICKET,THANKS
+when will you reach?,TIME_QUESTION
+THE WEATHER IS CRAZY TODAY,OTHER
+I saw Akka at the temple,OTHER
+It's a girl!,CONGRATS
+Do you want anything from the shop? 🙂,YES_NO_QUESTION
+Where should we meet,LOCATION_QUESTION
+How have you been? 🙂,WELLBEING_QUESTION
+Thanks for the party 🙂,THANKS
+Just finished cricket,OTHER
+I got the job!!,CONGRATS
+How r u feeling now,WELLBEING_QUESTION
+Hey there,GREETING
+Got promoted today,CONGRATS
+What time should I come?,TIME_QUESTION
+I SAW DIVYA AT THE MALL,OTHER
+Let me know 🙂,ACK_NEEDED
+We got engaged! 🙂,CONGRATS
+How r u feeling now? 🙂,WELLBEING_QUESTION
+Thanks a lot! 🙂,THANKS
+Give me a call when free,CALL_REQUEST
+HAVE YOU REACHED?,LOCATION_QUESTION
+Just finished the movie,OTHER
+THANK YOU SO MUCH,THANKS
+Sorry I'm late,APOLOGY
+Thank you so much 🙂,THANKS
+How r u feeling now?,WELLBEING_QUESTION
+Hey there,GREETING
+Cleared the interview,CONGRATS
+By when can you send it,TIME_QUESTION
+On my way,ACK_NEEDED
+Hello,GREETING
+Is it okay if I come over?,YES_NO_QUESTION
+ALL GOOD AT HOME?,WELLBEING_QUESTION
+GOT PROMOTED TODAY,CONGRATS
+See you soon,ACK_NEEDED
+Got promoted today,CONGRATS
+Thanks a lot!,THANKS
+Let me know,ACK_NEEDED
+WHICH PLACE IS IT?,LOCATION_QUESTION
+Can you call 7:30? 🙂,YES_NO_QUESTION
+Will you be at the station,YES_NO_QUESTION
+watching a movie,OTHER
+when are we leaving for the gym?,TIME_QUESTION
+Did you eat?,YES_NO_QUESTION
+I saw Divya at the cafe,OTHER
+Sorry I'm late,APOLOGY
+Ring me asap 🙂,CALL_REQUEST
+Let me know,ACK_NEEDED
+WATCHING A MOVIE,OTHER
+I saw Rahul at office 🙂,OTHER
+On my way 🙂,ACK_NEEDED
+All good at home,WELLBEING_QUESTION
+I got the job!!,CONGRATS
+LET ME KNOW,ACK_NEEDED
+How r u feeling now? 🙂,WELLBEING_QUESTION
+i saw ravi at the station,OTHER
+"Sorry, missed your call",APOLOGY
+Send me the address 🙂,LOCATION_QUESTION
+HAVE YOU REACHED?,LOCATION_QUESTION
+What's your ETA?,TIME_QUESTION
+Do you want anything from the shop?,YES_NO_QUESTION
+What's your ETA? 🙂,TIME_QUESTION
+That's funny,OTHER
+HII,GREETING
+What's your ETA?,TIME_QUESTION
+Thank you so much,THANKS
+Where are you,LOCATION_QUESTION
+That's funny,OTHER
+Where should we meet?,LOCATION_QUESTION
+I'm here 🙂,ACK_NEEDED
+WHEN ARE WE LEAVING FOR HOME?,TIME_QUESTION
+Which place is it? 🙂,LOCATION_QUESTION
+give me a call when free,CALL_REQUEST
+What time should I come?,TIME_QUESTION
+See you soon,ACK_NEEDED
+Good night,GREETING
+How r u feeling now?,WELLBEING_QUESTION
+Can you call me back?,CALL_REQUEST
+That's funny,OTHER
+The match is crazy today,OTHER
+Did you eat? 🙂,YES_NO_QUESTION
+Thanks a lot!,THANKS
+Pick up the phone,CALL_REQUEST
+Good night,GREETING
+How have you been? 🙂,WELLBEING_QUESTION
+HEY THERE,GREETING
+Thanks for dinner,THANKS
+That's funny 🙂,OTHER
+I got the job!!,CONGRATS
+where are you?,LOCATION_QUESTION
+good night,GREETING
+i got the job!!,CONGRATS
+Do you want anything from the shop?,YES_NO_QUESTION
+Thanks a lot,THANKS
+Pick up the phone,CALL_REQUEST
+Hi,GREETING
+All good at home? 🙂,WELLBEING_QUESTION
+Where are you,LOCATION_QUESTION
+Will you be at home?,YES_NO_QUESTION
+DO YOU WANT ANYTHING FROM THE SHOP?,YES_NO_QUESTION
+Got promoted today 🙂,CONGRATS
+Pick up the phone 🙂,CALL_REQUEST
+How r u feeling now? 🙂,WELLBEING_QUESTION
+Pick up the phone,CALL_REQUEST
+All good at home?,WELLBEING_QUESTION
+Call me,CALL_REQUEST
+NAMASTE,GREETING
+where are you?,LOCATION_QUESTION
+HOW HAVE YOU BEEN?,WELLBEING_QUESTION
+Have you reached?,LOCATION_QUESTION
+What's your ETA?,TIME_QUESTION
+Cleared the interview 🙂,CONGRATS
+sorry about yesterday,APOLOGY
+Give me a call when free,CALL_REQUEST
+Please confirm,ACK_NEEDED
+NAMASTE,GREETING
+lol,OTHER
+CAN YOU COME IN 10 MINS?,YES_NO_QUESTION
+Call me,CALL_REQUEST
+When will you reach?,TIME_QUESTION
+"my bad, forgot",APOLOGY
+Hi,GREETING
+Call me,CALL_REQUEST
+What time should I come?,TIME_QUESTION
+How are you?,WELLBEING_QUESTION
+Where are you?,LOCATION_QUESTION
+All good at home?,WELLBEING_QUESTION
+lol,OTHER
+ring me asap,CALL_REQUEST
+"Sorry, missed your call 🙂",APOLOGY
+Thanks a lot!,THANKS
+Are you coming for lunch?,YES_NO_QUESTION
+Sorry about yesterday,APOLOGY
+thanks for biryani,THANKS
+The traffic is crazy today,OTHER
+What's your ETA?,TIME_QUESTION
+What's your ETA?,TIME_QUESTION
+Did you eat,YES_NO_QUESTION
+Hii 🙂,GREETING
+HI,GREETING
+What's your ETA?,TIME_QUESTION
+Thanks a lot!,THANKS
+Thanks for the movie,THANKS
+Should I book the tickets? 🙂,YES_NO_QUESTION
+HOW'S IT GOING?,WELLBEING_QUESTION
+Namaste,GREETING
+Do you want anything from the shop?,YES_NO_QUESTION
+I'M HERE,ACK_NEEDED
+pick up the phone,CALL_REQUEST
+Give me a call when free,CALL_REQUEST
+thx for the help,THANKS
+It's a girl,CONGRATS
+Leaving now 🙂,ACK_NEEDED
+On my way 🙂,ACK_NEEDED
+Are you coming for the movie?,YES_NO_QUESTION
+BY WHEN CAN YOU SEND IT?,TIME_QUESTION
+Where should we meet? 🙂,LOCATION_QUESTION
+It's a girl! 🙂,CONGRATS
+Let me know,ACK_NEEDED
+lol,OTHER
+We got engaged! 🙂,CONGRATS
+Watching a movie,OTHER
+Ring me asap,CALL_REQUEST
+Where should we meet?,LOCATION_QUESTION
+On my way,ACK_NEEDED
+HAVE YOU REACHED?,LOCATION_QUESTION
+Where should we meet?,LOCATION_QUESTION
+where are you?,LOCATION_QUESTION
+PICK UP THE PHONE,CALL_REQUEST
+THE WEATHER IS CRAZY TODAY,OTHER
+Really appreciate it,THANKS
+Really appreciate it,THANKS
+How's it going?,WELLBEING_QUESTION
+Can you call tonight?,YES_NO_QUESTION
+Please confirm,ACK_NEEDED
+Thx for the help,THANKS
+"Sorry, missed your call",APOLOGY
+How long will it take?,TIME_QUESTION
+LEAVING NOW,ACK_NEEDED
+Ring me asap,CALL_REQUEST
+I GOT THE JOB!!,CONGRATS
+Are you coming for cricket?,YES_NO_QUESTION
+Is it okay if I come over,YES_NO_QUESTION
+CAN YOU CALL ME BACK?,CALL_REQUEST
+apologies for the delay,APOLOGY
+Hi,GREETING
+Which place is it,LOCATION_QUESTION
+Leaving now,ACK_NEEDED
+How are you,WELLBEING_QUESTION
+Pick up the phone 🙂,CALL_REQUEST
+HOW LONG WILL IT TAKE?,TIME_QUESTION
+Have you reached? 🙂,LOCATION_QUESTION
+Send me the address,LOCATION_QUESTION
+Give me a call when free,CALL_REQUEST
+good morning,GREETING
+That's funny,OTHER
+hello!,GREETING
+Cleared the interview,CONGRATS
+Good night,GREETING
+"My bad, forgot",APOLOGY
+sorry i'm late,APOLOGY
+Please confirm,ACK_NEEDED
+Thank you so much,THANKS
+HI,GREETING
+Thank you so much,THANKS
+hi,GREETING
+Give me a call when free,CALL_REQUEST
+JUST FINISHED THE PARTY,OTHER
+I'm here,ACK_NEEDED
+How r u feeling now? 🙂,WELLBEING_QUESTION
+Give me a call when free,CALL_REQUEST
+I saw John at the gym 🙂,OTHER
+Sorry about yesterday,APOLOGY
+I passed the exam,CONGRATS
+DID YOU EAT?,YES_NO_QUESTION
+Thx for the help,THANKS
+apologies for the delay,APOLOGY
+Should I book the tickets?,YES_NO_QUESTION
+Apologies for the delay,APOLOGY
+Should I book the tickets,YES_NO_QUESTION
+We got engaged!,CONGRATS
+Please confirm,ACK_NEEDED
+Did you eat? 🙂,YES_NO_QUESTION
+will you be at the station?,YES_NO_QUESTION
+When are we leaving for the station? 🙂,TIME_QUESTION
+Ring me asap,CALL_REQUEST
+HOW ARE YOU?,WELLBEING_QUESTION
+Will you be at the airport,YES_NO_QUESTION
+Thanks for biryani,THANKS
+CLEARED THE INTERVIEW,CONGRATS
+Good night,GREETING
+Do you want anything from the shop? 🙂,YES_NO_QUESTION
+Are you okay?,WELLBEING_QUESTION
+Can you call 7:30?,YES_NO_QUESTION
+CAN YOU CALL ME BACK?,CALL_REQUEST
+On my way 🙂,ACK_NEEDED
+"my bad, forgot",APOLOGY
+WHERE SHOULD WE MEET?,LOCATION_QUESTION
+Got promoted today,CONGRATS
+"Sorry, missed your call 🙂",APOLOGY
+On my way,ACK_NEEDED
+Thanks a lot!,THANKS
+Which place is it?,LOCATION_QUESTION
+i got the job!!,CONGRATS
+have you reached?,LOCATION_QUESTION
+Thank you so much 🙂,THANKS
+How have you been?,WELLBEING_QUESTION
+Really appreciate it,THANKS
+HOW R U FEELING NOW?,WELLBEING_QUESTION
+LOL,OTHER
+Really appreciate it,THANKS
+"My bad, forgot",APOLOGY
+How are you?,WELLBEING_QUESTION
+Which place is it? 🙂,LOCATION_QUESTION
+are you coming for the movie?,YES_NO_QUESTION
+See you soon,ACK_NEEDED
+Where are you?,LOCATION_QUESTION
+See you soon,ACK_NEEDED
+THE TRAFFIC IS CRAZY TODAY,OTHER
+THANKS A LOT!,THANKS
+Apologies for the delay 🙂,APOLOGY
+CAN YOU CALL ME BACK?,CALL_REQUEST
+Hi,GREETING
+Is it okay if I come over?,YES_NO_QUESTION
+PICK UP THE PHONE,CALL_REQUEST
+Ring me asap 🙂,CALL_REQUEST
+Call me 🙂,CALL_REQUEST
+when will you reach?,TIME_QUESTION
+that's funny,OTHER
+It's a girl!,CONGRATS
+Did you eat? 🙂,YES_NO_QUESTION
+sorry about yesterday,APOLOGY
+I passed the exam 🙂,CONGRATS
+I passed the exam,CONGRATS
+That's funny,OTHER
+lol,OTHER
+Can you call 6?,YES_NO_QUESTION
+send me the address,LOCATION_QUESTION
+call me,CALL_REQUEST
+Good morning,GREETING
+Thx for the help 🙂,THANKS
+What's your ETA?,TIME_QUESTION
+"my bad, forgot",APOLOGY
+lol,OTHER
+By when can you send it? 🙂,TIME_QUESTION
+How have you been?,WELLBEING_QUESTION
+Where r u now?,LOCATION_QUESTION
+WHERE ARE YOU?,LOCATION_QUESTION
+Hey there,GREETING
+"Sorry, missed your call",APOLOGY
+Thx for the help,THANKS
+i saw sneha at the temple,OTHER
+hi,GREETING
+Did you eat?,YES_NO_QUESTION
+I got the job,CONGRATS
+HEY THERE,GREETING
+I'm here,ACK_NEEDED
+Apologies for the delay,APOLOGY
+Give me a call when free,CALL_REQUEST
+THANKS FOR THE PARTY,THANKS
+How long will it take,TIME_QUESTION
+It's a girl!,CONGRATS
+Please confirm 🙂,ACK_NEEDED
+What time should I come,TIME_QUESTION
+Can you help this evening?,YES_NO_QUESTION
+Thank you so much,THANKS
+got promoted today,CONGRATS
+Where r u now,LOCATION_QUESTION
+Pick up the phone 🙂,CALL_REQUEST
+It's a girl! 🙂,CONGRATS
+Just finished the party,OTHER
+Hey there 🙂,GREETING
+"Sorry, missed your call",APOLOGY
+Send me the address,LOCATION_QUESTION
+THX FOR THE HELP,THANKS
+LET ME KNOW,ACK_NEEDED
+Namaste,GREETING
+Namaste,GREETING
+Can you call me back,CALL_REQUEST
+I'm here,ACK_NEEDED
+Thx for the help,THANKS
+i saw ravi at home,OTHER
+Have you reached? 🙂,LOCATION_QUESTION
+Just finished the party,OTHER
+Sorry I'm late 🙂,APOLOGY
+Where should we meet? 🙂,LOCATION_QUESTION
+I passed the exam,CONGRATS
+GOOD NIGHT,GREETING
+just finished the movie,OTHER
+Watching a movie,OTHER
+Hi,GREETING
+Is it okay if I come over?,YES_NO_QUESTION
+Have you reached?,LOCATION_QUESTION
+Hey there,GREETING
+Hello! 🙂,GREETING
+Where should we meet,LOCATION_QUESTION
+What's your ETA?,TIME_QUESTION
+Sorry about yesterday,APOLOGY
+Where should we meet?,LOCATION_QUESTION
+Are you okay?,WELLBEING_QUESTION
+Pick up the phone 🙂,CALL_REQUEST
+Really appreciate it,THANKS
+Good morning,GREETING
+Good night,GREETING
+"sorry, missed your call",APOLOGY
+"My bad, forgot 🙂",APOLOGY
+Pick up the phone 🙂,CALL_REQUEST
+the traffic is crazy today,OTHER
+Good morning,GREETING
+where r u now?,LOCATION_QUESTION
+by when can you send it?,TIME_QUESTION
+sorry i'm late,APOLOGY
+DO YOU WANT ANYTHING FROM THE SHOP?,YES_NO_QUESTION
+Just finished cricket,OTHER
+Got promoted today,CONGRATS
+Cleared the interview,CONGRATS
+By when can you send it?,TIME_QUESTION
+give me a call when free,CALL_REQUEST
+Hi,GREETING
+Can you call me back?,CALL_REQUEST
+By when can you send it?,TIME_QUESTION
+DID YOU EAT?,YES_NO_QUESTION
+When are we leaving for the gym?,TIME_QUESTION
+"SORRY, MISSED YOUR CALL",APOLOGY
+Sorry about yesterday 🙂,APOLOGY
+Got promoted today,CONGRATS
+ring me asap,CALL_REQUEST
+How have you been?,WELLBEING_QUESTION
+Sorry about yesterday,APOLOGY
+SEND ME THE ADDRESS,LOCATION_QUESTION
+Call me,CALL_REQUEST
+which place is it?,LOCATION_QUESTION
+THANKS FOR COFFEE,THANKS
+Cleared the interview,CONGRATS
+Thx for the help 🙂,THANKS
+Send me the address,LOCATION_QUESTION
+Are you okay? 🙂,WELLBEING_QUESTION
+The match is crazy today,OTHER
+How r u feeling now? 🙂,WELLBEING_QUESTION
+Give me a call when free,CALL_REQUEST
+the weather is crazy today,OTHER
+Thanks for the party,THANKS
+Do you want anything from the shop? 🙂,YES_NO_QUESTION
+How long will it take?,TIME_QUESTION
+Can you call me back? 🙂,CALL_REQUEST
+"SORRY, MISSED YOUR CALL",APOLOGY
+Namaste,GREETING
+Pick up the phone,CALL_REQUEST
+Good morning,GREETING
+How long will it take?,TIME_QUESTION
+ring me asap,CALL_REQUEST
+Cleared the interview,CONGRATS
+WHERE R U NOW?,LOCATION_QUESTION
+HOW ARE YOU?,WELLBEING_QUESTION
+on my way,ACK_NEEDED
+"My bad, forgot",APOLOGY
+Thanks a lot,THANKS
+Where are you? 🙂,LOCATION_QUESTION
+got promoted today,CONGRATS
+When will you reach?,TIME_QUESTION
+How are you? 🙂,WELLBEING_QUESTION
+Cleared the interview 🙂,CONGRATS
+WE GOT ENGAGED!,CONGRATS
+how are you?,WELLBEING_QUESTION
+SORRY I'M LATE,APOLOGY
+All good at home,WELLBEING_QUESTION
+Let me know,ACK_NEEDED
+"my bad, forgot",APOLOGY
+Have you reached? 🙂,LOCATION_QUESTION
+By when can you send it?,TIME_QUESTION
+How's it going,WELLBEING_QUESTION
+Where should we meet?,LOCATION_QUESTION
+The match is crazy today,OTHER
+watching a movie,OTHER
+Sorry about yesterday,APOLOGY
+can you call noon?,YES_NO_QUESTION
+HOW ARE YOU?,WELLBEING_QUESTION
+I got the job!!,CONGRATS
+How's it going?,WELLBEING_QUESTION
+Call me,CALL_REQUEST
+THX FOR THE HELP,THANKS
+Leaving now,ACK_NEEDED
+RING ME ASAP,CALL_REQUEST
+Hii 🙂,GREETING
+Will you be at the airport,YES_NO_QUESTION
+Have you reached?,LOCATION_QUESTION
+Hello! 🙂,GREETING
+can you call 8 pm?,YES_NO_QUESTION
+hii,GREETING
+Is it okay if I come over?,YES_NO_QUESTION
+Where are you?,LOCATION_QUESTION
+Are you coming for biryani?,YES_NO_QUESTION
+CAN YOU CALL ME BACK?,CALL_REQUEST
+Hii,GREETING
+Are you coming for dinner,YES_NO_QUESTION
+call me,CALL_REQUEST
+Thanks a lot! 🙂,THANKS
+by when can you send it?,TIME_QUESTION
+Have you reached?,LOCATION_QUESTION
+which place is it?,LOCATION_QUESTION
+Are you okay?,WELLBEING_QUESTION
+Did you eat? 🙂,YES_NO_QUESTION
+Ring me asap 🙂,CALL_REQUEST
+I got the job!!,CONGRATS
+Give me a call when free,CALL_REQUEST
+sorry i'm late,APOLOGY
+Are you coming for cricket?,YES_NO_QUESTION
+Thank you so much 🙂,THANKS
+watching a movie,OTHER
+What's your ETA?,TIME_QUESTION
+Where should we meet?,LOCATION_QUESTION
+Call me,CALL_REQUEST
+How are you,WELLBEING_QUESTION
+how are you?,WELLBEING_QUESTION
+Let me know,ACK_NEEDED
+I'm here 🙂,ACK_NEEDED
+HEY THERE,GREETING
+By when can you send it,TIME_QUESTION
+Thx for the help,THANKS
+Is it okay if I come over?,YES_NO_QUESTION
+Hii,GREETING
+it's a girl!,CONGRATS
+Are you okay?,WELLBEING_QUESTION
+how long will it take?,TIME_QUESTION
+hi,GREETING
+Should I book the tickets?,YES_NO_QUESTION
+Will you be at the mall? 🙂,YES_NO_QUESTION
+Thx for the help,THANKS
+How r u feeling now?,WELLBEING_QUESTION
+HELLO!,GREETING
+Send me the address 🙂,LOCATION_QUESTION
+GOT PROMOTED TODAY,CONGRATS
+are you okay?,WELLBEING_QUESTION
+Leaving now 🙂,ACK_NEEDED
+Thank you so much,THANKS
+Namaste 🙂,GREETING
+How long will it take?,TIME_QUESTION
+Hi,GREETING
+Sorry I'm late,APOLOGY
+Send me the address,LOCATION_QUESTION
+Sorry I'm late,APOLOGY
+When will you reach,TIME_QUESTION
+What's your ETA?,TIME_QUESTION
+Have you reached?,LOCATION_QUESTION
+Call me,CALL_REQUEST
+Which place is it,LOCATION_QUESTION
+Have you reached?,LOCATION_QUESTION
+Send me the address,LOCATION_QUESTION
+Where should we meet?,LOCATION_QUESTION
+Is it okay if I come over? 🙂,YES_NO_QUESTION
+All good at home,WELLBEING_QUESTION
+good night,GREETING
+Pick up the phone,CALL_REQUEST
+It's a girl! 🙂,CONGRATS
+It's a girl,CONGRATS
+hi,GREETING
+Good night,GREETING
+Pick up the phone,CALL_REQUEST
+lol,OTHER
+where are you?,LOCATION_QUESTION
+What's your ETA?,TIME_QUESTION
+"My bad, forgot 🙂",APOLOGY
+CALL ME,CALL_REQUEST
+Thank you so much,THANKS
+CAN YOU CALL NOON?,YES_NO_QUESTION
+sorry about yesterday,APOLOGY
+GIVE ME A CALL WHEN FREE,CALL_REQUEST
+Will you be at your place?,YES_NO_QUESTION
+Sorry I'm late,APOLOGY
+Just finished lunch,OTHER
+Did you eat,YES_NO_QUESTION
+How r u feeling now?,WELLBEING_QUESTION
+Hii,GREETING
+ARE YOU OKAY?,WELLBEING_QUESTION
+"My bad, forgot",APOLOGY
+Sorry about yesterday 🙂,APOLOGY
+Call me,CALL_REQUEST
+got promoted today,CONGRATS
+Please confirm,ACK_NEEDED
+HII,GREETING
+Are you coming for biryani,YES_NO_QUESTION
+how r u feeling now?,WELLBEING_QUESTION
+I'm here 🙂,ACK_NEEDED
+How long will it take?,TIME_QUESTION
+How r u feeling now?,WELLBEING_QUESTION
+Thank you so much,THANKS
+See you soon 🙂,ACK_NEEDED
+Just finished the party,OTHER
+the traffic is crazy today,OTHER
+Are you coming for dinner?,YES_NO_QUESTION
+WE GOT ENGAGED!,CONGRATS
+Just finished the meeting,OTHER
+let me know,ACK_NEEDED
+"My bad, forgot",APOLOGY
+Should I book the tickets?,YES_NO_QUESTION
+APOLOGIES FOR THE DELAY,APOLOGY
+we got engaged!,CONGRATS
+Good night,GREETING
+IT'S A GIRL!,CONGRATS
+Can you help 8 pm?,YES_NO_QUESTION
+Hello!,GREETING
+"SORRY, MISSED YOUR CALL",APOLOGY
+got promoted today,CONGRATS
+Are you coming for biryani?,YES_NO_QUESTION
+HII,GREETING
+"My bad, forgot",APOLOGY
+Can you call me back? 🙂,CALL_REQUEST
+GIVE ME A CALL WHEN FREE,CALL_REQUEST
+"My bad, forgot",APOLOGY
+Can you call me back?,CALL_REQUEST
+WATCHING A MOVIE,OTHER
+I'm here 🙂,ACK_NEEDED
+Sorry I'm late 🙂,APOLOGY
+Where are you? 🙂,LOCATION_QUESTION
+good night,GREETING
+Just finished coffee 🙂,OTHER
+Ring me asap,CALL_REQUEST
+JUST FINISHED DINNER,OTHER
+Are you okay?,WELLBEING_QUESTION
+See you soon,ACK_NEEDED
+Give me a call when free,CALL_REQUEST
+Send me the address,LOCATION_QUESTION
+Pick up the phone,CALL_REQUEST
+I passed the exam,CONGRATS
+What time should I come?,TIME_QUESTION
+SORRY ABOUT YESTERDAY,APOLOGY
+"Sorry, missed your call",APOLOGY
+CALL ME,CALL_REQUEST
+Watching a movie,OTHER
+good morning,GREETING
+thx for the help,THANKS
+Where are you?,LOCATION_QUESTION
+Apologies for the delay 🙂,APOLOGY
+How r u feeling now?,WELLBEING_QUESTION
+lol,OTHER
+Will you be at the mall? 🙂,YES_NO_QUESTION
+Cleared the interview,CONGRATS
+Which place is it? 🙂,LOCATION_QUESTION
+Thanks a lot!,THANKS
+When will you reach,TIME_QUESTION
+All good at home? 🙂,WELLBEING_QUESTION
+Are you coming for cricket?,YES_NO_QUESTION
+Got promoted today,CONGRATS
+Where r u now? 🙂,LOCATION_QUESTION
+HAVE YOU REACHED?,LOCATION_QUESTION
+Are you coming for the party,YES_NO_QUESTION
+Please confirm,ACK_NEEDED
+Hey there 🙂,GREETING
+"SORRY, MISSED YOUR CALL",APOLOGY
+I PASSED THE EXAM,CONGRATS
+THANKS A LOT!,THANKS
+How are you? 🙂,WELLBEING_QUESTION
+By when can you send it,TIME_QUESTION
+Will you be at the cafe?,YES_NO_QUESTION
+Where r u now?,LOCATION_QUESTION
+How long will it take,TIME_QUESTION
+THANK YOU SO MUCH,THANKS
+Can you help 10 am?,YES_NO_QUESTION
+Can you help noon,YES_NO_QUESTION
+Call me 🙂,CALL_REQUEST
+What's your ETA,TIME_QUESTION
+I got the job!!,CONGRATS
+Sorry I'm late,APOLOGY
+Ring me asap,CALL_REQUEST
+do you want anything from the shop?,YES_NO_QUESTION
+are you okay?,WELLBEING_QUESTION
+Leaving now,ACK_NEEDED
+which place is it?,LOCATION_QUESTION
+When are we leaving for home?,TIME_QUESTION
+ON MY WAY,ACK_NEEDED
+APOLOGIES FOR THE DELAY,APOLOGY
+HI,GREETING
+Watching a movie,OTHER
+Where r u now?,LOCATION_QUESTION
+Apologies for the delay,APOLOGY
+Apologies for the delay,APOLOGY
+Have you reached?,LOCATION_QUESTION
+Really appreciate it,THANKS
+The weather is crazy today 🙂,OTHER
+Can you call me back? 🙂,CALL_REQUEST
+SHOULD I BOOK THE TICKETS?,YES_NO_QUESTION
+The match is crazy today,OTHER
+Are you coming for dinner?,YES_NO_QUESTION
+How long will it take?,TIME_QUESTION
+"My bad, forgot",APOLOGY
+When are we leaving for the station? 🙂,TIME_QUESTION
+Thx for the help 🙂,THANKS
+Is it okay if I come over?,YES_NO_QUESTION
+Got promoted today,CONGRATS
+See you soon 🙂,ACK_NEEDED
+Please confirm,ACK_NEEDED
+Thank you so much 🙂,THANKS
+How's it going?,WELLBEING_QUESTION
+"Sorry, missed your call",APOLOGY
+Can you call me back,CALL_REQUEST
+will you be at the temple?,YES_NO_QUESTION
+Good morning,GREETING
+which place is it?,LOCATION_QUESTION
+Apologies for the delay,APOLOGY
+Sorry about yesterday,APOLOGY
+Can you call after lunch? 🙂,YES_NO_QUESTION
+Where should we meet? 🙂,LOCATION_QUESTION
+how are you?,WELLBEING_QUESTION
+Leaving now 🙂,ACK_NEEDED
+I saw Sneha at the station 🙂,OTHER
+Good morning,GREETING
+call me,CALL_REQUEST
+Sorry about yesterday,APOLOGY
+Is it okay if I come over? 🙂,YES_NO_QUESTION
+CAN YOU CALL ME BACK?,CALL_REQUEST
+THE MATCH IS CRAZY TODAY,OTHER
+How's it going?,WELLBEING_QUESTION
+HAVE YOU REACHED?,LOCATION_QUESTION
+we got engaged!,CONGRATS
+How long will it take?,TIME_QUESTION
+Which place is it?,LOCATION_QUESTION
+All good at home?,WELLBEING_QUESTION
+Thank you so much,THANKS
+By when can you send it,TIME_QUESTION
+Are you coming for cricket?,YES_NO_QUESTION
+will you be at home?,YES_NO_QUESTION
+how's it going?,WELLBEING_QUESTION
+When will you reach?,TIME_QUESTION
+We got engaged! 🙂,CONGRATS
+Sorry I'm late,APOLOGY
+When are we leaving for the station?,TIME_QUESTION
+Hi,GREETING
+DO YOU WANT ANYTHING FROM THE SHOP?,YES_NO_QUESTION
+How have you been?,WELLBEING_QUESTION
+Will you be at the temple? 🙂,YES_NO_QUESTION
+sorry i'm late,APOLOGY
+The weather is crazy today,OTHER
+By when can you send it,TIME_QUESTION
+Really appreciate it,THANKS
+HOW R U FEELING NOW?,WELLBEING_QUESTION
+on my way,ACK_NEEDED
+LEAVING NOW,ACK_NEEDED
+Hey there,GREETING
+are you coming for cricket?,YES_NO_QUESTION
+GOOD NIGHT,GREETING
+i got the job!!,CONGRATS
+How are you?,WELLBEING_QUESTION
+Just finished the movie,OTHER
+CALL ME,CALL_REQUEST
+Can you call noon,YES_NO_QUESTION
+Really appreciate it,THANKS
+Where are you?,LOCATION_QUESTION
+Thanks for the meeting,THANKS
+Is it okay if I come over?,YES_NO_QUESTION
+On my way,ACK_NEEDED
+Send me the address 🙂,LOCATION_QUESTION
+WHERE ARE YOU?,LOCATION_QUESTION
+hii,GREETING
+HOW ARE YOU?,WELLBEING_QUESTION
+CALL ME,CALL_REQUEST
+When are we leaving for your place? 🙂,TIME_QUESTION
+thanks for coffee,THANKS
+What's your ETA?,TIME_QUESTION
+WILL YOU BE AT THE MALL?,YES_NO_QUESTION
+Cleared the interview,CONGRATS
+I'm here,ACK_NEEDED
+I'M HERE,ACK_NEEDED
+when are we leaving for the cafe?,TIME_QUESTION
+that's funny,OTHER
+Hey there,GREETING
+good night,GREETING
+Thanks a lot! 🙂,THANKS
+WHEN WILL YOU REACH?,TIME_QUESTION
+Please confirm,ACK_NEEDED
+Thanks for biryani,THANKS
+How r u feeling now?,WELLBEING_QUESTION
+IS IT OKAY IF I COME OVER?,YES_NO_QUESTION
+"Sorry, missed your call",APOLOGY
+When are we leaving for the station,TIME_QUESTION
+RING ME ASAP,CALL_REQUEST
+"Sorry, missed your call",APOLOGY
+THANK YOU SO MUCH,THANKS
+Should I book the tickets?,YES_NO_QUESTION
+How r u feeling now?,WELLBEING_QUESTION
+All good at home?,WELLBEING_QUESTION
+Watching a movie 🙂,OTHER
+Sorry I'm late,APOLOGY
+Hello,GREETING
+"My bad, forgot",APOLOGY
+Where should we meet,LOCATION_QUESTION
+are you okay?,WELLBEING_QUESTION
+What's your ETA?,TIME_QUESTION
+Please confirm,ACK_NEEDED
+"Sorry, missed your call",APOLOGY
+Send me the address,LOCATION_QUESTION
+Call me,CALL_REQUEST
+How r u feeling now?,WELLBEING_QUESTION
+namaste,GREETING
+Call me,CALL_REQUEST
+GOT PROMOTED TODAY,CONGRATS
+Let me know,ACK_NEEDED
+Namaste,GREETING
+Apologies for the delay 🙂,APOLOGY
+Where r u now? 🙂,LOCATION_QUESTION
+Sorry I'm late,APOLOGY
+Cleared the interview,CONGRATS
+How have you been?,WELLBEING_QUESTION
+When are we leaving for the gym?,TIME_QUESTION
+What's your ETA?,TIME_QUESTION
+HOW LONG WILL IT TAKE?,TIME_QUESTION
+"My bad, forgot",APOLOGY
+THANKS A LOT!,THANKS
+"Sorry, missed your call",APOLOGY
+All good at home? 🙂,WELLBEING_QUESTION
+Good night,GREETING
+When will you reach?,TIME_QUESTION
+It's a girl!,CONGRATS
+How are you?,WELLBEING_QUESTION
+LET ME KNOW,ACK_NEEDED
+lol,OTHER
+got promoted today,CONGRATS
+Let me know 🙂,ACK_NEEDED
+i saw anna at home,OTHER
+good morning,GREETING
+Cleared the interview,CONGRATS
+Where r u now? 🙂,LOCATION_QUESTION
+Where are you?,LOCATION_QUESTION
+PLEASE CONFIRM,ACK_NEEDED
+How are you? 🙂,WELLBEING_QUESTION
+Thanks a lot!,THANKS
+What time should I come?,TIME_QUESTION
+Pick up the phone,CALL_REQUEST
+When will you reach?,TIME_QUESTION
+Namaste,GREETING
+Thanks for dinner,THANKS
+on my way,ACK_NEEDED
+Where should we meet? 🙂,LOCATION_QUESTION
+by when can you send it?,TIME_QUESTION
+thanks for the meeting,THANKS
+Do you want anything from the shop?,YES_NO_QUESTION
+What's your ETA? 🙂,TIME_QUESTION
+apologies for the delay,APOLOGY
+"My bad, forgot",APOLOGY
+How are you?,WELLBEING_QUESTION
+Sorry about yesterday,APOLOGY
+Sorry about yesterday,APOLOGY
+By when can you send it,TIME_QUESTION
+HII,GREETING
+Cleared the interview,CONGRATS
+have you reached?,LOCATION_QUESTION
+Do you want anything from the shop,YES_NO_QUESTION
+GIVE ME A CALL WHEN FREE,CALL_REQUEST
+I'm here,ACK_NEEDED
+Give me a call when free,CALL_REQUEST
+We got engaged,CONGRATS
+Do you want anything from the shop,YES_NO_QUESTION
+really appreciate it,THANKS
+Cleared the interview 🙂,CONGRATS
+When are we leaving for home?,TIME_QUESTION
+I GOT THE JOB!!,CONGRATS
+LOL,OTHER
+Got promoted today,CONGRATS
+thank you so much,THANKS
+How long will it take?,TIME_QUESTION
+Are you okay?,WELLBEING_QUESTION
+Just finished the meeting,OTHER
+SORRY ABOUT YESTERDAY,APOLOGY
+Sorry I'm late,APOLOGY
+Ring me asap,CALL_REQUEST
+Where r u now? 🙂,LOCATION_QUESTION
+"sorry, missed your call",APOLOGY
+Sorry about yesterday,APOLOGY
+I SAW RAVI AT THE AIRPORT,OTHER
+I'm here,ACK_NEEDED
+have you reached?,LOCATION_QUESTION
+Please confirm,ACK_NEEDED
+it's a girl!,CONGRATS
+Really appreciate it,THANKS
+How r u feeling now?,WELLBEING_QUESTION
+CAN YOU HELP 8 PM?,YES_NO_QUESTION
+REALLY APPRECIATE IT,THANKS
+SORRY ABOUT YESTERDAY,APOLOGY
+Hey there,GREETING
+thank you so much,THANKS
+lol,OTHER
+NAMASTE,GREETING
+Leaving now,ACK_NEEDED
+All good at home? 🙂,WELLBEING_QUESTION
+Thank you so much,THANKS
+How's it going?,WELLBEING_QUESTION
+Where are you?,LOCATION_QUESTION
+BY WHEN CAN YOU SEND IT?,TIME_QUESTION
+sorry about yesterday,APOLOGY
+Have you reached? 🙂,LOCATION_QUESTION
+ARE YOU OKAY?,WELLBEING_QUESTION
+What's your ETA?,TIME_QUESTION
+Are you coming for cricket,YES_NO_QUESTION
+Where should we meet,LOCATION_QUESTION
+hi,GREETING
+IS IT OKAY IF I COME OVER?,YES_NO_QUESTION
+Send me the address,LOCATION_QUESTION
+Hii,GREETING
+Call me,CALL_REQUEST
+I passed the exam,CONGRATS
+I passed the exam,CONGRATS
+Hello,GREETING
+that's funny,OTHER
+lol,OTHER
+Ring me asap 🙂,CALL_REQUEST
+Ring me asap,CALL_REQUEST
+HOW R U FEELING NOW?,WELLBEING_QUESTION
+Should I book the tickets?,YES_NO_QUESTION
+Will you be at your place? 🙂,YES_NO_QUESTION
+JUST FINISHED DINNER,OTHER
+Can you call me back?,CALL_REQUEST
+WHERE ARE YOU?,LOCATION_QUESTION
+lol,OTHER
+lol,OTHER
+I passed the exam,CONGRATS
+Thx for the help 🙂,THANKS
+Ring me asap 🙂,CALL_REQUEST
+Where r u now? 🙂,LOCATION_QUESTION
+Leaving now,ACK_NEEDED
+How long will it take?,TIME_QUESTION
+"Sorry, missed your call",APOLOGY
+should i book the tickets?,YES_NO_QUESTION
+Thanks a lot! 🙂,THANKS
+LOL,OTHER
+Just finished the party,OTHER
+See you soon,ACK_NEEDED
+Can you call me back? 🙂,CALL_REQUEST
+"My bad, forgot",APOLOGY
+Sorry I'm late,APOLOGY
+Really appreciate it,THANKS
+have you reached?,LOCATION_QUESTION
+i got the job!!,CONGRATS
+I passed the exam,CONGRATS
+Did you eat,YES_NO_QUESTION
+By when can you send it?,TIME_QUESTION
+Got promoted today,CONGRATS
+HOW R U FEELING NOW?,WELLBEING_QUESTION
+Got promoted today 🙂,CONGRATS
+ARE YOU COMING FOR DINNER?,YES_NO_QUESTION
+it's a girl!,CONGRATS
+I passed the exam,CONGRATS
+Ring me asap,CALL_REQUEST
+I got the job!!,CONGRATS
+I PASSED THE EXAM,CONGRATS
+How r u feeling now?,WELLBEING_QUESTION
+Are you coming for the movie,YES_NO_QUESTION
+cleared the interview,CONGRATS
+Sorry about yesterday 🙂,APOLOGY
+How are you,WELLBEING_QUESTION
+Where r u now?,LOCATION_QUESTION
+Thx for the help,THANKS
+By when can you send it? 🙂,TIME_QUESTION
+"My bad, forgot",APOLOGY
+Thank you so much,THANKS
+Sorry about yesterday 🙂,APOLOGY
+"MY BAD, FORGOT",APOLOGY
+The traffic is crazy today 🙂,OTHER
+Call me,CALL_REQUEST
+good night,GREETING
+Which place is it?,LOCATION_QUESTION
+HOW'S IT GOING?,WELLBEING_QUESTION
+HELLO!,GREETING
+What time should I come?,TIME_QUESTION
+See you soon,ACK_NEEDED
+LEAVING NOW,ACK_NEEDED
+WHERE ARE YOU?,LOCATION_QUESTION
+WATCHING A MOVIE,OTHER
+"MY BAD, FORGOT",APOLOGY
+By when can you send it?,TIME_QUESTION
+I passed the exam,CONGRATS
+How are you,WELLBEING_QUESTION
+"Sorry, missed your call",APOLOGY
+SORRY ABOUT YESTERDAY,APOLOGY
+Thank you so much,THANKS
+Call me 🙂,CALL_REQUEST
+How r u feeling now?,WELLBEING_QUESTION
+Got promoted today,CONGRATS
+lol,OTHER
+HOW R U FEELING NOW?,WELLBEING_QUESTION
+good night,GREETING
+I'm here 🙂,ACK_NEEDED
+Good night,GREETING
+THX FOR THE HELP,THANKS
+Thanks for the meeting,THANKS
+Really appreciate it,THANKS
+See you soon,ACK_NEEDED
+Call me,CALL_REQUEST
+Hello,GREETING
+How long will it take? 🙂,TIME_QUESTION
+GOT PROMOTED TODAY,CONGRATS
+Thanks a lot!,THANKS
+How long will it take,TIME_QUESTION
+Cleared the interview,CONGRATS
+How are you?,WELLBEING_QUESTION
+When are we leaving for the mall?,TIME_QUESTION
+How are you? 🙂,WELLBEING_QUESTION
+got promoted today,CONGRATS
+Which place is it?,LOCATION_QUESTION
+All good at home,WELLBEING_QUESTION
+thanks for the meeting,THANKS
+Please confirm 🙂,ACK_NEEDED
+What time should I come,TIME_QUESTION
+Where should we meet?,LOCATION_QUESTION
+thanks for the meeting,THANKS
+How's it going?,WELLBEING_QUESTION
+hi,GREETING
+hey there,GREETING
+Ring me asap,CALL_REQUEST
+I saw Ravi at your place,OTHER
+I got the job!! 🙂,CONGRATS
+Which place is it?,LOCATION_QUESTION
+thanks for cricket,THANKS
+Namaste 🙂,GREETING
+HOW'S IT GOING?,WELLBEING_QUESTION
+Have you reached?,LOCATION_QUESTION
+THANK YOU SO MUCH,THANKS
+How's it going?,WELLBEING_QUESTION
+How have you been,WELLBEING_QUESTION
+GOT PROMOTED TODAY,CONGRATS
+ON MY WAY,ACK_NEEDED
+Hii,GREETING
+DID YOU EAT?,YES_NO_QUESTION
+We got engaged!,CONGRATS
+Cleared the interview,CONGRATS
+Hii,GREETING
+Thank you so much 🙂,THANKS
+"My bad, forgot",APOLOGY
+Thx for the help,THANKS
+Good morning 🙂,GREETING
+When are we leaving for the airport?,TIME_QUESTION
+How are you,WELLBEING_QUESTION
+"My bad, forgot",APOLOGY
+ARE YOU COMING FOR DINNER?,YES_NO_QUESTION
+When will you reach? 🙂,TIME_QUESTION
+what's your eta?,TIME_QUESTION
+Thanks for coffee,THANKS
+How are you?,WELLBEING_QUESTION
+Where are you?,LOCATION_QUESTION
+See you soon,ACK_NEEDED
+Send me the address,LOCATION_QUESTION
+Will you be at home?,YES_NO_QUESTION
+where r u now?,LOCATION_QUESTION
+How have you been?,WELLBEING_QUESTION
+HOW HAVE YOU BEEN?,WELLBEING_QUESTION
+Have you reached,LOCATION_QUESTION
+Thank you so much,THANKS
+I passed the exam,CONGRATS
+I passed the exam,CONGRATS
+Did you eat?,YES_NO_QUESTION
+SHOULD I BOOK THE TICKETS?,YES_NO_QUESTION
+Good night,GREETING
+Is it okay if I come over? 🙂,YES_NO_QUESTION
+Did you eat?,YES_NO_QUESTION
+Are you okay?,WELLBEING_QUESTION
+lol,OTHER
+Are you okay? 🙂,WELLBEING_QUESTION
+Where are you? 🙂,LOCATION_QUESTION
+THANKS FOR THE PARTY,THANKS
+Watching a movie,OTHER
+Will you be at the station? 🙂,YES_NO_QUESTION
+I got the job!!,CONGRATS
+Send me the address,LOCATION_QUESTION
+Thanks for the party,THANKS
+When will you reach? 🙂,TIME_QUESTION
+let me know,ACK_NEEDED
+Leaving now,ACK_NEEDED
+"Sorry, missed your call",APOLOGY
+By when can you send it?,TIME_QUESTION
+Really appreciate it,THANKS
+"My bad, forgot",APOLOGY
+I saw Akka at the mall,OTHER
+Which place is it?,LOCATION_QUESTION
+How are you? 🙂,WELLBEING_QUESTION
+by when can you send it?,TIME_QUESTION
+Can you help tomorrow,YES_NO_QUESTION
+What's your ETA?,TIME_QUESTION
+Can you call me back?,CALL_REQUEST
+Just finished biryani,OTHER
+Did you eat?,YES_NO_QUESTION
+lol,OTHER
+How r u feeling now,WELLBEING_QUESTION
+where are you?,LOCATION_QUESTION
+Where r u now?,LOCATION_QUESTION
+Should I book the tickets,YES_NO_QUESTION
+Call me,CALL_REQUEST
+Ring me asap,CALL_REQUEST
+The weather is crazy today,OTHER
+The weather is crazy today 🙂,OTHER
+How are you?,WELLBEING_QUESTION
+Are you okay?,WELLBEING_QUESTION
+Can you call 10 am?,YES_NO_QUESTION
+Are you okay?,WELLBEING_QUESTION
+Hey there 🙂,GREETING
+how long will it take?,TIME_QUESTION
+Hey there,GREETING
+Where r u now? 🙂,LOCATION_QUESTION
+Call me,CALL_REQUEST
+"Sorry, missed your call",APOLOGY
+Sorry I'm late,APOLOGY
+Where should we meet?,LOCATION_QUESTION
+Good morning 🙂,GREETING
+How long will it take?,TIME_QUESTION
+Sorry I'm late,APOLOGY
+Namaste,GREETING
+"Sorry, missed your call",APOLOGY
+I'm here,ACK_NEEDED
+Thx for the help,THANKS
+Are you okay?,WELLBEING_QUESTION
+Sorry about yesterday,APOLOGY
+Call me,CALL_REQUEST
+Do you want anything from the shop,YES_NO_QUESTION
+Namaste,GREETING
+Hey there,GREETING
+please confirm,ACK_NEEDED
+When are we leaving for the station? 🙂,TIME_QUESTION
+BY WHEN CAN YOU SEND IT?,TIME_QUESTION
+Should I book the tickets,YES_NO_QUESTION
+Good night,GREETING
+Hello!,GREETING
+Let me know 🙂,ACK_NEEDED
+Have you reached,LOCATION_QUESTION
+Call me,CALL_REQUEST
+just finished dinner,OTHER
+Should I book the tickets,YES_NO_QUESTION
+hey there,GREETING
+SORRY ABOUT YESTERDAY,APOLOGY
+Just finished coffee,OTHER
+Good morning,GREETING
+Watching a movie,OTHER
+good morning,GREETING
+on my way,ACK_NEEDED
+GOOD NIGHT,GREETING
+see you soon,ACK_NEEDED
+It's a girl!,CONGRATS
+When will you reach? 🙂,TIME_QUESTION
+Where r u now?,LOCATION_QUESTION
+Good night,GREETING
+i got the job!!,CONGRATS
+What time should I come?,TIME_QUESTION
+WHEN ARE WE LEAVING FOR THE TEMPLE?,TIME_QUESTION
+have you reached?,LOCATION_QUESTION
+Hii 🙂,GREETING
+Please confirm 🙂,ACK_NEEDED
+Send me the address,LOCATION_QUESTION
+JUST FINISHED COFFEE,OTHER
+HI,GREETING
+WILL YOU BE AT HOME?,YES_NO_QUESTION
+the weather is crazy today,OTHER
+I saw John at college,OTHER
+WHICH PLACE IS IT?,LOCATION_QUESTION
+Hii,GREETING
+Do you want anything from the shop,YES_NO_QUESTION
+thx for the help,THANKS
+by when can you send it?,TIME_QUESTION
+give me a call when free,CALL_REQUEST
+Leaving now,ACK_NEEDED
+lol,OTHER
+The weather is crazy today 🙂,OTHER
+On my way,ACK_NEEDED
+"My bad, forgot",APOLOGY
+what time should i come?,TIME_QUESTION
+I'm here,ACK_NEEDED
+All good at home?,WELLBEING_QUESTION
+ARE YOU COMING FOR BIRYANI?,YES_NO_QUESTION
+Are you coming for coffee? 🙂,YES_NO_QUESTION
+All good at home?,WELLBEING_QUESTION
+Ring me asap,CALL_REQUEST
+Send me the address 🙂,LOCATION_QUESTION
+How's it going,WELLBEING_QUESTION
+Just finished coffee,OTHER
+Thank you so much 🙂,THANKS
+Apologies for the delay,APOLOGY
+SHOULD I BOOK THE TICKETS?,YES_NO_QUESTION
+What time should I come?,TIME_QUESTION
+SEE YOU SOON,ACK_NEEDED
+Thanks a lot! 🙂,THANKS
+How long will it take?,TIME_QUESTION
+when are we leaving for home?,TIME_QUESTION
+Give me a call when free,CALL_REQUEST
+All good at home?,WELLBEING_QUESTION
+Please confirm,ACK_NEEDED
+Apologies for the delay,APOLOGY
+IS IT OKAY IF I COME OVER?,YES_NO_QUESTION
+Where are you,LOCATION_QUESTION
+when will you reach?,TIME_QUESTION
+"SORRY, MISSED YOUR CALL",APOLOGY
+Thanks a lot!,THANKS
+Apologies for the delay,APOLOGY
+How r u feeling now,WELLBEING_QUESTION
+Send me the address,LOCATION_QUESTION
+thx for the help,THANKS
+That's funny,OTHER
+Really appreciate it,THANKS
+Where are you?,LOCATION_QUESTION
+what time should i come?,TIME_QUESTION
+Good morning 🙂,GREETING
+Have you reached,LOCATION_QUESTION
+See you soon,ACK_NEEDED
+Thx for the help,THANKS
+lol,OTHER
+SORRY ABOUT YESTERDAY,APOLOGY
+Should I book the tickets,YES_NO_QUESTION
+WHICH PLACE IS IT?,LOCATION_QUESTION
+hii,GREETING
+by when can you send it?,TIME_QUESTION
+should i book the tickets?,YES_NO_QUESTION
+HOW LONG WILL IT TAKE?,TIME_QUESTION
+REALLY APPRECIATE IT,THANKS
+where should we meet?,LOCATION_QUESTION
+hey there,GREETING
+GIVE ME A CALL WHEN FREE,CALL_REQUEST
+Where r u now?,LOCATION_QUESTION
+When will you reach?,TIME_QUESTION
+sorry i'm late,APOLOGY
+did you eat?,YES_NO_QUESTION
+I passed the exam,CONGRATS
+Hey there 🙂,GREETING
+thx for the help,THANKS
+Watching a movie 🙂,OTHER
+where r u now?,LOCATION_QUESTION
+Hey there 🙂,GREETING
+Namaste,GREETING
+Can you call noon?,YES_NO_QUESTION
+By when can you send it? 🙂,TIME_QUESTION
+good morning,GREETING
+thanks a lot!,THANKS
+Is it okay if I come over?,YES_NO_QUESTION
+Should I book the tickets?,YES_NO_QUESTION
+Really appreciate it,THANKS
+When are we leaving for the cafe?,TIME_QUESTION
+Please confirm,ACK_NEEDED
+Apologies for the delay 🙂,APOLOGY
+Ring me asap,CALL_REQUEST
+I'm here 🙂,ACK_NEEDED
+LOL,OTHER
+got promoted today,CONGRATS
+Is it okay if I come over?,YES_NO_QUESTION
+"sorry, missed your call",APOLOGY
+I'm here,ACK_NEEDED
+GOT PROMOTED TODAY,CONGRATS
+WHEN ARE WE LEAVING FOR THE CAFE?,TIME_QUESTION
+"Sorry, missed your call",APOLOGY
+WHEN ARE WE LEAVING FOR THE AIRPORT?,TIME_QUESTION
+WHEN ARE WE LEAVING FOR COLLEGE?,TIME_QUESTION
+Good morning,GREETING
+please confirm,ACK_NEEDED
+Give me a call when free,CALL_REQUEST
+Give me a call when free,CALL_REQUEST
+When are we leaving for the gym,TIME_QUESTION
+Send me the address,LOCATION_QUESTION
+Please confirm 🙂,ACK_NEEDED
+Can you call me back,CALL_REQUEST
+Did you eat? 🙂,YES_NO_QUESTION
+on my way,ACK_NEEDED
+THANKS FOR BIRYANI,THANKS
+CAN YOU CALL ME BACK?,CALL_REQUEST
+Just finished cricket,OTHER
+Is it okay if I come over?,YES_NO_QUESTION
+SEE YOU SOON,ACK_NEEDED
+Call me,CALL_REQUEST
+Pick up the phone,CALL_REQUEST
+Can you call me back?,CALL_REQUEST
+When will you reach? 🙂,TIME_QUESTION
+Send me the address,LOCATION_QUESTION
+How r u feeling now? 🙂,WELLBEING_QUESTION
+How have you been?,WELLBEING_QUESTION
+thank you so much,THANKS
+Ring me asap,CALL_REQUEST
+Can you call me back?,CALL_REQUEST
+Did you eat?,YES_NO_QUESTION
+Apologies for the delay 🙂,APOLOGY
+please confirm,ACK_NEEDED
+How are you?,WELLBEING_QUESTION
+Where are you?,LOCATION_QUESTION
+ARE YOU OKAY?,WELLBEING_QUESTION
+How have you been?,WELLBEING_QUESTION
+Sorry I'm late,APOLOGY
+do you want anything from the shop?,YES_NO_QUESTION
+Thanks a lot!,THANKS
+Let me know,ACK_NEEDED
+See you soon,ACK_NEEDED
+"My bad, forgot",APOLOGY
+Apologies for the delay,APOLOGY
+WHAT'S YOUR ETA?,TIME_QUESTION
+THANKS A LOT!,THANKS
+do you want anything from the shop?,YES_NO_QUESTION
+Thanks for coffee,THANKS
+Thanks a lot!,THANKS
+Can you come after lunch?,YES_NO_QUESTION
+HOW R U FEELING NOW?,WELLBEING_QUESTION
+Namaste,GREETING
+thanks a lot!,THANKS
+How's it going?,WELLBEING_QUESTION
+Leaving now 🙂,ACK_NEEDED
+what time should i come?,TIME_QUESTION
+"My bad, forgot 🙂",APOLOGY
+I got the job!! 🙂,CONGRATS
+How are you? 🙂,WELLBEING_QUESTION
+Just finished biryani,OTHER
+Ring me asap,CALL_REQUEST
+Got promoted today,CONGRATS
+Thx for the help,THANKS
+Hey there,GREETING
+Give me a call when free,CALL_REQUEST
+"Sorry, missed your call",APOLOGY
+The traffic is crazy today 🙂,OTHER
+Can you call tomorrow?,YES_NO_QUESTION
+On my way 🙂,ACK_NEEDED
+All good at home?,WELLBEING_QUESTION
+do you want anything from the shop?,YES_NO_QUESTION
+It's a girl!,CONGRATS
+Thanks for coffee,THANKS
+Can you call 10 am?,YES_NO_QUESTION
+Have you reached?,LOCATION_QUESTION
+Will you be at the gym?,YES_NO_QUESTION
+Can you call me back? 🙂,CALL_REQUEST
+When are we leaving for your place,TIME_QUESTION
+Send me the address 🙂,LOCATION_QUESTION
+Is it okay if I come over?,YES_NO_QUESTION
+REALLY APPRECIATE IT,THANKS
+When are we leaving for the mall?,TIME_QUESTION
+Can you call me back,CALL_REQUEST
+Hello! 🙂,GREETING
+will you be at office?,YES_NO_QUESTION
+See you soon,ACK_NEEDED
+Are you okay?,WELLBEING_QUESTION
+"SORRY, MISSED YOUR CALL",APOLOGY
+Can you call me back,CALL_REQUEST
+pick up the phone,CALL_REQUEST
+it's a girl!,CONGRATS
+On my way,ACK_NEEDED
+Please confirm 🙂,ACK_NEEDED
+Thanks for the party,THANKS
+Can you come tonight?,YES_NO_QUESTION
+lol 🙂,OTHER
+By when can you send it? 🙂,TIME_QUESTION
+I passed the exam,CONGRATS
+where should we meet?,LOCATION_QUESTION
+Let me know,ACK_NEEDED
+can you call me back?,CALL_REQUEST
+LET ME KNOW,ACK_NEEDED
+Hii,GREETING
+See you soon 🙂,ACK_NEEDED
+Can you call me back?,CALL_REQUEST
+"my bad, forgot",APOLOGY
+That's funny,OTHER
+All good at home,WELLBEING_QUESTION
+How long will it take?,TIME_QUESTION
+Sorry I'm late,APOLOGY
+cleared the interview,CONGRATS
+Apologies for the delay 🙂,APOLOGY
+How r u feeling now? 🙂,WELLBEING_QUESTION
+Where should we meet?,LOCATION_QUESTION
+Hey there,GREETING
+I passed the exam,CONGRATS
+are you coming for the party?,YES_NO_QUESTION
+I GOT THE JOB!!,CONGRATS
+Thanks for coffee,THANKS
+Sorry about yesterday,APOLOGY
+Which place is it?,LOCATION_QUESTION
+Please confirm,ACK_NEEDED
+Really appreciate it 🙂,THANKS
+Let me know,ACK_NEEDED
+Namaste,GREETING
+Please confirm,ACK_NEEDED
+THE WEATHER IS CRAZY TODAY,OTHER
+Just finished lunch,OTHER
+Good night,GREETING
+Where should we meet? 🙂,LOCATION_QUESTION
+I saw Sneha at the station,OTHER
+What time should I come,TIME_QUESTION
+WHERE SHOULD WE MEET?,LOCATION_QUESTION
+THAT'S FUNNY,OTHER
+How's it going?,WELLBEING_QUESTION
+Where are you?,LOCATION_QUESTION
+Got promoted today,CONGRATS
+Where r u now? 🙂,LOCATION_QUESTION
+Send me the address,LOCATION_QUESTION
+Apologies for the delay,APOLOGY
+I passed the exam,CONGRATS
+Sorry about yesterday,APOLOGY
+i got the job!!,CONGRATS
+Hello!,GREETING
+Should I book the tickets?,YES_NO_QUESTION
+apologies for the delay,APOLOGY
+will you be at the airport?,YES_NO_QUESTION
+really appreciate it,THANKS
+How r u feeling now?,WELLBEING_QUESTION
+Let me know,ACK_NEEDED
+Hello!,GREETING
+HOW ARE YOU?,WELLBEING_QUESTION
+Thanks for lunch,THANKS
+How have you been? 🙂,WELLBEING_QUESTION
+Please confirm,ACK_NEEDED
+Do you want anything from the shop? 🙂,YES_NO_QUESTION
+HOW'S IT GOING?,WELLBEING_QUESTION
+where are you?,LOCATION_QUESTION
+Are you coming for lunch?,YES_NO_QUESTION
+"Sorry, missed your call 🙂",APOLOGY
+I saw Vikram at college,OTHER
+how r u feeling now?,WELLBEING_QUESTION
+Thanks a lot!,THANKS
+What's your ETA?,TIME_QUESTION
+all good at home?,WELLBEING_QUESTION
+THANKS FOR COFFEE,THANKS
+Are you coming for dinner,YES_NO_QUESTION
+On my way 🙂,ACK_NEEDED
+How long will it take?,TIME_QUESTION
+send me the address,LOCATION_QUESTION
+thank you so much,THANKS
+The traffic is crazy today 🙂,OTHER
+I saw Sara at the airport,OTHER
+Cleared the interview,CONGRATS
+how's it going?,WELLBEING_QUESTION
+Thanks a lot!,THANKS
+Apologies for the delay,APOLOGY
+Sorry about yesterday,APOLOGY
+Pick up the phone,CALL_REQUEST
+By when can you send it?,TIME_QUESTION
+Namaste,GREETING
+Sorry about yesterday,APOLOGY
+PLEASE CONFIRM,ACK_NEEDED
+I'm here,ACK_NEEDED
+What's your ETA?,TIME_QUESTION
+Leaving now,ACK_NEEDED
+which place is it?,LOCATION_QUESTION
+Give me a call when free,CALL_REQUEST
+We got engaged,CONGRATS
+Are you coming for biryani,YES_NO_QUESTION
+Which place is it,LOCATION_QUESTION
+GIVE ME A CALL WHEN FREE,CALL_REQUEST
+Thx for the help,THANKS
+how long will it take?,TIME_QUESTION
+On my way,ACK_NEEDED
+I saw Meera at the cafe,OTHER
+All good at home?,WELLBEING_QUESTION
+I SAW MEERA AT THE GYM,OTHER
+Thanks a lot!,THANKS
+where should we meet?,LOCATION_QUESTION
+pick up the phone,CALL_REQUEST
+Should I book the tickets?,YES_NO_QUESTION
+WATCHING A MOVIE,OTHER
+I got the job!!,CONGRATS
+Do you want anything from the shop,YES_NO_QUESTION
+"Sorry, missed your call",APOLOGY
+Hi,GREETING
+How have you been?,WELLBEING_QUESTION
+How are you,WELLBEING_QUESTION
+I saw Sneha at the mall,OTHER
+I'm here 🙂,ACK_NEEDED
+What's your ETA?,TIME_QUESTION
+send me the address,LOCATION_QUESTION
+Give me a call when free,CALL_REQUEST
+SHOULD I BOOK THE TICKETS?,YES_NO_QUESTION
+Leaving now,ACK_NEEDED
+"Sorry, missed your call",APOLOGY
+Good night,GREETING
+Pick up the phone,CALL_REQUEST
+Have you reached,LOCATION_QUESTION
+see you soon,ACK_NEEDED
+WHERE R U NOW?,LOCATION_QUESTION
+How are you? 🙂,WELLBEING_QUESTION
+Do you want anything from the shop?,YES_NO_QUESTION
+See you soon,ACK_NEEDED
+where should we meet?,LOCATION_QUESTION
+Got promoted today 🙂,CONGRATS
+pick up the phone,CALL_REQUEST
+GIVE ME A CALL WHEN FREE,CALL_REQUEST
+All good at home?,WELLBEING_QUESTION
+Are you okay?,WELLBEING_QUESTION
+lol 🙂,OTHER
+apologies for the delay,APOLOGY
+watching a movie,OTHER
+"Sorry, missed your call",APOLOGY
+When will you reach?,TIME_QUESTION
+Good night,GREETING
+When will you reach? 🙂,TIME_QUESTION
+SEE YOU SOON,ACK_NEEDED
+The traffic is crazy today,OTHER
+Give me a call when free,CALL_REQUEST
+Thx for the help,THANKS
+Sorry about yesterday,APOLOGY
+Thanks a lot!,THANKS
+lol,OTHER
+where r u now?,LOCATION_QUESTION
+which place is it?,LOCATION_QUESTION
+We got engaged!,CONGRATS
+WILL YOU BE AT HOME?,YES_NO_QUESTION
+should i book the tickets?,YES_NO_QUESTION
+I passed the exam,CONGRATS
+Did you eat?,YES_NO_QUESTION
+I got the job,CONGRATS
+SORRY I'M LATE,APOLOGY
+How long will it take?,TIME_QUESTION
+ARE YOU COMING FOR COFFEE?,YES_NO_QUESTION
+Let me know,ACK_NEEDED
+Good morning,GREETING
+By when can you send it?,TIME_QUESTION
+Hey there,GREETING
+Leaving now,ACK_NEEDED
+By when can you send it?,TIME_QUESTION
+Will you be at the mall? 🙂,YES_NO_QUESTION
+When are we leaving for the temple? 🙂,TIME_QUESTION
+That's funny,OTHER
+What's your ETA? 🙂,TIME_QUESTION
+On my way,ACK_NEEDED
+Can you call me back?,CALL_REQUEST
+Hi,GREETING
+HOW LONG WILL IT TAKE?,TIME_QUESTION
+IS IT OKAY IF I COME OVER?,YES_NO_QUESTION
+Thanks a lot!,THANKS
+Did you eat?,YES_NO_QUESTION
+Which place is it? 🙂,LOCATION_QUESTION
+What's your ETA?,TIME_QUESTION
+All good at home? 🙂,WELLBEING_QUESTION
+Will you be at the airport? 🙂,YES_NO_QUESTION
+thanks for biryani,THANKS
+Which place is it?,LOCATION_QUESTION
+Sorry I'm late 🙂,APOLOGY
+is it okay if i come over?,YES_NO_QUESTION
+On my way,ACK_NEEDED
+Hii,GREETING
+How have you been?,WELLBEING_QUESTION
+i saw akka at college,OTHER
+Thank you so much,THANKS
+I passed the exam,CONGRATS
+by when can you send it?,TIME_QUESTION
+hii,GREETING
+Good night,GREETING
+Good night,GREETING
+Hii,GREETING
+we got engaged!,CONGRATS
+Namaste,GREETING
+thank you so much,THANKS
+all good at home?,WELLBEING_QUESTION
+What's your ETA?,TIME_QUESTION
+How long will it take?,TIME_QUESTION
+Call me,CALL_REQUEST
+What time should I come? 🙂,TIME_QUESTION
+That's funny,OTHER
+WHERE ARE YOU?,LOCATION_QUESTION
+Ring me asap,CALL_REQUEST
+Hello!,GREETING
+SORRY ABOUT YESTERDAY,APOLOGY
+watching a movie,OTHER
+Really appreciate it 🙂,THANKS
+THX FOR THE HELP,THANKS
+I'M HERE,ACK_NEEDED
+Ring me asap,CALL_REQUEST
+See you soon,ACK_NEEDED
+ring me asap,CALL_REQUEST
+Hey there,GREETING
+Hey there,GREETING
+Can you call me back? 🙂,CALL_REQUEST
+Really appreciate it,THANKS
+The weather is crazy today,OTHER
+Where are you?,LOCATION_QUESTION
+Will you be at the airport?,YES_NO_QUESTION
+PICK UP THE PHONE,CALL_REQUEST
+How's it going?,WELLBEING_QUESTION
+Where are you?,LOCATION_QUESTION
+Thanks for the party,THANKS
+Thx for the help,THANKS
+See you soon,ACK_NEEDED
+did you eat?,YES_NO_QUESTION
+"sorry, missed your call",APOLOGY
+Did you eat,YES_NO_QUESTION
+Namaste,GREETING
+"My bad, forgot",APOLOGY
+it's a girl!,CONGRATS
+hey there,GREETING
+we got engaged!,CONGRATS
+REALLY APPRECIATE IT,THANKS
+Ring me asap,CALL_REQUEST
+WHERE ARE YOU?,LOCATION_QUESTION
+Sorry about yesterday,APOLOGY
+what time should i come?,TIME_QUESTION
+Where r u now,LOCATION_QUESTION
+good night,GREETING
+is it okay if i come over?,YES_NO_QUESTION
+Is it okay if I come over? 🙂,YES_NO_QUESTION
+Ring me asap,CALL_REQUEST
+Thanks a lot!,THANKS
+Leaving now,ACK_NEEDED
+What time should I come?,TIME_QUESTION
+Which place is it?,LOCATION_QUESTION
+SORRY I'M LATE,APOLOGY
+How r u feeling now? 🙂,WELLBEING_QUESTION
+That's funny,OTHER
+Cleared the interview,CONGRATS
+the weather is crazy today,OTHER
+The match is crazy today,OTHER
+should i book the tickets?,YES_NO_QUESTION
+WATCHING A MOVIE,OTHER
+Hi 🙂,GREETING
+Are you coming for cricket? 🙂,YES_NO_QUESTION
+PLEASE CONFIRM,ACK_NEEDED
+Hi,GREETING
+Hi,GREETING
+See you soon,ACK_NEEDED
+The traffic is crazy today 🙂,OTHER
+WHERE ARE YOU?,LOCATION_QUESTION
+WHICH PLACE IS IT?,LOCATION_QUESTION
+the weather is crazy today,OTHER
+Got promoted today,CONGRATS
+Sorry about yesterday,APOLOGY
+On my way,ACK_NEEDED
+What's your ETA?,TIME_QUESTION
+CALL ME,CALL_REQUEST
+Thank you so much,THANKS
+Thanks a lot!,THANKS
+Hii 🙂,GREETING
+I got the job!!,CONGRATS
+Really appreciate it 🙂,THANKS
+Which place is it?,LOCATION_QUESTION
+Give me a call when free 🙂,CALL_REQUEST
+I'm here 🙂,ACK_NEEDED
+How r u feeling now?,WELLBEING_QUESTION
+How are you?,WELLBEING_QUESTION
+Leaving now,ACK_NEEDED
+all good at home?,WELLBEING_QUESTION
+"my bad, forgot",APOLOGY
+Namaste 🙂,GREETING
+THE WEATHER IS CRAZY TODAY,OTHER
+Sorry I'm late,APOLOGY
+Ring me asap,CALL_REQUEST
+Are you okay?,WELLBEING_QUESTION
+thanks a lot!,THANKS
+THANK YOU SO MUCH,THANKS
+Cleared the interview,CONGRATS
+Thanks a lot,THANKS
+What's your ETA? 🙂,TIME_QUESTION
+How r u feeling now?,WELLBEING_QUESTION
+WATCHING A MOVIE,OTHER
+Namaste,GREETING
+Watching a movie 🙂,OTHER
+Call me,CALL_REQUEST
+Got promoted today 🙂,CONGRATS
+cleared the interview,CONGRATS
+How r u feeling now?,WELLBEING_QUESTION
+the traffic is crazy today,OTHER
+Sorry about yesterday,APOLOGY
+Are you okay?,WELLBEING_QUESTION
+Where are you? 🙂,LOCATION_QUESTION
+Really appreciate it,THANKS
+When will you reach,TIME_QUESTION
+WHAT TIME SHOULD I COME?,TIME_QUESTION
+HOW ARE YOU?,WELLBEING_QUESTION
+Where r u now?,LOCATION_QUESTION
+Sorry I'm late,APOLOGY
+"Sorry, missed your call",APOLOGY
+How r u feeling now,WELLBEING_QUESTION
+Thank you so much,THANKS
+HOW HAVE YOU BEEN?,WELLBEING_QUESTION
+Got promoted today,CONGRATS
+What's your ETA?,TIME_QUESTION
+Can you call me back?,CALL_REQUEST
+When are we leaving for the station?,TIME_QUESTION
+Cleared the interview,CONGRATS
+See you soon 🙂,ACK_NEEDED
+Pick up the phone 🙂,CALL_REQUEST
+got promoted today,CONGRATS
+Sorry I'm late 🙂,APOLOGY
+Call me,CALL_REQUEST
+Please confirm,ACK_NEEDED
+how's it going?,WELLBEING_QUESTION
+Is it okay if I come over,YES_NO_QUESTION
+how long will it take?,TIME_QUESTION
+Apologies for the delay,APOLOGY
+Apologies for the delay,APOLOGY
+Sorry I'm late,APOLOGY
+All good at home?,WELLBEING_QUESTION
+Pick up the phone,CALL_REQUEST
+When are we leaving for your place,TIME_QUESTION
+Please confirm,ACK_NEEDED
+Are you okay?,WELLBEING_QUESTION
+"Sorry, missed your call",APOLOGY
+By when can you send it?,TIME_QUESTION
+It's a girl,CONGRATS
+How have you been?,WELLBEING_QUESTION
+How have you been? 🙂,WELLBEING_QUESTION
+Sorry about yesterday,APOLOGY
+are you coming for the party?,YES_NO_QUESTION
+Are you okay? 🙂,WELLBEING_QUESTION
+will you be at your place?,YES_NO_QUESTION
+Sorry I'm late 🙂,APOLOGY
+How r u feeling now? 🙂,WELLBEING_QUESTION
+Apologies for the delay,APOLOGY
+GOT PROMOTED TODAY,CONGRATS
+Which place is it? 🙂,LOCATION_QUESTION
+Leaving now,ACK_NEEDED
+Thanks for the movie,THANKS
+Send me the address,LOCATION_QUESTION
+give me a call when free,CALL_REQUEST
+WATCHING A MOVIE,OTHER
+Call me,CALL_REQUEST
+Cleared the interview,CONGRATS
+HOW HAVE YOU BEEN?,WELLBEING_QUESTION
+DID YOU EAT?,YES_NO_QUESTION
+Leaving now,ACK_NEEDED
+Hii,GREETING
+Where should we meet? 🙂,LOCATION_QUESTION
+What time should I come,TIME_QUESTION
+HOW LONG WILL IT TAKE?,TIME_QUESTION
+"MY BAD, FORGOT",APOLOGY
+SORRY I'M LATE,APOLOGY
+Hello!,GREETING
+What's your ETA,TIME_QUESTION
+Give me a call when free,CALL_REQUEST
+Let me know,ACK_NEEDED
+that's funny,OTHER
+Sorry about yesterday,APOLOGY
+i passed the exam,CONGRATS
+By when can you send it?,TIME_QUESTION
+CAN YOU CALL ME BACK?,CALL_REQUEST
+WHAT TIME SHOULD I COME?,TIME_QUESTION
+What time should I come?,TIME_QUESTION
+ARE YOU COMING FOR THE PARTY?,YES_NO_QUESTION
+Got promoted today,CONGRATS
+Are you okay? 🙂,WELLBEING_QUESTION
+Thx for the help,THANKS
+Do you want anything from the shop?,YES_NO_QUESTION
+Can you call noon?,YES_NO_QUESTION
+GOT PROMOTED TODAY,CONGRATS
+When are we leaving for the temple? 🙂,TIME_QUESTION
+Thank you so much,THANKS
+How's it going,WELLBEING_QUESTION
+thanks for lunch,THANKS
+I passed the exam,CONGRATS
+Ring me asap,CALL_REQUEST
+Sorry I'm late 🙂,APOLOGY
+please confirm,ACK_NEEDED
+The weather is crazy today,OTHER
+"Sorry, missed your call",APOLOGY
+i saw priya at the cafe,OTHER
+Are you coming for biryani?,YES_NO_QUESTION
+thx for the help,THANKS
+Thx for the help,THANKS
+THANK YOU SO MUCH,THANKS
+ring me asap,CALL_REQUEST
+Is it okay if I come over? 🙂,YES_NO_QUESTION
+The traffic is crazy today 🙂,OTHER
+How have you been?,WELLBEING_QUESTION
+give me a call when free,CALL_REQUEST
+We got engaged!,CONGRATS
+Sorry I'm late,APOLOGY
+HEY THERE,GREETING
+What time should I come? 🙂,TIME_QUESTION
+Watching a movie 🙂,OTHER
+I saw Akka at the cafe,OTHER
+call me,CALL_REQUEST
+can you call me back?,CALL_REQUEST
+"sorry, missed your call",APOLOGY
+WE GOT ENGAGED!,CONGRATS
+when will you reach?,TIME_QUESTION
+That's funny,OTHER
+WHERE R U NOW?,LOCATION_QUESTION
+"my bad, forgot",APOLOGY
+call me,CALL_REQUEST
+Watching a movie,OTHER
+Thanks for cricket,THANKS
+I passed the exam,CONGRATS
+WHAT'S YOUR ETA?,TIME_QUESTION
+Please confirm,ACK_NEEDED
+Good morning,GREETING
+Hey there,GREETING
+Will you be at the mall,YES_NO_QUESTION
+Thx for the help,THANKS
+HOW'S IT GOING?,WELLBEING_QUESTION
+HI,GREETING
+Is it okay if I come over? 🙂,YES_NO_QUESTION
+Got promoted today,CONGRATS
+Got promoted today,CONGRATS
+"Sorry, missed your call",APOLOGY
+JUST FINISHED LUNCH,OTHER
+Thanks for the meeting,THANKS
+Good night,GREETING
+What's your ETA? 🙂,TIME_QUESTION
+Really appreciate it,THANKS
+I'm here,ACK_NEEDED
+HI,GREETING
+Sorry I'm late,APOLOGY
+IT'S A GIRL!,CONGRATS
+lol,OTHER
+Hey there 🙂,GREETING
+I PASSED THE EXAM,CONGRATS
+SORRY ABOUT YESTERDAY,APOLOGY
+Sorry about yesterday,APOLOGY
+When are we leaving for the temple?,TIME_QUESTION
+Good morning,GREETING
+Send me the address,LOCATION_QUESTION
+"SORRY, MISSED YOUR CALL",APOLOGY
+HOW HAVE YOU BEEN?,WELLBEING_QUESTION
+all good at home?,WELLBEING_QUESTION
+GOOD NIGHT,GREETING
+Thx for the help,THANKS
+Good night,GREETING
+Apologies for the delay,APOLOGY
+Where should we meet?,LOCATION_QUESTION
+Which place is it?,LOCATION_QUESTION
+ring me asap,CALL_REQUEST
+Namaste 🙂,GREETING
+How are you? 🙂,WELLBEING_QUESTION
+Good night,GREETING
+should i book the tickets?,YES_NO_QUESTION
+What time should I come?,TIME_QUESTION
+Call me,CALL_REQUEST
+SEE YOU SOON,ACK_NEEDED
+We got engaged,CONGRATS
+sorry about yesterday,APOLOGY
+Can you help noon,YES_NO_QUESTION
+How's it going? 🙂,WELLBEING_QUESTION
+HII,GREETING
+What's your ETA? 🙂,TIME_QUESTION
+how long will it take?,TIME_QUESTION
+Thanks a lot!,THANKS
+On my way 🙂,ACK_NEEDED
+It's a girl,CONGRATS
+Pick up the phone,CALL_REQUEST
+Thank you so much,THANKS
+What's your ETA?,TIME_QUESTION
+send me the address,LOCATION_QUESTION
+Is it okay if I come over,YES_NO_QUESTION
+GOOD NIGHT,GREETING
+Thanks for the party,THANKS
+How r u feeling now?,WELLBEING_QUESTION
+"my bad, forgot",APOLOGY
+Can you call me back,CALL_REQUEST
+can you come tonight?,YES_NO_QUESTION
+hey there,GREETING
+Please confirm,ACK_NEEDED
+IT'S A GIRL!,CONGRATS
+watching a movie,OTHER
+Leaving now 🙂,ACK_NEEDED
+Which place is it?,LOCATION_QUESTION
+Let me know 🙂,ACK_NEEDED
+On my way,ACK_NEEDED
+Got promoted today,CONGRATS
+Is it okay if I come over?,YES_NO_QUESTION
+"My bad, forgot",APOLOGY
+do you want anything from the shop?,YES_NO_QUESTION
+Hii,GREETING
+Hey there,GREETING
+lol,OTHER
+ring me asap,CALL_REQUEST
+see you soon,ACK_NEEDED
+Did you eat?,YES_NO_QUESTION
+where r u now?,LOCATION_QUESTION
+Should I book the tickets? 🙂,YES_NO_QUESTION
+Where are you?,LOCATION_QUESTION
+I got the job!!,CONGRATS
+Are you okay?,WELLBEING_QUESTION
+thx for the help,THANKS
+How's it going?,WELLBEING_QUESTION
+When are we leaving for the cafe?,TIME_QUESTION
+WHEN ARE WE LEAVING FOR OFFICE?,TIME_QUESTION
+When will you reach?,TIME_QUESTION
+When are we leaving for home?,TIME_QUESTION
+Should I book the tickets? 🙂,YES_NO_QUESTION
+"Sorry, missed your call",APOLOGY
+Do you want anything from the shop? 🙂,YES_NO_QUESTION
+That's funny,OTHER
+I got the job!!,CONGRATS
+cleared the interview,CONGRATS
+All good at home?,WELLBEING_QUESTION
+By when can you send it?,TIME_QUESTION
+lol,OTHER
+ring me asap,CALL_REQUEST
+Thanks for the party 🙂,THANKS
+THAT'S FUNNY,OTHER
+Give me a call when free 🙂,CALL_REQUEST
+How long will it take,TIME_QUESTION
+Which place is it,LOCATION_QUESTION
+LOL,OTHER
+SORRY ABOUT YESTERDAY,APOLOGY
+Where are you?,LOCATION_QUESTION
+when are we leaving for the station?,TIME_QUESTION
+All good at home,WELLBEING_QUESTION
+By when can you send it? 🙂,TIME_QUESTION
+lol 🙂,OTHER
+Really appreciate it,THANKS
+Good night 🙂,GREETING
+How long will it take,TIME_QUESTION
+Can you call 10 am?,YES_NO_QUESTION
+thx for the help,THANKS
+Thanks a lot!,THANKS
+I'M HERE,ACK_NEEDED
+Hey there,GREETING
+Where are you,LOCATION_QUESTION
+Do you want anything from the shop?,YES_NO_QUESTION
+I'M HERE,ACK_NEEDED
+How have you been,WELLBEING_QUESTION
+lol,OTHER
+ON MY WAY,ACK_NEEDED
+where r u now?,LOCATION_QUESTION
+It's a girl!,CONGRATS
+Hey there,GREETING
+Can you call me back?,CALL_REQUEST
+I'm here,ACK_NEEDED
+Hi,GREETING
+"My bad, forgot",APOLOGY
+How have you been? 🙂,WELLBEING_QUESTION
+How's it going,WELLBEING_QUESTION
+Did you eat?,YES_NO_QUESTION
+Hii,GREETING
+Sorry I'm late,APOLOGY
+How long will it take?,TIME_QUESTION
+Leaving now,ACK_NEEDED
+Cleared the interview,CONGRATS
+When will you reach? 🙂,TIME_QUESTION
+when will you reach?,TIME_QUESTION
+on my way,ACK_NEEDED
+Which place is it? 🙂,LOCATION_QUESTION
+Can you call me back? 🙂,CALL_REQUEST
+Leaving now,ACK_NEEDED
+I got the job!!,CONGRATS
+Hi,GREETING
+We got engaged!,CONGRATS
+How have you been,WELLBEING_QUESTION
+Cleared the interview 🙂,CONGRATS
+PICK UP THE PHONE,CALL_REQUEST
+Can you help after lunch?,YES_NO_QUESTION
+Sorry I'm late 🙂,APOLOGY
+"My bad, forgot",APOLOGY
+IS IT OKAY IF I COME OVER?,YES_NO_QUESTION
+Just finished coffee,OTHER
+Where should we meet?,LOCATION_QUESTION
+Are you coming for the meeting,YES_NO_QUESTION
+CAN YOU CALL NOON?,YES_NO_QUESTION
+Good night,GREETING
+The weather is crazy today,OTHER
+Namaste 🙂,GREETING
+How are you?,WELLBEING_QUESTION
+Give me a call when free,CALL_REQUEST
+APOLOGIES FOR THE DELAY,APOLOGY
+Can you call me back?,CALL_REQUEST
+"SORRY, MISSED YOUR CALL",APOLOGY
+Call me,CALL_REQUEST
+what time should i come?,TIME_QUESTION
+Namaste,GREETING
+Have you reached? 🙂,LOCATION_QUESTION
+Please confirm,ACK_NEEDED
+I passed the exam,CONGRATS
+WHERE ARE YOU?,LOCATION_QUESTION
+Are you coming for cricket?,YES_NO_QUESTION
+namaste,GREETING
+Send me the address,LOCATION_QUESTION
+"SORRY, MISSED YOUR CALL",APOLOGY
+Hii,GREETING
+Let me know,ACK_NEEDED
+GOOD MORNING,GREETING
+When will you reach?,TIME_QUESTION
+THE TRAFFIC IS CRAZY TODAY,OTHER
+How long will it take? 🙂,TIME_QUESTION
+Just finished coffee,OTHER
+Is it okay if I come over?,YES_NO_QUESTION
+Can you call me back? 🙂,CALL_REQUEST
+THX FOR THE HELP,THANKS
+I got the job!!,CONGRATS
+How r u feeling now?,WELLBEING_QUESTION
+Thanks a lot!,THANKS
+Cleared the interview,CONGRATS
+Is it okay if I come over?,YES_NO_QUESTION
+i'm here,ACK_NEEDED
+Have you reached,LOCATION_QUESTION
+I'm here,ACK_NEEDED
+We got engaged!,CONGRATS
+Have you reached,LOCATION_QUESTION
+Give me a call when free,CALL_REQUEST
+Hey there,GREETING
+WHICH PLACE IS IT?,LOCATION_QUESTION
+Good morning,GREETING
+Hey there 🙂,GREETING
+Sorry about yesterday,APOLOGY
+Thank you so much,THANKS
+I'm here,ACK_NEEDED
+By when can you send it? 🙂,TIME_QUESTION
+How long will it take? 🙂,TIME_QUESTION
+Where should we meet?,LOCATION_QUESTION
+got promoted today,CONGRATS
+Did you eat?,YES_NO_QUESTION
+Watching a movie,OTHER
+GIVE ME A CALL WHEN FREE,CALL_REQUEST
+Let me know,ACK_NEEDED
+Got promoted today 🙂,CONGRATS
+Do you want anything from the shop,YES_NO_QUESTION
+SEE YOU SOON,ACK_NEEDED
+Leaving now,ACK_NEEDED
+THANKS FOR THE PARTY,THANKS
+Cleared the interview,CONGRATS
+WHAT TIME SHOULD I COME?,TIME_QUESTION
+i got the job!!,CONGRATS
+Thanks for dinner,THANKS
+Did you eat,YES_NO_QUESTION
+Sorry I'm late,APOLOGY
+I passed the exam 🙂,CONGRATS
+Have you reached,LOCATION_QUESTION
+Where are you? 🙂,LOCATION_QUESTION
+apologies for the delay,APOLOGY
+WHEN ARE WE LEAVING FOR THE CAFE?,TIME_QUESTION
+we got engaged!,CONGRATS
+lol,OTHER
+DO YOU WANT ANYTHING FROM THE SHOP?,YES_NO_QUESTION
+How long will it take,TIME_QUESTION
+THANKS FOR THE MEETING,THANKS
+Cleared the interview,CONGRATS
+Can you come 6?,YES_NO_QUESTION
+should i book the tickets?,YES_NO_QUESTION
+Is it okay if I come over?,YES_NO_QUESTION
+CALL ME,CALL_REQUEST
+that's funny,OTHER
+how r u feeling now?,WELLBEING_QUESTION
+ON MY WAY,ACK_NEEDED
+Which place is it,LOCATION_QUESTION
+GOOD MORNING,GREETING
+I passed the exam,CONGRATS
+CAN YOU CALL IN 10 MINS?,YES_NO_QUESTION
+Please confirm,ACK_NEEDED
+How are you,WELLBEING_QUESTION
+I passed the exam,CONGRATS
+IT'S A GIRL!,CONGRATS
+When will you reach? 🙂,TIME_QUESTION
+Thx for the help,THANKS
+Thanks a lot!,THANKS
+On my way,ACK_NEEDED
+send me the address,LOCATION_QUESTION
+Sorry I'm late 🙂,APOLOGY
+"Sorry, missed your call",APOLOGY
+Thank you so much,THANKS
+Thank you so much,THANKS
+That's funny 🙂,OTHER
+The match is crazy today,OTHER
+Really appreciate it,THANKS
+The traffic is crazy today,OTHER
+Where should we meet,LOCATION_QUESTION
+The traffic is crazy today,OTHER
+Thank you so much,THANKS
+What time should I come?,TIME_QUESTION
+Please confirm,ACK_NEEDED
+on my way,ACK_NEEDED
+PLEASE CONFIRM,ACK_NEEDED
+I got the job!!,CONGRATS
+Where r u now?,LOCATION_QUESTION
+I passed the exam,CONGRATS
+HOW R U FEELING NOW?,WELLBEING_QUESTION
+how are you?,WELLBEING_QUESTION
+I saw Divya at college,OTHER
+Can you call me back?,CALL_REQUEST
+Cleared the interview,CONGRATS
+Good morning,GREETING
+Let me know,ACK_NEEDED
+see you soon,ACK_NEEDED
+Send me the address,LOCATION_QUESTION
+IT'S A GIRL!,CONGRATS
+I saw Anna at the mall,OTHER
+When are we leaving for office?,TIME_QUESTION
+The match is crazy today,OTHER
+How are you? 🙂,WELLBEING_QUESTION
+WHEN WILL YOU REACH?,TIME_QUESTION
+Just finished the movie,OTHER
+JUST FINISHED LUNCH,OTHER
+Can you call me back? 🙂,CALL_REQUEST
+I got the job!!,CONGRATS
+it's a girl!,CONGRATS
+When are we leaving for your place?,TIME_QUESTION
+NAMASTE,GREETING
+Will you be at the cafe,YES_NO_QUESTION
+BY WHEN CAN YOU SEND IT?,TIME_QUESTION
+I'm here,ACK_NEEDED
+I got the job!!,CONGRATS
+Call me,CALL_REQUEST
+Can you call this evening?,YES_NO_QUESTION
+It's a girl!,CONGRATS
+Are you okay?,WELLBEING_QUESTION
+RING ME ASAP,CALL_REQUEST
+Namaste 🙂,GREETING
+THE MATCH IS CRAZY TODAY,OTHER
+Did you eat,YES_NO_QUESTION
+HOW LONG WILL IT TAKE?,TIME_QUESTION
+Let me know,ACK_NEEDED
+I got the job!!,CONGRATS
+I passed the exam,CONGRATS
+Good night,GREETING
+lol,OTHER
+Call me,CALL_REQUEST
+watching a movie,OTHER
+See you soon,ACK_NEEDED
+Hey there,GREETING
+cleared the interview,CONGRATS
+Have you reached?,LOCATION_QUESTION
+CALL ME,CALL_REQUEST
+Watching a movie,OTHER
+Do you want anything from the shop,YES_NO_QUESTION
+Is it okay if I come over?,YES_NO_QUESTION
+what's your eta?,TIME_QUESTION
+When are we leaving for the mall?,TIME_QUESTION
+It's a girl!,CONGRATS
+Let me know,ACK_NEEDED
+Give me a call when free,CALL_REQUEST
+on my way,ACK_NEEDED
+i saw sneha at the station,OTHER
+Apologies for the delay 🙂,APOLOGY
+Where should we meet,LOCATION_QUESTION
+Sorry about yesterday,APOLOGY
+which place is it?,LOCATION_QUESTION
+By when can you send it?,TIME_QUESTION
+I saw Anna at the temple,OTHER
+How have you been? 🙂,WELLBEING_QUESTION
+Should I book the tickets,YES_NO_QUESTION
+Can you help tomorrow?,YES_NO_QUESTION
+Ring me asap,CALL_REQUEST
+See you soon 🙂,ACK_NEEDED
+"MY BAD, FORGOT",APOLOGY
+Ring me asap,CALL_REQUEST
+Really appreciate it,THANKS
+We got engaged!,CONGRATS
+send me the address,LOCATION_QUESTION
+SEE YOU SOON,ACK_NEEDED
+Are you okay,WELLBEING_QUESTION
+The match is crazy today 🙂,OTHER
+Pick up the phone,CALL_REQUEST
+Is it okay if I come over,YES_NO_QUESTION
+Sorry about yesterday 🙂,APOLOGY
+I got the job!!,CONGRATS
+do you want anything from the shop?,YES_NO_QUESTION
+Hii,GREETING
+Are you okay? 🙂,WELLBEING_QUESTION
+Send me the address,LOCATION_QUESTION
+Is it okay if I come over? 🙂,YES_NO_QUESTION
+WATCHING A MOVIE,OTHER
+SEE YOU SOON,ACK_NEEDED
+Can you help tomorrow?,YES_NO_QUESTION
+Really appreciate it,THANKS
+How have you been? 🙂,WELLBEING_QUESTION
+What's your ETA,TIME_QUESTION
+"Sorry, missed your call",APOLOGY
+"My bad, forgot",APOLOGY
+How long will it take?,TIME_QUESTION
+Leaving now,ACK_NEEDED
+Thank you so much,THANKS
+Hii 🙂,GREETING
+How are you?,WELLBEING_QUESTION
+Should I book the tickets? 🙂,YES_NO_QUESTION
+When are we leaving for the temple?,TIME_QUESTION
+Just finished the movie,OTHER
+what time should i come?,TIME_QUESTION
+let me know,ACK_NEEDED
+Leaving now,ACK_NEEDED
+apologies for the delay,APOLOGY
+See you soon,ACK_NEEDED
+When are we leaving for home,TIME_QUESTION
+hii,GREETING
+Got promoted today,CONGRATS
+Can you call me back,CALL_REQUEST
+Cleared the interview 🙂,CONGRATS
+Good night,GREETING
+What's your ETA?,TIME_QUESTION
+It's a girl!,CONGRATS
+PICK UP THE PHONE,CALL_REQUEST
+It's a girl!,CONGRATS
+Ring me asap,CALL_REQUEST
+HOW LONG WILL IT TAKE?,TIME_QUESTION
+Sorry about yesterday,APOLOGY
+"My bad, forgot 🙂",APOLOGY
+I saw Dad at the temple,OTHER
+Where should we meet? 🙂,LOCATION_QUESTION
+How's it going?,WELLBEING_QUESTION
+Call me,CALL_REQUEST
+I passed the exam,CONGRATS
+PLEASE CONFIRM,ACK_NEEDED
+THANKS FOR THE MOVIE,THANKS
+Good night,GREETING
+Call me 🙂,CALL_REQUEST
+CLEARED THE INTERVIEW,CONGRATS
+How long will it take?,TIME_QUESTION
+thank you so much,THANKS
+what's your eta?,TIME_QUESTION
+by when can you send it?,TIME_QUESTION
+When will you reach?,TIME_QUESTION
+Hello,GREETING
+are you okay?,WELLBEING_QUESTION
+What time should I come? 🙂,TIME_QUESTION
+LET ME KNOW,ACK_NEEDED
+How long will it take,TIME_QUESTION
+"Sorry, missed your call 🙂",APOLOGY
+Can you call me back?,CALL_REQUEST
+Hello!,GREETING
+On my way,ACK_NEEDED
+Give me a call when free,CALL_REQUEST
+HOW ARE YOU?,WELLBEING_QUESTION
+When will you reach?,TIME_QUESTION
+How long will it take?,TIME_QUESTION
+All good at home?,WELLBEING_QUESTION
+PLEASE CONFIRM,ACK_NEEDED
+How are you? 🙂,WELLBEING_QUESTION
+How's it going?,WELLBEING_QUESTION
+I passed the exam,CONGRATS
+THX FOR THE HELP,THANKS
+Hii,GREETING
+lol,OTHER
+Where should we meet,LOCATION_QUESTION
+"Sorry, missed your call",APOLOGY
+CALL ME,CALL_REQUEST
+ALL GOOD AT HOME?,WELLBEING_QUESTION
+Pick up the phone,CALL_REQUEST
+How r u feeling now?,WELLBEING_QUESTION
+See you soon,ACK_NEEDED
+BY WHEN CAN YOU SEND IT?,TIME_QUESTION
+Are you coming for the movie?,YES_NO_QUESTION
+watching a movie,OTHER
+Leaving now,ACK_NEEDED
+Sorry about yesterday 🙂,APOLOGY
+ARE YOU OKAY?,WELLBEING_QUESTION
+Thx for the help,THANKS
+Call me,CALL_REQUEST
+Send me the address,LOCATION_QUESTION
+Leaving now,ACK_NEEDED
+What's your ETA,TIME_QUESTION
+I saw Sara at home,OTHER
+Apologies for the delay,APOLOGY
+I GOT THE JOB!!,CONGRATS
+We got engaged!,CONGRATS
+send me the address,LOCATION_QUESTION
+Let me know,ACK_NEEDED
+It's a girl!,CONGRATS
+WHEN WILL YOU REACH?,TIME_QUESTION
+Hi 🙂,GREETING
+How r u feeling now,WELLBEING_QUESTION
+I'M HERE,ACK_NEEDED
+Good night,GREETING
+let me know,ACK_NEEDED
+It's a girl!,CONGRATS
+where should we meet?,LOCATION_QUESTION
+Sorry I'm late,APOLOGY
+Leaving now,ACK_NEEDED
+When are we leaving for college?,TIME_QUESTION
+IS IT OKAY IF I COME OVER?,YES_NO_QUESTION
+"Sorry, missed your call",APOLOGY
+it's a girl!,CONGRATS
+How r u feeling now?,WELLBEING_QUESTION
+Are you okay?,WELLBEING_QUESTION
+Which place is it?,LOCATION_QUESTION
+How r u feeling now?,WELLBEING_QUESTION
+Let me know,ACK_NEEDED
+I'M HERE,ACK_NEEDED
+Really appreciate it,THANKS
+Sorry about yesterday,APOLOGY
+Got promoted today,CONGRATS
+SORRY I'M LATE,APOLOGY
+Thanks a lot!,THANKS
+Thanks for the party,THANKS
+How are you?,WELLBEING_QUESTION
+It's a girl!,CONGRATS
+Really appreciate it,THANKS
+Watching a movie,OTHER
+RING ME ASAP,CALL_REQUEST
+Please confirm,ACK_NEEDED
+Got promoted today,CONGRATS
+Give me a call when free,CALL_REQUEST
+ring me asap,CALL_REQUEST
+Pick up the phone,CALL_REQUEST
+Please confirm,ACK_NEEDED
+"Sorry, missed your call 🙂",APOLOGY
+Thanks for the meeting,THANKS
+How have you been? 🙂,WELLBEING_QUESTION
+JUST FINISHED THE MEETING,OTHER
+Thank you so much,THANKS
+where r u now?,LOCATION_QUESTION
+Can you call me back?,CALL_REQUEST
+What's your ETA? 🙂,TIME_QUESTION
+give me a call when free,CALL_REQUEST
+Can you call me back?,CALL_REQUEST
+Hii,GREETING
+Hey there 🙂,GREETING
+Pick up the phone,CALL_REQUEST
+Sorry about yesterday,APOLOGY
+Sorry about yesterday,APOLOGY
+Really appreciate it,THANKS
+All good at home?,WELLBEING_QUESTION
+Hii,GREETING
+Are you okay? 🙂,WELLBEING_QUESTION
+How have you been,WELLBEING_QUESTION
+Thank you so much,THANKS
+What time should I come?,TIME_QUESTION
+All good at home?,WELLBEING_QUESTION
+Sorry about yesterday 🙂,APOLOGY
+Really appreciate it,THANKS
+Just finished cricket,OTHER
+Apologies for the delay,APOLOGY
+All good at home?,WELLBEING_QUESTION
+How r u feeling now?,WELLBEING_QUESTION
+"My bad, forgot 🙂",APOLOGY
+"Sorry, missed your call",APOLOGY
+i'm here,ACK_NEEDED
+Namaste,GREETING
+just finished the movie,OTHER
+Can you call me back?,CALL_REQUEST
+Have you reached?,LOCATION_QUESTION
+THANKS A LOT!,THANKS
+HOW'S IT GOING?,WELLBEING_QUESTION
+Good morning,GREETING
+It's a girl,CONGRATS
+I'M HERE,ACK_NEEDED
+RING ME ASAP,CALL_REQUEST
+Sorry about yesterday,APOLOGY
+See you soon,ACK_NEEDED
+Which place is it?,LOCATION_QUESTION
+I got the job!!,CONGRATS
+Namaste,GREETING
+Hi,GREETING
+See you soon,ACK_NEEDED
+SORRY I'M LATE,APOLOGY
+Hii,GREETING
+hi,GREETING
+Please confirm,ACK_NEEDED
+Ring me asap,CALL_REQUEST
+Hii,GREETING
+Pick up the phone,CALL_REQUEST
+did you eat?,YES_NO_QUESTION
+I got the job!!,CONGRATS
+Can you call me back?,CALL_REQUEST
+Give me a call when free 🙂,CALL_REQUEST
+Got promoted today,CONGRATS
+give me a call when free,CALL_REQUEST
+Thanks a lot,THANKS
+when are we leaving for the station?,TIME_QUESTION
+I saw Rahul at the gym,OTHER
+APOLOGIES FOR THE DELAY,APOLOGY
+Thanks for coffee 🙂,THANKS
+When are we leaving for the cafe?,TIME_QUESTION
+I SAW JOHN AT THE CAFE,OTHER
+How have you been?,WELLBEING_QUESTION
+"MY BAD, FORGOT",APOLOGY
+On my way,ACK_NEEDED
+Give me a call when free,CALL_REQUEST
+Ring me asap 🙂,CALL_REQUEST
+we got engaged!,CONGRATS
+HI,GREETING
+HI,GREETING
+Just finished lunch,OTHER
+How have you been?,WELLBEING_QUESTION
+Just finished biryani,OTHER
+That's funny,OTHER
+Should I book the tickets? 🙂,YES_NO_QUESTION
+all good at home?,WELLBEING_QUESTION
+See you soon,ACK_NEEDED
+I saw Anna at the station 🙂,OTHER
+Where are you?,LOCATION_QUESTION
+By when can you send it?,TIME_QUESTION
+Watching a movie,OTHER
+Got promoted today 🙂,CONGRATS
+Can you call me back?,CALL_REQUEST
+Thx for the help,THANKS
+That's funny,OTHER
+Thx for the help,THANKS
+What time should I come?,TIME_QUESTION
+"Sorry, missed your call 🙂",APOLOGY
+All good at home?,WELLBEING_QUESTION
+Call me,CALL_REQUEST
+LET ME KNOW,ACK_NEEDED
+Where r u now? 🙂,LOCATION_QUESTION
+Got promoted today,CONGRATS
+When will you reach?,TIME_QUESTION
+How long will it take?,TIME_QUESTION
+Should I book the tickets?,YES_NO_QUESTION
+"Sorry, missed your call",APOLOGY
+Where are you?,LOCATION_QUESTION
+How's it going? 🙂,WELLBEING_QUESTION
+WHERE SHOULD WE MEET?,LOCATION_QUESTION
+i got the job!!,CONGRATS
+Thank you so much 🙂,THANKS
+I passed the exam,CONGRATS
+Thanks for lunch,THANKS
+Which place is it?,LOCATION_QUESTION
+Send me the address,LOCATION_QUESTION
+When will you reach? 🙂,TIME_QUESTION
+Have you reached?,LOCATION_QUESTION
+Did you eat?,YES_NO_QUESTION
+do you want anything from the shop?,YES_NO_QUESTION
+Pick up the phone 🙂,CALL_REQUEST
+Hii,GREETING
+I got the job!!,CONGRATS
+Thanks a lot,THANKS
+How are you?,WELLBEING_QUESTION
+Ring me asap 🙂,CALL_REQUEST
+Leaving now,ACK_NEEDED
+I passed the exam,CONGRATS
+Call me 🙂,CALL_REQUEST
+SORRY I'M LATE,APOLOGY
+Just finished the movie,OTHER
+Thanks a lot,THANKS
+How have you been? 🙂,WELLBEING_QUESTION
+"My bad, forgot",APOLOGY
+i got the job!!,CONGRATS
+Ring me asap,CALL_REQUEST
+Ring me asap,CALL_REQUEST
+"My bad, forgot 🙂",APOLOGY
+How's it going?,WELLBEING_QUESTION
+We got engaged!,CONGRATS
+Which place is it?,LOCATION_QUESTION
+Cleared the interview,CONGRATS
+apologies for the delay,APOLOGY
+Call me,CALL_REQUEST
+Have you reached?,LOCATION_QUESTION
+How have you been,WELLBEING_QUESTION
+Can you call me back?,CALL_REQUEST
+lol,OTHER
+When will you reach?,TIME_QUESTION
+Got promoted today 🙂,CONGRATS
+How are you?,WELLBEING_QUESTION
+Is it okay if I come over,YES_NO_QUESTION
+Where r u now?,LOCATION_QUESTION
+Can you come in 10 mins?,YES_NO_QUESTION
+I saw Vikram at the mall,OTHER
+have you reached?,LOCATION_QUESTION
+BY WHEN CAN YOU SEND IT?,TIME_QUESTION
+give me a call when free,CALL_REQUEST
+HAVE YOU REACHED?,LOCATION_QUESTION
+When are we leaving for the station? 🙂,TIME_QUESTION
+LET ME KNOW,ACK_NEEDED
+Can you call me back?,CALL_REQUEST
+What's your ETA,TIME_QUESTION
+I passed the exam,CONGRATS
+which place is it?,LOCATION_QUESTION
+Can you call this evening?,YES_NO_QUESTION
+RING ME ASAP,CALL_REQUEST
+WHAT'S YOUR ETA?,TIME_QUESTION
+Apologies for the delay,APOLOGY
+ring me asap,CALL_REQUEST
+The traffic is crazy today,OTHER
+Just finished the movie,OTHER
+Really appreciate it,THANKS
+See you soon,ACK_NEEDED
+"MY BAD, FORGOT",APOLOGY
+What time should I come,TIME_QUESTION
+LEAVING NOW,ACK_NEEDED
+where should we meet?,LOCATION_QUESTION
+have you reached?,LOCATION_QUESTION
+HELLO!,GREETING
+"My bad, forgot",APOLOGY
+Sorry about yesterday,APOLOGY
+Call me,CALL_REQUEST
+good night,GREETING
+give me a call when free,CALL_REQUEST
+I'M HERE,ACK_NEEDED
+THX FOR THE HELP,THANKS
+it's a girl!,CONGRATS
+Where r u now?,LOCATION_QUESTION
+see you soon,ACK_NEEDED
+I'm here,ACK_NEEDED
+What time should I come?,TIME_QUESTION
+Pick up the phone,CALL_REQUEST
+the match is crazy today,OTHER
+"My bad, forgot 🙂",APOLOGY
+How long will it take?,TIME_QUESTION
+HEY THERE,GREETING
+HEY THERE,GREETING
+how's it going?,WELLBEING_QUESTION
+Send me the address,LOCATION_QUESTION
+Thx for the help,THANKS
+Good night 🙂,GREETING
+Where are you? 🙂,LOCATION_QUESTION
+THE WEATHER IS CRAZY TODAY,OTHER
+Thx for the help,THANKS
+Sorry about yesterday 🙂,APOLOGY
+Can you call me back?,CALL_REQUEST
+Can you come after lunch?,YES_NO_QUESTION
+Hey there,GREETING
+See you soon 🙂,ACK_NEEDED
+Have you reached?,LOCATION_QUESTION
+How are you,WELLBEING_QUESTION
+IS IT OKAY IF I COME OVER?,YES_NO_QUESTION
+thank you so much,THANKS
+CAN YOU CALL ME BACK?,CALL_REQUEST
+Do you want anything from the shop?,YES_NO_QUESTION
+have you reached?,LOCATION_QUESTION
+I passed the exam,CONGRATS
+I got the job,CONGRATS
+When will you reach?,TIME_QUESTION
+Watching a movie,OTHER
+When are we leaving for home?,TIME_QUESTION
+That's funny 🙂,OTHER
+"Sorry, missed your call",APOLOGY
+Apologies for the delay,APOLOGY
+Namaste,GREETING
+When will you reach?,TIME_QUESTION
+Thx for the help,THANKS
+Ring me asap 🙂,CALL_REQUEST
+By when can you send it?,TIME_QUESTION
+WHERE ARE YOU?,LOCATION_QUESTION
+Apologies for the delay,APOLOGY
+"MY BAD, FORGOT",APOLOGY
+What time should I come? 🙂,TIME_QUESTION
+lol,OTHER
+what time should i come?,TIME_QUESTION
+What time should I come?,TIME_QUESTION
+On my way,ACK_NEEDED
+Where r u now?,LOCATION_QUESTION
+ARE YOU COMING FOR COFFEE?,YES_NO_QUESTION
+do you want anything from the shop?,YES_NO_QUESTION
+SEE YOU SOON,ACK_NEEDED
+Just finished dinner 🙂,OTHER
+Cleared the interview,CONGRATS
+lol,OTHER
+do you want anything from the shop?,YES_NO_QUESTION
+HII,GREETING
+Namaste,GREETING
+i saw rahul at the station,OTHER
+Sorry I'm late,APOLOGY
+Thank you so much,THANKS
+LET ME KNOW,ACK_NEEDED
+See you soon,ACK_NEEDED
+How r u feeling now,WELLBEING_QUESTION
+SHOULD I BOOK THE TICKETS?,YES_NO_QUESTION
+Good night 🙂,GREETING
+I SAW PRIYA AT THE AIRPORT,OTHER
+Are you okay,WELLBEING_QUESTION
+Thanks a lot!,THANKS
+Give me a call when free 🙂,CALL_REQUEST
+THANKS A LOT!,THANKS
+Thanks a lot,THANKS
+Got promoted today 🙂,CONGRATS
+How are you?,WELLBEING_QUESTION
+Ring me asap 🙂,CALL_REQUEST
+Where are you? 🙂,LOCATION_QUESTION
+I saw Dad at the gym,OTHER
+What's your ETA,TIME_QUESTION
+CALL ME,CALL_REQUEST
+apologies for the delay,APOLOGY
+lol,OTHER
+Where r u now?,LOCATION_QUESTION
+What time should I come,TIME_QUESTION
+lol,OTHER
+That's funny,OTHER
+Where are you?,LOCATION_QUESTION
+How r u feeling now?,WELLBEING_QUESTION
+When are we leaving for office?,TIME_QUESTION
+Thank you so much 🙂,THANKS
+We got engaged! 🙂,CONGRATS
+have you reached?,LOCATION_QUESTION
+"SORRY, MISSED YOUR CALL",APOLOGY
+Where r u now?,LOCATION_QUESTION
+Good morning,GREETING
+got promoted today,CONGRATS
+We got engaged!,CONGRATS
+HII,GREETING
+Thank you so much 🙂,THANKS
+That's funny,OTHER
+lol,OTHER
+Let me know,ACK_NEEDED
+When will you reach? 🙂,TIME_QUESTION
+Which place is it,LOCATION_QUESTION
+THX FOR THE HELP,THANKS
+Just finished coffee,OTHER
+by when can you send it?,TIME_QUESTION
+THANK YOU SO MUCH,THANKS
+Thanks a lot!,THANKS
+Have you reached? 🙂,LOCATION_QUESTION
+are you coming for lunch?,YES_NO_QUESTION
+That's funny 🙂,OTHER
+Thx for the help,THANKS
+Leaving now,ACK_NEEDED
+Do you want anything from the shop,YES_NO_QUESTION
+Sorry I'm late,APOLOGY
+Just finished lunch,OTHER
+Which place is it,LOCATION_QUESTION
+Are you coming for the meeting?,YES_NO_QUESTION
+See you soon,ACK_NEEDED
+Can you help in 10 mins,YES_NO_QUESTION
+do you want anything from the shop?,YES_NO_QUESTION
+Give me a call when free 🙂,CALL_REQUEST
+Will you be at college?,YES_NO_QUESTION
+When are we leaving for office?,TIME_QUESTION
+lol,OTHER
+It's a girl!,CONGRATS
+The match is crazy today,OTHER
+Cleared the interview,CONGRATS
+Thanks a lot!,THANKS
+RING ME ASAP,CALL_REQUEST
+Thanks for the meeting 🙂,THANKS
+When are we leaving for the temple?,TIME_QUESTION
+Thanks for biryani,THANKS
+RING ME ASAP,CALL_REQUEST
+Hello,GREETING
+How are you? 🙂,WELLBEING_QUESTION
+WATCHING A MOVIE,OTHER
+how have you been?,WELLBEING_QUESTION
+I passed the exam,CONGRATS
+WHEN ARE WE LEAVING FOR THE TEMPLE?,TIME_QUESTION
+All good at home?,WELLBEING_QUESTION
+ring me asap,CALL_REQUEST
+THANKS A LOT!,THANKS
+HOW LONG WILL IT TAKE?,TIME_QUESTION
+HOW'S IT GOING?,WELLBEING_QUESTION
+got promoted today,CONGRATS
+Got promoted today,CONGRATS
+How r u feeling now?,WELLBEING_QUESTION
+SORRY I'M LATE,APOLOGY
+I got the job!! 🙂,CONGRATS
+DO YOU WANT ANYTHING FROM THE SHOP?,YES_NO_QUESTION
+"My bad, forgot",APOLOGY
+DO YOU WANT ANYTHING FROM THE SHOP?,YES_NO_QUESTION
+Apologies for the delay,APOLOGY

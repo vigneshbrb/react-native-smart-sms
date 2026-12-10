@@ -31,7 +31,8 @@ export function Icon({name, size = 24, color}: {name: IconName; size?: number; c
   );
 }
 
-/** Adapter so react-native-paper components can render our SVG icons by name. */
-export function paperIcon({name, size, color}: {name: string; size: number; color?: string}) {
-  return name in PATHS ? <Icon name={name as IconName} size={size} color={color ?? '#000'} /> : null;
-}
+/** Icon factory for react-native-paper's `icon` prop (receives size/color from Paper). */
+export const ic =
+  (name: IconName) =>
+  ({size, color}: {size: number; color?: string}) =>
+    <Icon name={name} size={size} color={color ?? '#000'} />;

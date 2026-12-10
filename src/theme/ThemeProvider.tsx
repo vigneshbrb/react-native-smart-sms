@@ -20,7 +20,8 @@ function readSystemColors(): Record<string, string> {
 function systemFonts(base: MD3Theme['fonts']): MD3Theme['fonts'] {
   const out: Record<string, object> = {};
   Object.entries(base).forEach(([k, v]) => {
-    const {fontFamily: _drop, ...rest} = v as {fontFamily?: string};
+    const rest = {...(v as object)};
+    Reflect.deleteProperty(rest, 'fontFamily');
     out[k] = rest;
   });
   return configureFonts({config: out as never});

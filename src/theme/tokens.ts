@@ -13,7 +13,9 @@ export type Role =
   | 'inverseSurface' | 'inverseOnSurface' | 'inversePrimary'
   | 'surfaceContainerLow' | 'surfaceContainer' | 'surfaceContainerHigh';
 
-export type Scheme = Record<Role, string>;
+/** Error colors are not part of the dynamic palette; M3 uses fixed values. */
+export type Scheme = Record<Role, string> & {error: string; onError: string};
+
 
 export const LIGHT_ROLES: Record<Role, string> = {
   primary: 'system_accent1_600',
@@ -75,6 +77,7 @@ export const DARK_ROLES: Record<Role, string> = {
 
 /** Material 3 baseline (platform default) for Android < 12 or when resolution fails. */
 export const BASELINE_LIGHT: Scheme = {
+  error: '#B3261E', onError: '#FFFFFF',
   primary: '#6750A4', onPrimary: '#FFFFFF', primaryContainer: '#EADDFF', onPrimaryContainer: '#21005D',
   secondary: '#625B71', onSecondary: '#FFFFFF', secondaryContainer: '#E8DEF8', onSecondaryContainer: '#1D192B',
   tertiary: '#7D5260', onTertiary: '#FFFFFF', tertiaryContainer: '#FFD8E4', onTertiaryContainer: '#31111D',
@@ -85,6 +88,7 @@ export const BASELINE_LIGHT: Scheme = {
 };
 
 export const BASELINE_DARK: Scheme = {
+  error: '#F2B8B5', onError: '#601410',
   primary: '#D0BCFF', onPrimary: '#381E72', primaryContainer: '#4F378B', onPrimaryContainer: '#EADDFF',
   secondary: '#CCC2DC', onSecondary: '#332D41', secondaryContainer: '#4A4458', onSecondaryContainer: '#E8DEF8',
   tertiary: '#EFB8C8', onTertiary: '#492532', tertiaryContainer: '#633B48', onTertiaryContainer: '#FFD8E4',
@@ -98,7 +102,7 @@ export const BASELINE_DARK: Scheme = {
 export function resolveScheme(dark: boolean, system: Record<string, string>): Scheme {
   const roles = dark ? DARK_ROLES : LIGHT_ROLES;
   const base = dark ? BASELINE_DARK : BASELINE_LIGHT;
-  const out = {} as Scheme;
+  const out = {error: base.error, onError: base.onError} as Scheme;
   (Object.keys(roles) as Role[]).forEach(r => {
     out[r] = system[roles[r]] ?? base[r];
   });

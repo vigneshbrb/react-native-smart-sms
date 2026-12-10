@@ -1,113 +1,92 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Smart SMS
 
-# Getting Started
+A privacy-first Android SMS app in React Native (New Architecture). It surfaces OTPs instantly (highlighted
+notification + keyboard suggestion), sorts messages into categories on the device, and suggests replies,
+with no internet permission at all.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+Spec and design: `openspec/changes/add-smart-sms-android-app/`.
 
-## Step 1: Start Metro
+## Features
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+| Area | What it does |
+|---|---|
+| Default SMS app | Receive, send (multipart, delivery status, retry), delete, search, MMS display. Hand back the role any time. No RCS. |
+| OTP | Native extractor → heads-up notification with the code as the title + **Copy**. Hidden on lock screen by default. Auto-dismiss after 10 min. |
+| Keyboard OTP | Default: OTP copied as a *sensitive* clip so Gboard shows it in the suggestion strip, then cleared after 60 s if still ours. Opt-in: Autofill service with inline keyboard suggestions (Android 11+). |
+| Categories | Rules (contacts, OTP, India DLT header suffixes, keywords) then an on-device MediaPipe classifier. **All** is the default tab. User moves persist per sender. |
+| Smart reply | Keyword intents + on-device MediaPipe intent model → curated replies. Personal threads only. In-thread chips and notification reply choices. |
+| Look | Material You dynamic colors from the system, system font (OnePlus Sans on OxygenOS), live dark mode, edge-to-edge, predictive back. |
+| Privacy | No `INTERNET` in release, no analytics, no backup, SQLCipher metadata with a Keystore-wrapped key, no message content in release logs. |
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## Requirements
 
-```sh
-# Using npm
+- Node ≥ 22.11, JDK 17, Android SDK (platform 37, build-tools 37), NDK (auto-installed by Gradle).
+- For the emulator: hardware acceleration (KVM on Linux, HVF on macOS, WHPX on Windows).
+- For E2E: [Maestro](https://maestro.mobile.dev) CLI.
+
+## Setup
+
+```bash
+npm install
+```
+
+```bash
+echo "sdk.dir=$ANDROID_HOME" > android/local.properties
+```
+
+## OnePlus 13 virtual device
+
+OnePlus publishes no emulator image. `scripts/avd-oneplus13.sh` creates an Android 15 (API 35) Google APIs
+emulator with the OnePlus 13 screen (1440×3168, 510 dpi) and boots it.
+
+```bash
+scripts/avd-oneplus13.sh
+```
+
+```bash
+adb shell wm size
+```
+
+Expect `Physical size: 1440x3168`.
+
+## Run
+
+```bash
 npm start
-
-# OR using Yarn
-yarn start
 ```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
+Send a fake SMS to the emulator:
 
-New apps use Swift Package Manager (SPM) for iOS dependencies. `init` sets this up for you, so you do not need CocoaPods or `pod install`.
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
+```bash
+scripts/send-sms.sh HDFCBK "845210 is your OTP for login. Do not share it."
 ```
 
-When you add or remove a native library, the next iOS build picks up the change. To refresh the Swift Package Manager setup by hand, run:
+## Test
 
-```sh
-npx react-native spm update
+| Suite | Command |
+|---|---|
+| JS unit (Jest) | `npm test` |
+| Lint (bans `fontFamily`) | `npm run lint` |
+| Types | `npx tsc --noEmit` |
+| Kotlin unit (JUnit4 + Robolectric) | `cd android && ./gradlew testDebugUnitTest` |
+| Release manifest audit | `cd android && ./gradlew :app:verifyReleaseManifest` (also runs on every `assembleRelease`) |
+| Dependency audit | `scripts/audit-deps.sh` |
+| E2E on the AVD | `e2e/run.sh` |
+
+## Release build
+
+```bash
+cd android && ./gradlew assembleRelease
 ```
 
-If `init` printed a warning that the Swift Package Manager setup failed, run this command in the project folder, then try again:
+The build fails if the merged manifest gains a network permission, a permission outside the allowed set,
+or enables backup. Signing currently uses the debug keystore; set up a release keystore before
+distributing.
 
-```sh
-npx react-native spm add --deintegrate
-```
+## Models
 
-#### Using CocoaPods instead
-
-To create a new app with CocoaPods, add `--skip-spm` to the `init` command:
-
-```sh
-npx @react-native-community/cli@latest init MyApp --skip-spm
-```
-
-To switch an existing app from Swift Package Manager to CocoaPods, run:
-
-```sh
-npx react-native spm deinit
-bundle install
-cd ios && bundle exec pod install
-```
-
-With CocoaPods, run `bundle exec pod install` again each time you update your native dependencies. For more information, see the [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+See `ml/README.md`. Both models are trained on a synthetic corpus; rules stay the primary signal.
