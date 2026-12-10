@@ -1,5 +1,6 @@
 package app.smartsms.data
 
+import app.smartsms.core.BulkIds
 import android.content.ContentValues
 import android.content.Context
 import android.database.Cursor
@@ -125,6 +126,51 @@ class SmsRepository(private val context: Context) {
 
     fun deleteThread(threadId: Long): Int =
         cr.delete(Uri.withAppendedPath(Telephony.Threads.CONTENT_URI, threadId.toString()), null, null)
+
+    // ---- Bulk operations (chunked to stay under SQLite's variable limit) ----
+
+    fun markThreadsRead(threadIds: Collection<Long>) {
+        for (chunk in BulkIds.chunks(threadIds)) {
+            val args = chunk.map(Long::toString).toTypedArray()
+            val ph = BulkIds.placeholders(chunk.size)
+            cr.update(Sms.CONTENT_URI, ContentValues().apply { put(Sms.READ, 1); put(Sms.SEEN, 1) },
+                "${Sms.READ}=0 AND ${Sms.THREAD_ID} IN ($ph)", args)
+            cr.update(Telephony.Mms.CONTENT_URI, ContentValues().apply { put(Telephony.Mms.READ, 1) },
+                "${Telephony.Mms.READ}=0 AND ${Telephony.Mms.THREAD_ID} IN ($ph)", args)
+        }
+    }
+
+    fun markAllRead() {
+        cr.update(Sms.CONTENT_URI, ContentValues().apply { put(Sms.READ, 1); put(Sms.SEEN, 1) }, "${Sms.READ}=0", null)
+        cr.update(Telephony.Mms.CONTENT_URI, ContentValues().apply { put(Telephony.Mms.READ, 1) }, "${Telephony.Mms.READ}=0", null)
+    }
+
+    /** Deletes each conversation (the threads provider removes its SMS and MMS). Returns rows removed. */
+    fun deleteThreads(threadIds: Collection<Long>): Int = threadIds.distinct().sumOf { deleteThread(it) }
+
+    fun deleteMessages(keys: BulkIds.Keys): Int {
+        var n = 0
+        for (chunk in BulkIds.chunks(keys.sms)) {
+            n += cr.delete(Sms.CONTENT_URI, "${Sms._ID} IN (${BulkIds.placeholders(chunk.size)})", chunk.map(Long::toString).toTypedArray())
+        }
+        for (chunk in BulkIds.chunks(keys.mms)) {
+            n += cr.delete(Telephony.Mms.CONTENT_URI, "${Telephony.Mms._ID} IN (${BulkIds.placeholders(chunk.size)})", chunk.map(Long::toString).toTypedArray())
+        }
+        return n
+    }
+
+    /** All message keys of a thread, without loading bodies. */
+    fun messageKeys(threadId: Long): List<String> {
+        val out = ArrayList<String>()
+        val arg = arrayOf(threadId.toString())
+        cr.query(Sms.CONTENT_URI, arrayOf(Sms._ID), "${Sms.THREAD_ID}=?", arg, null)?.use { c ->
+            while (c.moveToNext()) out += BulkIds.key(c.getLong(0), false)
+        }
+        cr.query(Telephony.Mms.CONTENT_URI, arrayOf(Telephony.Mms._ID), "${Telephony.Mms.THREAD_ID}=?", arg, null)?.use { c ->
+            while (c.moveToNext()) out += BulkIds.key(c.getLong(0), true)
+        }
+        return out
+    }
 
     fun threadAddress(threadId: Long): String =
         cr.query(Sms.CONTENT_URI, arrayOf(Sms.ADDRESS), "${Sms.THREAD_ID}=?", arrayOf(threadId.toString()), "${Sms.DATE} DESC LIMIT 1")

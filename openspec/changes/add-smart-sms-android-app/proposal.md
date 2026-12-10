@@ -24,7 +24,7 @@ Stock SMS apps bury OTPs inside notifications, mix promotions with personal and 
 ## Capabilities
 
 ### New Capabilities
-- `sms-messaging`: default-SMS-role handling, conversation list, threads, send/receive/delete, contact name and photo resolution.
+- `sms-messaging`: default-SMS-role handling, conversation list, threads, send/receive/delete, selection mode with select all, bulk delete and mark (all) as read, contact name and photo resolution.
 - `otp-detection`: extracting OTPs from incoming SMS and showing them in a highlighted notification.
 - `otp-keyboard-suggestion`: surfacing a fresh OTP in keyboard suggestions via sensitive clipboard (default) and an opt-in Autofill service.
 - `sms-categorization`: automatic on-device categories with an "All" default view.

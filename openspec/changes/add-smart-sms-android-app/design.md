@@ -45,6 +45,13 @@ SMS_DELIVER broadcast ─► SmsDeliverReceiver (Kotlin)
 - `android:allowBackup="false"`, `dataExtractionRules` excludes everything.
 - Alternative: WatermelonDB / MMKV mirror of all messages. Rejected: duplicates sensitive data and drifts from the system store.
 
+### D3a. Bulk actions
+- Selection lives in JS as a set of keys (thread ids, or `s<id>`/`m<id>` message keys); a pure helper (`src/util/selection.ts`) owns toggle/select-all/prune logic and is unit tested.
+- Select all asks native for every id in the current tab or thread (`getThreadIds`, `getMessageKeys`) so it covers unloaded pages, without loading bodies.
+- Native batch methods run on the module's IO executor, chunk `IN (...)` clauses to 500 ids (SQLite variable limit), cancel the affected notifications and emit one `onMessagesChanged` per batch instead of one per item.
+- Mark all as read on the All tab is a single provider update (`read=0` → `1`); on a category tab it uses that tab's thread ids.
+- Alternative: deleting by looping single-item calls from JS. Rejected: N bridge round trips and N list refreshes.
+
 ### D4. OTP extraction
 - Deterministic Kotlin extractor, unit-tested: normalize text → require OTP keyword (multi-language list incl. Hindi, Tamil, Telugu transliterations) → candidate regex `\b[A-Z0-9]{0,3}-?\d{4,8}\b` → reject amounts (Rs/₹/INR/$ context, decimals, commas), dates, times, phone numbers (10+ digits), masked account fragments (`XX1234`) → score by distance to keyword.
 - Same logic powers in-thread OTP chip (exposed to JS) so behavior stays consistent.

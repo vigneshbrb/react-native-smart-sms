@@ -1,16 +1,18 @@
-import React, {useEffect, useMemo, useState} from 'react';
+import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {Alert, KeyboardAvoidingView, StyleSheet, TextInput, ToastAndroid, View} from 'react-native';
 import {FlashList} from '@shopify/flash-list';
 import {Appbar, Chip, IconButton} from 'react-native-paper';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import NativeSmsRole from '../native/NativeSmsRole';
-import {api, useLive} from '../data/api';
+import {api, messageKey, useLive} from '../data/api';
 import type {Message} from '../data/types';
 import {useScheme} from '../theme/ThemeProvider';
 import {MAX_FONT_MULTIPLIER, TYPE} from '../theme/tokens';
 import {MessageBubble} from '../components/MessageBubble';
 import {ic} from '../components/Icon';
 import {contextChips, isMachineSender} from '../util/format';
+import {SelectionBar} from '../components/SelectionBar';
+import {deleteTitle, plural, useSelection} from '../util/selection';
 
 type Params = {threadId: number; address: string; name: string; query?: string};
 type Props = {route: {params: Params}; navigation: {goBack: () => void}};
@@ -24,6 +26,8 @@ export function ThreadScreen({route, navigation}: Props) {
   const [replies, setReplies] = useState<string[]>([]);
   const isDefault = NativeSmsRole.isDefaultSmsApp();
   const machine = isMachineSender(address);
+  const sel = useSelection<string>();
+  const deleted = useRef(false);
 
   const msgs = useLive(() => api.messages(threadId, 0, limit), [] as Message[], threadId);
   useEffect(() => msgs.refresh(), [limit]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -58,31 +62,54 @@ export function ThreadScreen({route, navigation}: Props) {
     }
   };
 
-  const onLongPress = (m: Message) =>
-    Alert.alert('Message', undefined, [
-      ...(isDefault ? [{text: 'Delete', style: 'destructive' as const, onPress: () =>
-        Alert.alert('Delete message?', undefined, [
-          {text: 'Cancel', style: 'cancel'},
-          {text: 'Delete', style: 'destructive', onPress: () => api.deleteMessage(m)},
-        ])}] : []),
-      {text: 'Cancel', style: 'cancel' as const},
+  // After a bulk delete leaves the conversation empty, go back to the list (spec).
+  useEffect(() => {
+    if (deleted.current && !msgs.loading && msgs.data.length === 0) navigation.goBack();
+  }, [msgs.data, msgs.loading, navigation]);
+
+  const selectAll = () => api.messageKeys(threadId).then(keys => sel.set(keys)).catch(() => {});
+
+  const deleteSelected = () => {
+    const keys = [...sel.selected];
+    Alert.alert(deleteTitle(keys.length, 'message'), undefined, [
+      {text: 'Cancel', style: 'cancel'}, // keeps the selection
+      {
+        text: 'Delete',
+        style: 'destructive',
+        onPress: () => {
+          deleted.current = true;
+          api.deleteMessages(keys)
+            .then(n => { sel.clear(); ToastAndroid.show(`${plural(n, 'message')} deleted`, ToastAndroid.SHORT); })
+            .catch(() => { deleted.current = false; ToastAndroid.show('Could not delete', ToastAndroid.SHORT); });
+        },
+      },
     ]);
+  };
 
   return (
     <KeyboardAvoidingView style={[styles.flex, {backgroundColor: scheme.background}]} behavior="padding">
-      <Appbar.Header statusBarHeight={insets.top} style={{backgroundColor: scheme.surface}}>
-        <Appbar.Action icon={ic('back')} onPress={navigation.goBack} accessibilityLabel="Back" />
-        <Appbar.Content title={name} subtitle={name !== address ? address : undefined} titleStyle={TYPE.titleLarge} />
-      </Appbar.Header>
+      {sel.active ? (
+        <SelectionBar count={sel.selected.size} onClose={sel.clear} actions={[
+          {icon: 'selectAll', label: 'Select all', onPress: selectAll},
+          {icon: 'delete', label: 'Delete', onPress: deleteSelected, disabled: !isDefault},
+        ]} />
+      ) : (
+        <Appbar.Header statusBarHeight={insets.top} style={{backgroundColor: scheme.surface}}>
+          <Appbar.Action icon={ic('back')} onPress={navigation.goBack} accessibilityLabel="Back" />
+          <Appbar.Content title={name} subtitle={name !== address ? address : undefined} titleStyle={TYPE.titleLarge} />
+        </Appbar.Header>
+      )}
 
       <FlashList
         data={msgs.data}
         inverted
-        keyExtractor={m => `${m.isMms ? 'm' : 's'}${m.id}`}
+        keyExtractor={messageKey}
+        extraData={sel.selected}
         onEndReached={() => msgs.data.length >= limit && setLimit(limit + 100)}
         contentContainerStyle={styles.list}
         renderItem={({item}) => (
-          <MessageBubble message={item} query={query} onLongPress={() => onLongPress(item)}
+          <MessageBubble message={item} query={query} selecting={sel.active} selected={sel.selected.has(messageKey(item))}
+            onPress={() => sel.toggle(messageKey(item))} onLongPress={() => sel.toggle(messageKey(item))}
             onRetry={() => api.retry(item.id).catch(() => ToastAndroid.show('Retry failed', ToastAndroid.SHORT))} />
         )}
       />

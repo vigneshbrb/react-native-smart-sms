@@ -82,8 +82,8 @@ android {
         applicationId "app.smartsms"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
-        versionName "1.0"
+        versionCode 2
+        versionName "1.1"
     }
     // Upload key for Google Play (Play App Signing holds the app signing key).
     // Reads android/keystore.properties (gitignored):

@@ -1,5 +1,5 @@
 import React, {useCallback, useEffect, useState} from 'react';
-import {Alert, AppState, PermissionsAndroid, StyleSheet, Text, View} from 'react-native';
+import {Alert, AppState, PermissionsAndroid, StyleSheet, Text, ToastAndroid, View} from 'react-native';
 import {FlashList} from '@shopify/flash-list';
 import {Appbar, FAB, Menu, ProgressBar} from 'react-native-paper';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -12,6 +12,8 @@ import {ConversationRow} from '../components/ConversationRow';
 import {CategoryChips} from '../components/CategoryChips';
 import {LimitedBanner} from '../components/Banner';
 import {ic} from '../components/Icon';
+import {SelectionBar} from '../components/SelectionBar';
+import {deleteTitle, plural, useSelection} from '../util/selection';
 
 type Nav = {navigate: (screen: string, params?: object) => void};
 const PAGE = 50;
@@ -22,7 +24,8 @@ export function Inbox({navigation}: {navigation: Nav}) {
   const [filter, setFilter] = useState<CategoryFilter>('ALL'); // spec: All is default
   const [limit, setLimit] = useState(PAGE);
   const [perm, setPerm] = useState({role: true, notif: true, contacts: true});
-  const [menuFor, setMenuFor] = useState<Thread | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const sel = useSelection<number>();
   const progress = useClassifyProgress();
 
   const checkPerms = useCallback(async () => {
@@ -48,31 +51,69 @@ export function Inbox({navigation}: {navigation: Nav}) {
   useEffect(() => threads.refresh(), [filter, limit]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const moveTo = (t: Thread) => {
-    setMenuFor(null);
     Alert.alert('Move to category', `Future messages from ${t.name} will go here too.`, [
       ...CATEGORY_FILTERS.filter((c): c is Category => c !== 'ALL' && c !== t.category).map(c => ({
         text: CATEGORY_LABEL[c],
-        onPress: () => api.setCategory(t.threadId, t.address, c),
+        onPress: () => { api.setCategory(t.threadId, t.address, c); sel.clear(); },
       })),
       {text: 'Cancel', style: 'cancel' as const},
     ]);
   };
 
-  const deleteThread = (t: Thread) => {
-    setMenuFor(null);
-    Alert.alert('Delete conversation?', `All messages with ${t.name} will be deleted from this phone.`, [
-      {text: 'Cancel', style: 'cancel'},
-      {text: 'Delete', style: 'destructive', onPress: () => api.deleteThread(t.threadId)},
+  const changeFilter = (c: CategoryFilter) => {
+    sel.clear(); // spec: changing tab clears the selection
+    setFilter(c);
+    setLimit(PAGE);
+  };
+
+  const selectAll = () => api.threadIds(filter).then(ids => sel.set(ids)).catch(() => {});
+
+  const markSelectedRead = () =>
+    api.markThreadsRead([...sel.selected]).then(sel.clear).catch(() => ToastAndroid.show('Could not mark as read', ToastAndroid.SHORT));
+
+  const deleteSelected = () => {
+    const ids = [...sel.selected];
+    Alert.alert(deleteTitle(ids.length, 'conversation'), 'All their messages will be deleted from this phone.', [
+      {text: 'Cancel', style: 'cancel'}, // keeps the selection
+      {
+        text: 'Delete',
+        style: 'destructive',
+        onPress: () =>
+          api.deleteThreads(ids)
+            .then(n => { sel.clear(); ToastAndroid.show(`${plural(n, 'conversation')} deleted`, ToastAndroid.SHORT); })
+            .catch(() => ToastAndroid.show('Could not delete', ToastAndroid.SHORT)),
+      },
     ]);
   };
 
+  const tabUnread = counts.data.find(c => c.category === filter)?.unread ?? 0;
+  const markAllRead = () => {
+    setMenuOpen(false);
+    api.markAllRead(filter).catch(() => ToastAndroid.show('Could not mark as read', ToastAndroid.SHORT));
+  };
+
+  const single = sel.selected.size === 1 ? threads.data.find(t => sel.selected.has(t.threadId)) : undefined;
+
   return (
     <View style={[styles.flex, {backgroundColor: scheme.background}]}>
-      <Appbar.Header mode="small" statusBarHeight={insets.top} style={{backgroundColor: scheme.surface}}>
-        <Appbar.Content title="Messages" titleStyle={TYPE.titleLarge} />
-        <Appbar.Action icon={ic('search')} onPress={() => navigation.navigate('Search')} accessibilityLabel="Search messages" />
-        <Appbar.Action icon={ic('settings')} onPress={() => navigation.navigate('Settings')} accessibilityLabel="Settings" />
-      </Appbar.Header>
+      {sel.active ? (
+        <SelectionBar count={sel.selected.size} onClose={sel.clear} actions={[
+          {icon: 'selectAll', label: 'Select all', onPress: selectAll},
+          ...(single ? [{icon: 'label' as const, label: 'Move to category', onPress: () => moveTo(single)}] : []),
+          {icon: 'doneAll', label: 'Mark as read', onPress: markSelectedRead, disabled: !perm.role},
+          {icon: 'delete', label: 'Delete', onPress: deleteSelected, disabled: !perm.role},
+        ]} />
+      ) : (
+        <Appbar.Header mode="small" statusBarHeight={insets.top} style={{backgroundColor: scheme.surface}}>
+          <Appbar.Content title="Messages" titleStyle={TYPE.titleLarge} />
+          <Appbar.Action icon={ic('search')} onPress={() => navigation.navigate('Search')} accessibilityLabel="Search messages" />
+          <Appbar.Action icon={ic('settings')} onPress={() => navigation.navigate('Settings')} accessibilityLabel="Settings" />
+          <Menu visible={menuOpen} onDismiss={() => setMenuOpen(false)}
+            anchor={<Appbar.Action icon={ic('more')} onPress={() => setMenuOpen(true)} accessibilityLabel="More options" testID="inbox-more" />}>
+            <Menu.Item title="Mark all as read" disabled={!perm.role || tabUnread === 0} onPress={markAllRead} />
+          </Menu>
+        </Appbar.Header>
+      )}
 
       {!perm.role && (
         <LimitedBanner icon="sms" text="Smart SMS isn't your SMS app. Sending, deleting and marking as read are off."
@@ -90,7 +131,7 @@ export function Inbox({navigation}: {navigation: Nav}) {
           }} />
       )}
 
-      <CategoryChips value={filter} onChange={c => { setFilter(c); setLimit(PAGE); }} counts={counts.data} />
+      <CategoryChips value={filter} onChange={changeFilter} counts={counts.data} />
       {progress && (
         <View style={styles.progress} accessibilityLabel={`Sorting messages ${progress.done} of ${progress.total}`}>
           <ProgressBar progress={progress.total ? progress.done / progress.total : 0} color={scheme.primary} />
@@ -110,22 +151,19 @@ export function Inbox({navigation}: {navigation: Nav}) {
             </Text>
           )
         }
+        extraData={sel.selected}
         renderItem={({item}) => (
-          <Menu visible={menuFor?.threadId === item.threadId} onDismiss={() => setMenuFor(null)}
-            anchor={
-              <ConversationRow thread={item}
-                onPress={() => navigation.navigate('Thread', {threadId: item.threadId, address: item.address, name: item.name})}
-                onLongPress={() => setMenuFor(item)} />
-            }>
-            <Menu.Item title="Move to category…" onPress={() => moveTo(item)} />
-            <Menu.Item title="Delete conversation" disabled={!perm.role} onPress={() => deleteThread(item)} />
-          </Menu>
+          <ConversationRow thread={item} selecting={sel.active} selected={sel.selected.has(item.threadId)}
+            onPress={() => sel.active
+              ? sel.toggle(item.threadId)
+              : navigation.navigate('Thread', {threadId: item.threadId, address: item.address, name: item.name})}
+            onLongPress={() => sel.toggle(item.threadId)} />
         )}
       />
 
       <FAB icon={ic('edit')} label="Start chat"
         style={[styles.fab, {bottom: insets.bottom + 16, backgroundColor: scheme.primaryContainer}]}
-        color={scheme.onPrimaryContainer} disabled={!perm.role}
+        color={scheme.onPrimaryContainer} disabled={!perm.role} visible={!sel.active}
         onPress={() => navigation.navigate('Compose')} accessibilityLabel="Start a new conversation" />
     </View>
   );

@@ -21,6 +21,8 @@ sms 5551234567 "Are you coming for dinner tonight?"
 run smart-reply.yaml
 run messaging.yaml
 run settings.yaml
+for i in 1 2 3; do sms 555000000$i "Bulk test $i"; done
+run bulk-actions.yaml
 ( sleep 6; sms VM-GOOGLE "Your Google verification code is 731904" ) &
 run keyboard-otp.yaml
 echo "All flows passed"

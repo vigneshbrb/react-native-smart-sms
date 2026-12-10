@@ -11,6 +11,12 @@ export const api = {
   markRead: (threadId: number) => NativeMessages.markThreadRead(threadId),
   deleteMessage: (m: Message) => NativeMessages.deleteMessage(m.id, m.isMms),
   deleteThread: (threadId: number) => NativeMessages.deleteThread(threadId),
+  threadIds: (category: CategoryFilter) => NativeMessages.getThreadIds(category),
+  messageKeys: (threadId: number) => NativeMessages.getMessageKeys(threadId),
+  markThreadsRead: (ids: number[]) => NativeMessages.markThreadsRead(ids),
+  markAllRead: (category: CategoryFilter) => NativeMessages.markAllRead(category),
+  deleteThreads: (ids: number[]) => NativeMessages.deleteThreads(ids),
+  deleteMessages: (keys: string[]) => NativeMessages.deleteMessages(keys),
   send: (address: string, body: string) => NativeMessages.send(address, body),
   retry: (id: number) => NativeMessages.retry(id),
   search: (q: string) => NativeMessages.search(q, 200) as Promise<Message[]>,
@@ -54,3 +60,6 @@ export function useClassifyProgress() {
   }, []);
   return p;
 }
+
+/** Stable key for a message, shared with native ("s<id>" SMS, "m<id>" MMS). */
+export const messageKey = (m: Pick<Message, 'id' | 'isMms'>) => `${m.isMms ? 'm' : 's'}${m.id}`;

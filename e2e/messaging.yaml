@@ -10,8 +10,12 @@ appId: app.smartsms
 - assertVisible: "Hello from Smart SMS"
 - assertVisible: "Sent|Delivered|Sending…"
 - longPressOn: "Hello from Smart SMS"
+- assertVisible: "1 selected"
 - tapOn: "Delete"
-- tapOn: "Delete"
+- assertVisible: "Delete 1 message?"
+- tapOn:
+    text: "Delete"
+    index: 1
 - assertNotVisible: "Hello from Smart SMS"
 - pressKey: back
 - tapOn: "Search messages"

@@ -13,7 +13,7 @@ appId: app.smartsms
 - tapOn: {id: "chip-ALL"}
 # Move promo sender to Personal; future messages follow.
 - longPressOn: "JD-MYNTRA-P"
-- tapOn: "Move to category…"
+- tapOn: "Move to category"
 - tapOn: "Personal"
 - tapOn: {id: "chip-PERSONAL"}
 - assertVisible: "JD-MYNTRA-P"

@@ -7,17 +7,22 @@ import {api} from '../data/api';
 import {highlight, shortTime} from '../util/format';
 import {Icon} from './Icon';
 
-type Props = {message: Message; query?: string; onLongPress: () => void; onRetry: () => void};
+type Props = {
+  message: Message; query?: string; onLongPress: () => void; onRetry: () => void;
+  /** Selection mode: taps toggle selection instead of copying or selecting text. */
+  selecting?: boolean; selected?: boolean; onPress?: () => void;
+};
 
 const STATE_LABEL = {received: '', sending: 'Sending…', sent: 'Sent', delivered: 'Delivered', failed: 'Not sent'};
 
-export const MessageBubble = React.memo(function Bubble({message: m, query, onLongPress, onRetry}: Props) {
+export const MessageBubble = React.memo(function Bubble({message: m, query, onLongPress, onRetry, selecting = false, selected = false, onPress}: Props) {
   const {scheme} = useScheme();
   const mine = m.type !== 1;
   const bg = mine ? scheme.primary : scheme.surfaceContainerHigh;
   const fg = mine ? scheme.onPrimary : scheme.onSurface;
 
   const copyOtp = (code: string) => {
+    if (selecting) return onPress?.();
     api.copyOtp(code);
     ToastAndroid.show('OTP copied', ToastAndroid.SHORT);
   };
@@ -46,16 +51,18 @@ export const MessageBubble = React.memo(function Bubble({message: m, query, onLo
   };
 
   return (
-    <View style={[styles.wrap, mine ? styles.right : styles.left]}>
+    <View style={[styles.wrap, mine ? styles.right : styles.left, selected && {backgroundColor: scheme.secondaryContainer}]}>
       <Pressable
+        onPress={selecting ? onPress : undefined}
         onLongPress={onLongPress}
+        accessibilityState={selecting ? {selected} : undefined}
         accessibilityLabel={`${mine ? 'You' : 'Received'}: ${m.body}. ${shortTime(m.date)}. ${STATE_LABEL[m.state]}`}
         style={[styles.bubble, {backgroundColor: bg}, mine ? styles.mine : styles.theirs]}>
         {m.images.map(uri => (
           <Image key={uri} source={{uri}} style={styles.image} resizeMode="cover" accessibilityLabel="MMS image" />
         ))}
         {!!m.body && (
-          <Text style={[TYPE.bodyLarge, {color: fg}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER} selectable>
+          <Text style={[TYPE.bodyLarge, {color: fg}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER} selectable={!selecting}>
             {renderBody()}
           </Text>
         )}

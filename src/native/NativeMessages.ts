@@ -14,6 +14,17 @@ export interface Spec extends TurboModule {
   markThreadRead(threadId: number): Promise<void>;
   deleteMessage(id: number, isMms: boolean): Promise<void>;
   deleteThread(threadId: number): Promise<void>;
+  /** Every thread id in a tab ("ALL" or a category), including ones not loaded yet. */
+  getThreadIds(category: string): Promise<number[]>;
+  /** Every message key ("s<id>" SMS, "m<id>" MMS) in a thread, without bodies. */
+  getMessageKeys(threadId: number): Promise<string[]>;
+  markThreadsRead(threadIds: ReadonlyArray<number>): Promise<void>;
+  /** Marks every conversation in the tab read. Resolves the number of conversations. */
+  markAllRead(category: string): Promise<number>;
+  /** Resolves the number of conversations deleted. */
+  deleteThreads(threadIds: ReadonlyArray<number>): Promise<number>;
+  /** keys as from getMessageKeys / messageKey(). Resolves the number of keys processed. */
+  deleteMessages(keys: ReadonlyArray<string>): Promise<number>;
   /** Resolves the thread id of the sent message. */
   send(address: string, body: string): Promise<number>;
   retry(messageId: number): Promise<void>;

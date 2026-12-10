@@ -5,10 +5,11 @@ import {MAX_FONT_MULTIPLIER, TYPE} from '../theme/tokens';
 import type {Thread} from '../data/types';
 import {shortTime} from '../util/format';
 import {Avatar} from './Avatar';
+import {Icon} from './Icon';
 
-type Props = {thread: Thread; onPress: () => void; onLongPress: () => void};
+type Props = {thread: Thread; onPress: () => void; onLongPress: () => void; selected?: boolean; selecting?: boolean};
 
-export const ConversationRow = React.memo(function Row({thread, onPress, onLongPress}: Props) {
+export const ConversationRow = React.memo(function Row({thread, onPress, onLongPress, selected = false, selecting = false}: Props) {
   const {scheme} = useScheme();
   const unread = thread.unread > 0;
   const spam = thread.category === 'SPAM';
@@ -22,9 +23,16 @@ export const ConversationRow = React.memo(function Row({thread, onPress, onLongP
       android_ripple={{color: scheme.onSurface + '1F'}}
       accessibilityRole="button"
       accessibilityLabel={a11y}
-      accessibilityHint="Opens the conversation. Long press for more options."
-      style={styles.row}>
-      <Avatar name={thread.name} address={thread.address} photoUri={thread.photoUri} />
+      accessibilityHint={selecting ? 'Toggles selection.' : 'Opens the conversation. Long press to select.'}
+      accessibilityState={selecting ? {selected} : undefined}
+      style={[styles.row, selected && {backgroundColor: scheme.secondaryContainer}]}>
+      {selected ? (
+        <View style={[styles.check, {backgroundColor: scheme.primary}]}>
+          <Icon name="check" size={24} color={scheme.onPrimary} />
+        </View>
+      ) : (
+        <Avatar name={thread.name} address={thread.address} photoUri={thread.photoUri} />
+      )}
       <View style={styles.body}>
         <View style={styles.line}>
           <Text
@@ -70,5 +78,6 @@ const styles = StyleSheet.create({
   line: {flexDirection: 'row', alignItems: 'center', gap: 8},
   flex: {flex: 1},
   badge: {minWidth: 24, height: 24, borderRadius: 12, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'center'},
+  check: {width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center'},
   spam: {paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, overflow: 'hidden'},
 });

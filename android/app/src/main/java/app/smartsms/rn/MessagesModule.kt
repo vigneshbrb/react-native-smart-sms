@@ -1,6 +1,7 @@
 package app.smartsms.rn
 
 import android.provider.Telephony.Sms
+import app.smartsms.core.BulkIds
 import app.smartsms.core.Category
 import app.smartsms.core.OtpExtractor
 import app.smartsms.data.Contacts
@@ -19,6 +20,7 @@ import app.smartsms.work.SmartSmsJobService
 import com.facebook.react.bridge.Arguments
 import com.facebook.react.bridge.Promise
 import com.facebook.react.bridge.ReactApplicationContext
+import com.facebook.react.bridge.ReadableArray
 import com.facebook.react.bridge.WritableMap
 import java.util.concurrent.Executors
 
@@ -106,19 +108,73 @@ class MessagesModule(private val ctx: ReactApplicationContext) : NativeMessagesS
         putString("category", c); putInt("total", total); putInt("unread", unread)
     }
 
+    private fun changed(threadId: Long = -1) = Events.emit(Events.Event(Events.MESSAGES_CHANGED, threadId))
+
+    private fun cancelFor(threadIds: Collection<Long>) = threadIds.forEach {
+        MessageNotifier.cancel(ctx, it); OtpNotifier.cancel(ctx, it)
+    }
+
+    /** Thread ids in a tab ("ALL" or a category), same filter as [getThreads]. */
+    private fun threadIdsIn(category: String): List<Long> {
+        val wanted = Category.parse(category)
+        val cats = if (wanted == null) emptyMap() else db.threadCategories()
+        return repo.threads(0, Int.MAX_VALUE).filter { wanted == null || cats[it.threadId] == wanted }.map { it.threadId }
+    }
+
+    private fun ReadableArray.longs(): List<Long> = (0 until size()).map { getDouble(it).toLong() }
+    private fun ReadableArray.strings(): List<String> = (0 until size()).mapNotNull { getString(it) }
+
     override fun markThreadRead(threadId: Double, promise: Promise) = async(promise) {
         requireRole()
         repo.markThreadRead(threadId.toLong())
-        MessageNotifier.cancel(ctx, threadId.toLong()); OtpNotifier.cancel(ctx, threadId.toLong())
+        cancelFor(listOf(threadId.toLong()))
+        changed(threadId.toLong())
         null
     }
 
     override fun deleteMessage(id: Double, isMms: Boolean, promise: Promise) = async(promise) {
-        requireRole(); repo.deleteMessage(id.toLong(), isMms); null
+        requireRole(); repo.deleteMessage(id.toLong(), isMms); changed(); null
     }
 
     override fun deleteThread(threadId: Double, promise: Promise) = async(promise) {
-        requireRole(); repo.deleteThread(threadId.toLong()); MessageNotifier.cancel(ctx, threadId.toLong()); null
+        requireRole(); repo.deleteThread(threadId.toLong()); cancelFor(listOf(threadId.toLong())); changed(); null
+    }
+
+    override fun getThreadIds(category: String, promise: Promise) = async(promise) {
+        Arguments.createArray().apply { threadIdsIn(category).forEach { pushDouble(it.toDouble()) } }
+    }
+
+    override fun getMessageKeys(threadId: Double, promise: Promise) = async(promise) {
+        Arguments.createArray().apply { repo.messageKeys(threadId.toLong()).forEach(::pushString) }
+    }
+
+    override fun markThreadsRead(threadIds: ReadableArray, promise: Promise) = async(promise) {
+        requireRole()
+        val ids = threadIds.longs()
+        repo.markThreadsRead(ids); cancelFor(ids); changed()
+        null
+    }
+
+    override fun markAllRead(category: String, promise: Promise) = async(promise) {
+        requireRole()
+        val ids = threadIdsIn(category)
+        if (Category.parse(category) == null) repo.markAllRead() else repo.markThreadsRead(ids)
+        cancelFor(ids); changed()
+        ids.size.toDouble()
+    }
+
+    override fun deleteThreads(threadIds: ReadableArray, promise: Promise) = async(promise) {
+        requireRole()
+        val ids = threadIds.longs().distinct()
+        repo.deleteThreads(ids); cancelFor(ids); changed()
+        ids.size.toDouble()
+    }
+
+    override fun deleteMessages(keys: ReadableArray, promise: Promise) = async(promise) {
+        requireRole()
+        val parsed = BulkIds.parseKeys(keys.strings())
+        repo.deleteMessages(parsed); changed()
+        parsed.size.toDouble()
     }
 
     override fun send(address: String, body: String, promise: Promise) = async(promise) {

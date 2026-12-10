@@ -44,6 +44,8 @@
 - [ ] 5.8 Implement search over body and sender with highlight; verify Maestro search flow
 - [ ] 5.9 Implement MMS receive and display (text + image), no RCS; verify with an MMS PDU test fixture in instrumentation test
 - [ ] 5.10 Implement `MessageNotifier` (MessagingStyle, per-conversation channel group, open-thread intent); verify notification appears within 2 s with app process killed (`adb shell am kill`)
+- [ ] 5.11 Add native bulk APIs (`deleteThreads`, `deleteMessages` by key, `markThreadsRead`, `markAllRead(category)`, `getThreadIds(category)`, `getMessageKeys(threadId)`) chunked to SQLite limits, one change event per batch; verify Kotlin unit tests for chunking/key parsing and instrumentation test on seeded data
+- [ ] 5.12 Add selection mode to conversation list and thread (long-press to start, tap to toggle, Select all incl. unloaded items, Mark read, Delete with count confirmation, Back exits, cleared on tab change) and "Mark all as read" menu; verify Jest tests for selection logic and Maestro flow `e2e/bulk-actions.yaml`
 
 ## 6. OTP detection and notification (otp-detection)
 
