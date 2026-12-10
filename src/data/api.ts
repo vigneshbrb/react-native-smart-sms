@@ -1,0 +1,56 @@
+import {useCallback, useEffect, useRef, useState} from 'react';
+import NativeMessages from '../native/NativeMessages';
+import type {AppSettings, CategoryCount, CategoryFilter, Message, Thread} from './types';
+
+export const api = {
+  threads: (offset: number, limit: number, category: CategoryFilter) =>
+    NativeMessages.getThreads(offset, limit, category) as Promise<Thread[]>,
+  messages: (threadId: number, offset: number, limit: number) =>
+    NativeMessages.getMessages(threadId, offset, limit) as Promise<Message[]>,
+  counts: () => NativeMessages.categoryCounts() as Promise<CategoryCount[]>,
+  markRead: (threadId: number) => NativeMessages.markThreadRead(threadId),
+  deleteMessage: (m: Message) => NativeMessages.deleteMessage(m.id, m.isMms),
+  deleteThread: (threadId: number) => NativeMessages.deleteThread(threadId),
+  send: (address: string, body: string) => NativeMessages.send(address, body),
+  retry: (id: number) => NativeMessages.retry(id),
+  search: (q: string) => NativeMessages.search(q, 200) as Promise<Message[]>,
+  setCategory: (threadId: number, address: string, c: string) => NativeMessages.setCategory(threadId, address, c),
+  startBackfill: () => NativeMessages.startBackfill(),
+  copyOtp: (code: string) => NativeMessages.copyOtp(code),
+  smartReplies: (threadId: number) => NativeMessages.smartReplies(threadId),
+  settings: () => NativeMessages.getSettings() as Promise<AppSettings>,
+  setSetting: (k: keyof AppSettings, v: boolean) => NativeMessages.setSetting(k, v),
+  cancelNotifications: (threadId: number) => NativeMessages.cancelNotifications(threadId),
+  contact: (address: string) => NativeMessages.lookupContact(address) as Promise<{name: string; photoUri: string | null}>,
+};
+
+/** Re-runs [load] whenever native reports a message change (optionally only for one thread). */
+export function useLive<T>(load: () => Promise<T>, initial: T, threadId?: number) {
+  const [data, setData] = useState<T>(initial);
+  const [loading, setLoading] = useState(true);
+  const loadRef = useRef(load);
+  loadRef.current = load;
+  const refresh = useCallback(() => {
+    loadRef.current()
+      .then(setData)
+      .catch(() => {})
+      .finally(() => setLoading(false));
+  }, []);
+  useEffect(() => {
+    refresh();
+    const sub = NativeMessages.onMessagesChanged(e => {
+      if (threadId == null || e.threadId < 0 || e.threadId === threadId) refresh();
+    });
+    return () => sub.remove();
+  }, [refresh, threadId]);
+  return {data, loading, refresh};
+}
+
+export function useClassifyProgress() {
+  const [p, setP] = useState<{done: number; total: number} | null>(null);
+  useEffect(() => {
+    const sub = NativeMessages.onClassifyProgress(e => setP(e.done >= e.total ? null : e));
+    return () => sub.remove();
+  }, []);
+  return p;
+}

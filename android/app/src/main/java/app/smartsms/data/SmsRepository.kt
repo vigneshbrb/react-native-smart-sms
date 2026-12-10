@@ -1,0 +1,153 @@
+package app.smartsms.data
+
+import android.content.ContentValues
+import android.content.Context
+import android.database.Cursor
+import android.net.Uri
+import android.provider.Telephony
+import android.provider.Telephony.Sms
+
+/** Reads and writes the system message store. The app must hold the default SMS role to write. */
+class SmsRepository(private val context: Context) {
+
+    data class Message(
+        val id: Long, val threadId: Long, val address: String, val body: String, val date: Long,
+        val type: Int, val read: Boolean, val status: Int, val isMms: Boolean = false,
+        val mmsParts: List<MmsPart> = emptyList(),
+    )
+    data class MmsPart(val contentType: String, val text: String?, val uri: String?)
+    data class Thread(
+        val threadId: Long, val address: String, val snippet: String, val date: Long,
+        val unread: Int, val lastType: Int,
+    )
+
+    private val cr get() = context.contentResolver
+
+    /** Thread list, newest first. Built from the SMS table so it works on every OEM provider. */
+    fun threads(offset: Int, limit: Int): List<Thread> {
+        val latest = LinkedHashMap<Long, Thread>()
+        val unread = HashMap<Long, Int>()
+        cr.query(Sms.CONTENT_URI, arrayOf(Sms.THREAD_ID, Sms.READ, Sms.TYPE), "${Sms.READ}=0 AND ${Sms.TYPE}=${Sms.MESSAGE_TYPE_INBOX}", null, null)?.use { c ->
+            while (c.moveToNext()) unread.merge(c.getLong(0), 1, Int::plus)
+        }
+        cr.query(Sms.CONTENT_URI, arrayOf(Sms.THREAD_ID, Sms.ADDRESS, Sms.BODY, Sms.DATE, Sms.TYPE), null, null, "${Sms.DATE} DESC")?.use { c ->
+            while (c.moveToNext()) {
+                val t = c.getLong(0)
+                if (t !in latest) latest[t] = Thread(t, c.getString(1) ?: "", c.getString(2) ?: "", c.getLong(3), unread[t] ?: 0, c.getInt(4))
+            }
+        }
+        // MMS-only threads
+        cr.query(Telephony.Mms.CONTENT_URI, arrayOf(Telephony.Mms.THREAD_ID, Telephony.Mms.DATE, Telephony.Mms._ID, Telephony.Mms.READ), null, null, "${Telephony.Mms.DATE} DESC")?.use { c ->
+            while (c.moveToNext()) {
+                val t = c.getLong(0)
+                val date = c.getLong(1) * 1000
+                val existing = latest[t]
+                if (existing == null || existing.date < date) {
+                    val address = mmsAddress(c.getLong(2))
+                    latest[t] = Thread(t, address.ifEmpty { existing?.address ?: "" }, "📷 MMS", date,
+                        (existing?.unread ?: 0) + if (c.getInt(3) == 0) 1 else 0, Sms.MESSAGE_TYPE_INBOX)
+                }
+            }
+        }
+        return latest.values.sortedByDescending { it.date }.drop(offset).take(limit)
+    }
+
+    fun messages(threadId: Long, offset: Int, limit: Int): List<Message> {
+        val out = mutableListOf<Message>()
+        cr.query(Sms.CONTENT_URI, arrayOf(Sms._ID, Sms.THREAD_ID, Sms.ADDRESS, Sms.BODY, Sms.DATE, Sms.TYPE, Sms.READ, Sms.STATUS),
+            "${Sms.THREAD_ID}=?", arrayOf(threadId.toString()), "${Sms.DATE} DESC")?.use { c ->
+            while (c.moveToNext()) out += c.toMessage()
+        }
+        cr.query(Telephony.Mms.CONTENT_URI, arrayOf(Telephony.Mms._ID, Telephony.Mms.DATE, Telephony.Mms.MESSAGE_BOX, Telephony.Mms.READ),
+            "${Telephony.Mms.THREAD_ID}=?", arrayOf(threadId.toString()), null)?.use { c ->
+            while (c.moveToNext()) {
+                val id = c.getLong(0)
+                val parts = mmsParts(id)
+                out += Message(id, threadId, mmsAddress(id), parts.mapNotNull { it.text }.joinToString("\n"),
+                    c.getLong(1) * 1000, if (c.getInt(2) == Telephony.Mms.MESSAGE_BOX_SENT) Sms.MESSAGE_TYPE_SENT else Sms.MESSAGE_TYPE_INBOX,
+                    c.getInt(3) != 0, -1, true, parts)
+            }
+        }
+        return out.sortedByDescending { it.date }.drop(offset).take(limit)
+    }
+
+    fun message(id: Long): Message? =
+        cr.query(Uri.withAppendedPath(Sms.CONTENT_URI, id.toString()),
+            arrayOf(Sms._ID, Sms.THREAD_ID, Sms.ADDRESS, Sms.BODY, Sms.DATE, Sms.TYPE, Sms.READ, Sms.STATUS), null, null, null)
+            ?.use { if (it.moveToFirst()) it.toMessage() else null }
+
+    /** Every inbox SMS id, oldest first, for backfill classification. */
+    fun allInbox(after: Long, limit: Int): List<Message> {
+        val out = mutableListOf<Message>()
+        cr.query(Sms.CONTENT_URI, arrayOf(Sms._ID, Sms.THREAD_ID, Sms.ADDRESS, Sms.BODY, Sms.DATE, Sms.TYPE, Sms.READ, Sms.STATUS),
+            "${Sms._ID}>? AND ${Sms.TYPE}=${Sms.MESSAGE_TYPE_INBOX}", arrayOf(after.toString()), "${Sms._ID} ASC LIMIT $limit")?.use { c ->
+            while (c.moveToNext()) out += c.toMessage()
+        }
+        return out
+    }
+
+    fun inboxCount(): Int = cr.query(Sms.CONTENT_URI, arrayOf(Sms._ID), "${Sms.TYPE}=${Sms.MESSAGE_TYPE_INBOX}", null, null)?.use { it.count } ?: 0
+
+    fun search(query: String, limit: Int): List<Message> {
+        if (query.isBlank()) return emptyList()
+        val like = "%${query.replace("%", "\\%").replace("_", "\\_")}%"
+        val out = mutableListOf<Message>()
+        cr.query(Sms.CONTENT_URI, arrayOf(Sms._ID, Sms.THREAD_ID, Sms.ADDRESS, Sms.BODY, Sms.DATE, Sms.TYPE, Sms.READ, Sms.STATUS),
+            "${Sms.BODY} LIKE ? ESCAPE '\\' OR ${Sms.ADDRESS} LIKE ? ESCAPE '\\'", arrayOf(like, like), "${Sms.DATE} DESC LIMIT $limit")?.use { c ->
+            while (c.moveToNext()) out += c.toMessage()
+        }
+        return out
+    }
+
+    fun insertInbox(address: String, body: String, date: Long, subId: Int): Uri? = cr.insert(Sms.Inbox.CONTENT_URI, ContentValues().apply {
+        put(Sms.ADDRESS, address); put(Sms.BODY, body); put(Sms.DATE, date); put(Sms.DATE_SENT, date)
+        put(Sms.READ, 0); put(Sms.SEEN, 0); put(Sms.SUBSCRIPTION_ID, subId)
+    })
+
+    fun insertOutgoing(address: String, body: String): Uri? = cr.insert(Sms.Outbox.CONTENT_URI, ContentValues().apply {
+        put(Sms.ADDRESS, address); put(Sms.BODY, body); put(Sms.DATE, System.currentTimeMillis())
+        put(Sms.READ, 1); put(Sms.STATUS, Sms.STATUS_PENDING)
+    })
+
+    fun setType(uri: Uri, type: Int) { cr.update(uri, ContentValues().apply { put(Sms.TYPE, type) }, null, null) }
+    fun setStatus(uri: Uri, status: Int) { cr.update(uri, ContentValues().apply { put(Sms.STATUS, status) }, null, null) }
+
+    fun threadIdOf(uri: Uri): Long = cr.query(uri, arrayOf(Sms.THREAD_ID), null, null, null)?.use { if (it.moveToFirst()) it.getLong(0) else -1 } ?: -1
+
+    fun markThreadRead(threadId: Long) {
+        val v = ContentValues().apply { put(Sms.READ, 1); put(Sms.SEEN, 1) }
+        cr.update(Sms.CONTENT_URI, v, "${Sms.THREAD_ID}=? AND ${Sms.READ}=0", arrayOf(threadId.toString()))
+        cr.update(Telephony.Mms.CONTENT_URI, ContentValues().apply { put(Telephony.Mms.READ, 1) }, "${Telephony.Mms.THREAD_ID}=? AND ${Telephony.Mms.READ}=0", arrayOf(threadId.toString()))
+    }
+
+    fun deleteMessage(id: Long, isMms: Boolean): Int =
+        cr.delete(Uri.withAppendedPath(if (isMms) Telephony.Mms.CONTENT_URI else Sms.CONTENT_URI, id.toString()), null, null)
+
+    fun deleteThread(threadId: Long): Int =
+        cr.delete(Uri.withAppendedPath(Telephony.Threads.CONTENT_URI, threadId.toString()), null, null)
+
+    fun threadAddress(threadId: Long): String =
+        cr.query(Sms.CONTENT_URI, arrayOf(Sms.ADDRESS), "${Sms.THREAD_ID}=?", arrayOf(threadId.toString()), "${Sms.DATE} DESC LIMIT 1")
+            ?.use { if (it.moveToFirst()) it.getString(0) ?: "" else "" } ?: ""
+
+    private fun mmsAddress(mmsId: Long): String =
+        cr.query(Uri.parse("content://mms/$mmsId/addr"), arrayOf("address", "type"), "type=137", null, null)
+            ?.use { if (it.moveToFirst()) it.getString(0) ?: "" else "" } ?: ""
+
+    private fun mmsParts(mmsId: Long): List<MmsPart> {
+        val out = mutableListOf<MmsPart>()
+        cr.query(Uri.parse("content://mms/part"), arrayOf("_id", "ct", "text"), "mid=?", arrayOf(mmsId.toString()), null)?.use { c ->
+            while (c.moveToNext()) {
+                val ct = c.getString(1) ?: continue
+                when {
+                    ct == "text/plain" -> out += MmsPart(ct, c.getString(2), null)
+                    ct.startsWith("image/") -> out += MmsPart(ct, null, "content://mms/part/${c.getLong(0)}")
+                }
+            }
+        }
+        return out
+    }
+
+    private fun Cursor.toMessage() = Message(getLong(0), getLong(1), getString(2) ?: "", getString(3) ?: "",
+        getLong(4), getInt(5), getInt(6) != 0, getInt(7))
+}

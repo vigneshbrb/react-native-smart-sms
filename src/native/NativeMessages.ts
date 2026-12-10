@@ -1,0 +1,34 @@
+import type {TurboModule, CodegenTypes} from 'react-native';
+import {TurboModuleRegistry} from 'react-native';
+
+export type MessagesChangedEvent = {threadId: number};
+export type ClassifyProgressEvent = {done: number; total: number};
+
+export interface Spec extends TurboModule {
+  /** category: "ALL" or a category name. Resolves Thread[] (see src/data/types.ts). */
+  getThreads(offset: number, limit: number, category: string): Promise<Object[]>;
+  /** Resolves Message[] newest first, each with OTP span if detected. */
+  getMessages(threadId: number, offset: number, limit: number): Promise<Object[]>;
+  /** Resolves [{category, unread, total}] */
+  categoryCounts(): Promise<Object[]>;
+  markThreadRead(threadId: number): Promise<void>;
+  deleteMessage(id: number, isMms: boolean): Promise<void>;
+  deleteThread(threadId: number): Promise<void>;
+  /** Resolves the thread id of the sent message. */
+  send(address: string, body: string): Promise<number>;
+  retry(messageId: number): Promise<void>;
+  search(query: string, limit: number): Promise<Object[]>;
+  setCategory(threadId: number, address: string, category: string): Promise<void>;
+  startBackfill(): void;
+  copyOtp(code: string): void;
+  smartReplies(threadId: number): Promise<string[]>;
+  getSettings(): Promise<Object>;
+  setSetting(key: string, value: boolean): Promise<void>;
+  cancelNotifications(threadId: number): void;
+  lookupContact(address: string): Promise<Object>;
+
+  readonly onMessagesChanged: CodegenTypes.EventEmitter<MessagesChangedEvent>;
+  readonly onClassifyProgress: CodegenTypes.EventEmitter<ClassifyProgressEvent>;
+}
+
+export default TurboModuleRegistry.getEnforcing<Spec>('NativeMessages');
