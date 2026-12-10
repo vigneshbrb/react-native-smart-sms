@@ -166,19 +166,22 @@ def ALLOWED_PERMISSIONS = [
 def FORBIDDEN_PERMISSIONS = ["android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE"] as Set
 
 def auditManifest = { File f ->
-    def xml = new groovy.xml.XmlSlurper(false, true).parse(f)
     def ns = "http://schemas.android.com/apk/res/android"
-    def perms = xml.'uses-permission'.collect { it.attributes()["{${ns}}name"] ?: it.@'android:name'.text() }
+    def dbf = javax.xml.parsers.DocumentBuilderFactory.newInstance()
+    dbf.setNamespaceAware(true)
+    def doc = dbf.newDocumentBuilder().parse(f)
+    def nodes = doc.getElementsByTagName("uses-permission")
+    def perms = (0..<nodes.length).collect { nodes.item(it).getAttributeNS(ns, "name") }
     def errors = []
     perms.each { p ->
         if (p in FORBIDDEN_PERMISSIONS) errors << "forbidden network permission: ${p}"
         else if (!(p in ALLOWED_PERMISSIONS)) errors << "permission not in allowed set: ${p}"
     }
-    def app = xml.application
-    def backup = app.attributes()["{${ns}}allowBackup"] ?: app.@'android:allowBackup'.text()
+    def app = doc.getElementsByTagName("application").item(0)
+    def backup = app?.getAttributeNS(ns, "allowBackup")
     if (backup != "false") errors << "android:allowBackup must be false (was '${backup}')"
     if (!errors.isEmpty()) throw new GradleException("Manifest audit failed for ${f}:\n  - " + errors.join("\n  - "))
-    println "Manifest audit OK: ${perms.size()} permissions, no network, backup disabled (${f.name})"
+    println "Manifest audit OK: ${perms.size()} permissions ${perms}, no network, backup disabled"
 }
 
 tasks.register("verifyReleaseManifest") {
