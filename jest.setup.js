@@ -13,6 +13,8 @@ jest.mock('./src/native/NativeSmsRole', () => ({
     openAutofillSettings: jest.fn(),
     notificationsEnabled: jest.fn(() => true),
     getSystemColors: jest.fn(() => ({})),
+    haptic: jest.fn(),
+    copyText: jest.fn(),
   },
 }));
 jest.mock('./src/native/NativeMessages', () => ({
@@ -27,6 +29,7 @@ jest.mock('./src/native/NativeMessages', () => ({
     getThreadIds: jest.fn(() => Promise.resolve([])),
     getMessageKeys: jest.fn(() => Promise.resolve([])),
     markThreadsRead: jest.fn(() => Promise.resolve()),
+    markThreadUnread: jest.fn(() => Promise.resolve()),
     markAllRead: jest.fn(() => Promise.resolve(0)),
     deleteThreads: jest.fn(ids => Promise.resolve(ids.length)),
     deleteMessages: jest.fn(keys => Promise.resolve(keys.length)),

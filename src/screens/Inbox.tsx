@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useState} from 'react';
+import React, {useCallback, useEffect, useMemo, useState} from 'react';
 import {Alert, AppState, PermissionsAndroid, StyleSheet, Text, ToastAndroid, View} from 'react-native';
 import {FlashList} from '@shopify/flash-list';
 import {Appbar, Button, Dialog, FAB, List, Menu, Portal, ProgressBar} from 'react-native-paper';
@@ -15,7 +15,9 @@ import {Icon, ic} from '../components/Icon';
 import {BarAction} from '../components/BarAction';
 import {EmptyState} from '../components/EmptyState';
 import {SelectionBar} from '../components/SelectionBar';
-import {deleteTitle, plural, useSelection} from '../util/selection';
+import {deleteTitle, plural, useDeferredDelete, useSelection} from '../util/selection';
+import {UndoSnackbar} from '../components/UndoSnackbar';
+import {haptic} from '../util/haptics';
 
 type Nav = {navigate: (screen: string, params?: object) => void};
 const PAGE = 50;
@@ -55,6 +57,24 @@ export function Inbox({navigation}: {navigation: Nav}) {
   }, [perm.role]);
 
   const threads = useLive(() => api.threads(0, limit, filter), [] as Thread[]);
+  const undoable = useDeferredDelete<number>();
+  const shown = useMemo(
+    () => (undoable.pending.size ? threads.data.filter(t => !undoable.pending.has(t.threadId)) : threads.data),
+    [threads.data, undoable.pending],
+  );
+
+  // Swipe left: hidden at once, deleted from the phone when the Undo window closes (Gmail-style, no dialog).
+  const swipeDelete = useCallback((t: Thread) => {
+    undoable.schedule([t.threadId], `Conversation with ${t.name} deleted`, ids =>
+      api.deleteThreads(ids).catch(() => ToastAndroid.show('Could not delete', ToastAndroid.SHORT)));
+  }, [undoable]);
+
+  // Swipe right: mark read / unread.
+  const toggleRead = useCallback((t: Thread) => {
+    const done = t.unread > 0 ? api.markThreadsRead([t.threadId]) : api.markThreadUnread(t.threadId);
+    done.then(() => ToastAndroid.show(t.unread > 0 ? 'Marked as read' : 'Marked as unread', ToastAndroid.SHORT))
+      .catch(() => ToastAndroid.show('Could not change read state', ToastAndroid.SHORT));
+  }, []);
   const counts = useLive(() => api.counts(), [] as CategoryCount[]);
   useEffect(() => threads.refresh(), [filter, limit]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -152,7 +172,7 @@ export function Inbox({navigation}: {navigation: Nav}) {
       )}
 
       <FlashList
-        data={threads.data}
+        data={shown}
         keyExtractor={t => String(t.threadId)}
         onEndReached={() => threads.data.length >= limit && setLimit(limit + PAGE)}
         contentContainerStyle={{paddingBottom: insets.bottom + 96}}
@@ -169,7 +189,9 @@ export function Inbox({navigation}: {navigation: Nav}) {
             onPress={() => sel.active
               ? sel.toggle(item.threadId)
               : navigation.navigate('Thread', {threadId: item.threadId, address: item.address, name: item.name, category: item.category})}
-            onLongPress={() => sel.toggle(item.threadId)} />
+            onLongPress={() => { if (!sel.active) haptic('longPress'); sel.toggle(item.threadId); }}
+            onDelete={perm.role ? () => swipeDelete(item) : undefined}
+            onToggleRead={perm.role ? () => toggleRead(item) : undefined} />
         )}
       />
 
@@ -177,6 +199,9 @@ export function Inbox({navigation}: {navigation: Nav}) {
         style={[styles.fab, {bottom: insets.bottom + 16, backgroundColor: scheme.primaryContainer}]}
         color={scheme.onPrimaryContainer} disabled={!perm.role} visible={!sel.active}
         onPress={() => navigation.navigate('Compose')} accessibilityLabel="Start a new conversation" />
+
+      <UndoSnackbar visible={undoable.visible} label={undoable.label} onUndo={undoable.undo} onDismiss={undoable.flush}
+        bottom={insets.bottom + 72} />
 
       <Portal>
         <Dialog visible={!!moving} onDismiss={() => setMoving(undefined)} testID="move-dialog">

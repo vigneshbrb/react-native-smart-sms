@@ -1,4 +1,4 @@
-import {useCallback, useEffect, useMemo, useState} from 'react';
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {BackHandler} from 'react-native';
 
 /** Pure selection helpers (unit tested). */
@@ -43,4 +43,48 @@ export function useSelection<K>() {
   }, [active, clear]);
 
   return useMemo(() => ({selected, active, toggle, set, clear}), [selected, active, toggle, set, clear]);
+}
+
+/** How long Undo is offered before a delete reaches the message store. */
+export const UNDO_MS = 5000;
+
+/**
+ * Delete with Undo: items are hidden at once ([pending]) and [commit] runs after UNDO_MS, when a newer
+ * delete replaces it, or when the screen goes away. Undo just forgets them. Provider deletes cannot be
+ * reversed, so nothing is deleted until the Undo window has passed.
+ */
+export function useDeferredDelete<K>() {
+  type Job = {keys: ReadonlySet<K>; label: string; commit: (keys: K[]) => void};
+  const [job, setJob] = useState<Job | null>(null);
+  const jobRef = useRef<Job | null>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const flush = useCallback(() => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+    const j = jobRef.current;
+    jobRef.current = null;
+    setJob(null);
+    if (j) j.commit([...j.keys]);
+  }, []);
+
+  const schedule = useCallback((keys: Iterable<K>, label: string, commit: (keys: K[]) => void) => {
+    flush(); // an older pending delete goes through now
+    const j = {keys: new Set(keys), label, commit};
+    jobRef.current = j;
+    setJob(j);
+    timer.current = setTimeout(flush, UNDO_MS);
+  }, [flush]);
+
+  const undo = useCallback(() => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+    jobRef.current = null;
+    setJob(null);
+  }, []);
+
+  useEffect(() => flush, [flush]); // leaving the screen commits
+
+  return useMemo(() => ({pending: job?.keys ?? (EMPTY as ReadonlySet<K>), label: job?.label ?? '', visible: !!job, schedule, undo, flush}),
+    [job, schedule, undo, flush]);
 }

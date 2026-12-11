@@ -14,6 +14,7 @@ export const api = {
   threadIds: (category: CategoryFilter) => NativeMessages.getThreadIds(category),
   messageKeys: (threadId: number) => NativeMessages.getMessageKeys(threadId),
   markThreadsRead: (ids: number[]) => NativeMessages.markThreadsRead(ids),
+  markThreadUnread: (threadId: number) => NativeMessages.markThreadUnread(threadId),
   markAllRead: (category: CategoryFilter) => NativeMessages.markAllRead(category),
   deleteThreads: (ids: number[]) => NativeMessages.deleteThreads(ids),
   deleteMessages: (keys: string[]) => NativeMessages.deleteMessages(keys),
