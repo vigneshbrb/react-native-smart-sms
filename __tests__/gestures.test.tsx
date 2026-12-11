@@ -4,6 +4,7 @@ import {ThemeProvider} from '../src/theme/ThemeProvider';
 import {MessageBubble} from '../src/components/MessageBubble';
 import {ConversationRow} from '../src/components/ConversationRow';
 import {SelectionBar} from '../src/components/SelectionBar';
+import {UndoSnackbar} from '../src/components/UndoSnackbar';
 import {clampTravel, isHorizontalSwipe, swipeOutcome} from '../src/components/Swipeable';
 import {joinBodies, messageDetails, quoteReply, replySnippet, selectedInOrder} from '../src/util/messages';
 import {UNDO_MS, useDeferredDelete} from '../src/util/selection';
@@ -189,5 +190,16 @@ describe('gesture accessibility actions', () => {
     act(() => r.unmount());
     jest.clearAllTimers();
     jest.useRealTimers();
+  });
+});
+
+describe('UndoSnackbar', () => {
+  // Paper only skips its auto-hide timer for ±Infinity. A finite huge value (e.g. MAX_SAFE_INTEGER)
+  // overflows the native timer, dismisses at once and commits the delete before Undo can be pressed.
+  it('never auto-hides: the deferred delete alone decides when it goes away', () => {
+    const r = render(<UndoSnackbar visible label="1 message deleted" onUndo={jest.fn()} onDismiss={jest.fn()} />);
+    const bar = r.root.find(n => n.props.testID === 'undo-snackbar' && 'duration' in n.props);
+    expect(bar.props.duration).toBe(Number.POSITIVE_INFINITY);
+    act(() => r.unmount());
   });
 });
