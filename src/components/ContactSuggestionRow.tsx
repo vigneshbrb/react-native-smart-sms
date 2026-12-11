@@ -1,7 +1,7 @@
 import React from 'react';
 import {Pressable, StyleSheet, Text, View} from 'react-native';
 import {useScheme} from '../theme/ThemeProvider';
-import {MAX_FONT_MULTIPLIER, MIN_TOUCH, SPACE, TYPE} from '../theme/tokens';
+import {MIN_TOUCH, SPACE, TYPE} from '../theme/tokens';
 import type {ContactSuggestion} from '../data/types';
 import {splitRanges} from '../util/format';
 import {Avatar} from './Avatar';
@@ -40,11 +40,11 @@ export function ContactSuggestionRow({item, onPress}: Props) {
       style={styles.row}>
       <Avatar name={item.name} address={item.number} photoUri={item.photoUri} size={40} />
       <View style={styles.text}>
-        <Text style={[TYPE.bodyLarge, {color: scheme.onSurface}]} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>
+        <Text style={[TYPE.bodyLarge, {color: scheme.onSurface}]} numberOfLines={1}>
           {chunks(title, titleRanges)}
         </Text>
         {(!!item.name || item.recent) && (
-          <Text style={[TYPE.bodyMedium, {color: scheme.onSurfaceVariant}]} numberOfLines={2} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>
+          <Text style={[TYPE.bodyMedium, {color: scheme.onSurfaceVariant}]} numberOfLines={2}>
             {item.name ? chunks(item.number, item.numberRanges) : 'Recent'}
             {item.name && item.label ? `  ·  ${item.label}` : ''}
           </Text>

@@ -25,7 +25,8 @@ export function Avatar({name, address, photoUri, size = 48, category}: Props) {
   return (
     <View style={[style, styles.center]}>
       {letter ? (
-        <Text style={{color: fg, fontSize: size * 0.42, fontWeight: '500'}} maxFontSizeMultiplier={1.2}>
+        // The initial is artwork inside a fixed circle, like the icon below: it must not follow the font size.
+        <Text style={{color: fg, fontSize: size * 0.42, fontWeight: '500'}} allowFontScaling={false}>
           {letter}
         </Text>
       ) : (

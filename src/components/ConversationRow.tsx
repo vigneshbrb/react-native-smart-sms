@@ -1,13 +1,14 @@
 import React from 'react';
 import {Pressable, StyleSheet, Text, View, type AccessibilityActionEvent} from 'react-native';
 import {useScheme} from '../theme/ThemeProvider';
-import {MAX_FONT_MULTIPLIER, SPACE, TYPE} from '../theme/tokens';
+import {SPACE, TYPE} from '../theme/tokens';
 import {CATEGORY_LABEL, type Thread} from '../data/types';
 import {shortTime} from '../util/format';
 import {Avatar} from './Avatar';
 import {Icon} from './Icon';
 import {CategoryTag} from './CategoryTag';
 import {Swipeable} from './Swipeable';
+import {useIconSize, useLargeText} from '../theme/scale';
 
 /** showCategory: draw the category tag (used in the All tab; inside a category it would repeat the chip). */
 type Props = {
@@ -30,6 +31,8 @@ export function rowActions({unread, selected, del, read}: {unread: boolean; sele
 export const ConversationRow = React.memo(function Row({thread, onPress, onLongPress, selected = false, selecting = false, showCategory = false, onDelete, onToggleRead}: Props) {
   const {scheme} = useScheme();
   const unread = thread.unread > 0;
+  const large = useLargeText();
+  const badge = useIconSize()(24); // grows with its number, so it stays a circle
   const onAction = (e: AccessibilityActionEvent) => {
     const name = e.nativeEvent.actionName;
     if (name === 'toggleRead') onToggleRead?.();
@@ -43,6 +46,13 @@ export const ConversationRow = React.memo(function Row({thread, onPress, onLongP
     unread ? `${thread.unread} unread` : 'Read'
   }${thread.category && !spam ? `. ${CATEGORY_LABEL[thread.category]}` : ''}`;
   const tag = thread.category && (showCategory || spam) ? thread.category : null;
+  // Several sender IDs (e.g. JD-HDFCBK-S, AX-HDFCBK) merged into this conversation; announced in the row label.
+  // At large text it moves to its own line so the name keeps its width.
+  const senders = senderCount > 1 && (
+    <Text importantForAccessibility="no" testID="sender-count" style={[TYPE.labelSmall, {color: scheme.onSurfaceVariant}]}>
+      {senderCount} senders
+    </Text>
+  );
   return (
     <Swipeable disabled={selecting} dismissOnLeft threshold={96} maxTravel={160} style={{backgroundColor: scheme.background}}
       right={onToggleRead ? {icon: unread ? 'markRead' : 'markUnread', color: scheme.primaryContainer, onColor: scheme.onPrimaryContainer, onSwipe: onToggleRead} : undefined}
@@ -69,34 +79,26 @@ export const ConversationRow = React.memo(function Row({thread, onPress, onLongP
         <View style={styles.line}>
           <Text
             numberOfLines={1}
-            maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}
             style={[TYPE.titleMedium, styles.flex, {color: scheme.onSurface, fontWeight: unread ? '700' : '500'}]}>
             {thread.name}
           </Text>
-          {senderCount > 1 && (
-            // Several sender IDs (e.g. JD-HDFCBK-S, AX-HDFCBK) merged into this conversation; announced in the row label.
-            <Text maxFontSizeMultiplier={MAX_FONT_MULTIPLIER} importantForAccessibility="no" testID="sender-count"
-              style={[TYPE.labelSmall, {color: scheme.onSurfaceVariant}]}>
-              {senderCount} senders
-            </Text>
-          )}
+          {!large && senders}
           <Text
-            maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}
             style={[TYPE.labelMedium, {color: unread ? scheme.primary : scheme.onSurfaceVariant}]}>
             {shortTime(thread.date)}
           </Text>
         </View>
+        {large && senders}
         {tag && <CategoryTag category={tag} testID={`tag-${tag}`} />}
         <View style={styles.line}>
           <Text
             numberOfLines={2}
-            maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}
             style={[TYPE.bodyMedium, styles.flex, {color: unread ? scheme.onSurface : scheme.onSurfaceVariant, fontWeight: unread ? '600' : '400'}]}>
             {thread.snippet}
           </Text>
           {unread && (
-            <View style={[styles.badge, {backgroundColor: scheme.primary}]}>
-              <Text style={[TYPE.labelSmall, {color: scheme.onPrimary}]} maxFontSizeMultiplier={1.5}>
+            <View style={[styles.badge, {minWidth: badge, minHeight: badge, backgroundColor: scheme.primary}]}>
+              <Text style={[TYPE.labelSmall, {color: scheme.onPrimary}]}>
                 {thread.unread > 99 ? '99+' : thread.unread}
               </Text>
             </View>
@@ -113,6 +115,6 @@ const styles = StyleSheet.create({
   body: {flex: 1, gap: SPACE.xs},
   line: {flexDirection: 'row', alignItems: 'center', gap: 8},
   flex: {flex: 1},
-  badge: {minWidth: 24, height: 24, borderRadius: 12, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'center'},
+  badge: {borderRadius: 999, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'center'},
   check: {width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center'},
 });

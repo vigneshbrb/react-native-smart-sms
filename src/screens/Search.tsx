@@ -5,7 +5,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {api} from '../data/api';
 import type {Message} from '../data/types';
 import {useScheme} from '../theme/ThemeProvider';
-import {MAX_FONT_MULTIPLIER, MIN_TOUCH, SPACE, TYPE} from '../theme/tokens';
+import {MIN_TOUCH, SPACE, TYPE} from '../theme/tokens';
 import {highlight, shortTime} from '../util/format';
 import {BarAction} from '../components/BarAction';
 import {EmptyState} from '../components/EmptyState';
@@ -29,7 +29,7 @@ export function Search({navigation}: Props) {
       <View style={[styles.bar, {backgroundColor: scheme.surfaceContainerHigh}]}>
         <BarAction icon="back" label="Back" onPress={navigation.goBack} />
         <TextInput value={q} onChangeText={setQ} placeholder="Search messages" autoFocus placeholderTextColor={scheme.onSurfaceVariant}
-          maxFontSizeMultiplier={MAX_FONT_MULTIPLIER} accessibilityLabel="Search messages" returnKeyType="search"
+          accessibilityLabel="Search messages" returnKeyType="search"
           style={[TYPE.bodyLarge, styles.input, {color: scheme.onSurface}]} testID="search-input" />
         {q ? <BarAction icon="close" label="Clear search" onPress={() => setQ('')} /> : null}
       </View>
@@ -47,14 +47,14 @@ export function Search({navigation}: Props) {
             accessibilityRole="button" accessibilityLabel={`${item.name ?? item.address}: ${item.body}. ${shortTime(item.date)}`} accessibilityHint="Opens the conversation"
             onPress={() => navigation.navigate('Thread', {threadId: item.threadId, address: item.address, name: item.name ?? item.address, query: q})}>
             <View style={styles.line}>
-              <Text style={[TYPE.titleMedium, styles.flex, {color: scheme.onSurface}]} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>
+              <Text style={[TYPE.titleMedium, styles.flex, {color: scheme.onSurface}]} numberOfLines={1}>
                 {highlight(item.name ?? item.address, q).map((c, i) => (
                   <Text key={i} style={c.hit ? {color: scheme.primary} : undefined}>{c.text}</Text>
                 ))}
               </Text>
-              <Text style={[TYPE.labelMedium, {color: scheme.onSurfaceVariant}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>{shortTime(item.date)}</Text>
+              <Text style={[TYPE.labelMedium, {color: scheme.onSurfaceVariant}]}>{shortTime(item.date)}</Text>
             </View>
-            <Text style={[TYPE.bodyMedium, {color: scheme.onSurfaceVariant}]} numberOfLines={2} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>
+            <Text style={[TYPE.bodyMedium, {color: scheme.onSurfaceVariant}]} numberOfLines={2}>
               {highlight(item.body, q).map((c, i) => (
                 <Text key={i} style={c.hit ? {backgroundColor: scheme.tertiaryContainer, color: scheme.onTertiaryContainer} : undefined}>{c.text}</Text>
               ))}

@@ -1,0 +1,223 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`system font scale 1 layouts match the snapshot 1`] = `
+[
+  {
+    "icons": [
+      14,
+    ],
+    "name": "conversation row",
+    "text": [
+      "20.16 - - -",
+      "16 24 1 1",
+      "11 16 - -",
+      "12 16 - -",
+      "11 16 - 1",
+      "14 20 1 2",
+      "11 16 - -",
+    ],
+  },
+  {
+    "icons": [
+      18,
+    ],
+    "name": "message bubble with OTP",
+    "text": [
+      "16 24 - -",
+      "- - - -",
+      "- - - -",
+      "- - - -",
+      "14 20 1 -",
+      "11 16 1 -",
+    ],
+  },
+  {
+    "icons": [
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+    ],
+    "name": "category chips",
+    "text": [
+      "14 20 1 -",
+      "14 20 1 -",
+      "14 20 1 -",
+      "14 20 1 -",
+      "14 20 1 -",
+      "14 20 1 -",
+      "14 20 1 -",
+    ],
+  },
+  {
+    "icons": [
+      14,
+    ],
+    "name": "category tag",
+    "text": [
+      "11 16 - 1",
+    ],
+  },
+  {
+    "icons": [
+      24,
+    ],
+    "name": "limited banner",
+    "text": [
+      "14 20 1 -",
+      "14 20 - 1",
+    ],
+  },
+]
+`;
+
+exports[`system font scale 1.3 layouts match the snapshot 1`] = `
+[
+  {
+    "icons": [
+      18,
+    ],
+    "name": "conversation row",
+    "text": [
+      "20.16 - - -",
+      "16 24 1 1",
+      "12 16 - -",
+      "11 16 - -",
+      "11 16 - 1",
+      "14 20 1 2",
+      "11 16 - -",
+    ],
+  },
+  {
+    "icons": [
+      23,
+    ],
+    "name": "message bubble with OTP",
+    "text": [
+      "16 24 - -",
+      "- - - -",
+      "- - - -",
+      "- - - -",
+      "14 20 1 -",
+      "11 16 1 -",
+    ],
+  },
+  {
+    "icons": [
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+      23,
+    ],
+    "name": "category chips",
+    "text": [
+      "14 20 1 -",
+      "14 20 1 -",
+      "14 20 1 -",
+      "14 20 1 -",
+      "14 20 1 -",
+      "14 20 1 -",
+      "14 20 1 -",
+    ],
+  },
+  {
+    "icons": [
+      18,
+    ],
+    "name": "category tag",
+    "text": [
+      "11 16 - 1",
+    ],
+  },
+  {
+    "icons": [
+      31,
+    ],
+    "name": "limited banner",
+    "text": [
+      "14 20 - -",
+      "14 20 - 1",
+    ],
+  },
+]
+`;
+
+exports[`system font scale 2 layouts match the snapshot 1`] = `
+[
+  {
+    "icons": [
+      28,
+    ],
+    "name": "conversation row",
+    "text": [
+      "20.16 - - -",
+      "16 24 1 1",
+      "12 16 - -",
+      "11 16 - -",
+      "11 16 - 1",
+      "14 20 1 2",
+      "11 16 - -",
+    ],
+  },
+  {
+    "icons": [
+      36,
+    ],
+    "name": "message bubble with OTP",
+    "text": [
+      "16 24 - -",
+      "- - - -",
+      "- - - -",
+      "- - - -",
+      "14 20 1 -",
+      "11 16 1 -",
+    ],
+  },
+  {
+    "icons": [
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+    ],
+    "name": "category chips",
+    "text": [
+      "14 20 1 -",
+      "14 20 1 -",
+      "14 20 1 -",
+      "14 20 1 -",
+      "14 20 1 -",
+      "14 20 1 -",
+      "14 20 1 -",
+    ],
+  },
+  {
+    "icons": [
+      28,
+    ],
+    "name": "category tag",
+    "text": [
+      "11 16 - 1",
+    ],
+  },
+  {
+    "icons": [
+      48,
+    ],
+    "name": "limited banner",
+    "text": [
+      "14 20 - -",
+      "14 20 - 1",
+    ],
+  },
+]
+`;

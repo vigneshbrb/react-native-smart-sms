@@ -1,8 +1,8 @@
 import React from 'react';
-import {ScrollView, StyleSheet, useWindowDimensions} from 'react-native';
+import {ScrollView, StyleSheet} from 'react-native';
 import {CATEGORY_FILTERS, CATEGORY_LABEL, type CategoryCount, type CategoryFilter} from '../data/types';
 import {useScheme} from '../theme/ThemeProvider';
-import {CATEGORY_ICON, MAX_FONT_MULTIPLIER, SPACE} from '../theme/tokens';
+import {CATEGORY_ICON, SPACE} from '../theme/tokens';
 import {Icon} from './Icon';
 import {Pill} from './Pill';
 
@@ -15,7 +15,6 @@ type Props = {value: CategoryFilter; onChange: (c: CategoryFilter) => void; coun
  */
 export function CategoryChips({value, onChange, counts}: Props) {
   const {scheme, tones} = useScheme();
-  const scale = Math.min(useWindowDimensions().fontScale, MAX_FONT_MULTIPLIER);
   const unread = (c: CategoryFilter) => counts.find(x => x.category === c)?.unread ?? 0;
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bar} contentContainerStyle={styles.row} accessibilityRole="tablist">
@@ -34,7 +33,7 @@ export function CategoryChips({value, onChange, counts}: Props) {
             selected={selected}
             fill={fill}
             onFill={onFill}
-            icon={size => <Icon name={CATEGORY_ICON[c]} size={Math.round(size * Math.min(scale, 1.5))} color={iconColor} />}
+            icon={size => <Icon name={CATEGORY_ICON[c]} size={size} color={iconColor} />}
             onPress={() => onChange(c)}
             accessibilityRole="tab"
             accessibilityLabel={`${CATEGORY_LABEL[c]}${n ? `, ${n} unread` : ''}`}

@@ -122,9 +122,6 @@ export const TYPE = {
   labelSmall: {fontSize: 11, lineHeight: 16, fontWeight: '500' as const},
 };
 
-/** Max system font scale we lay out for (spec: usable up to 200%). */
-export const MAX_FONT_MULTIPLIER = 2;
-
 /**
  * Category colors. These stay fixed (not wallpaper-driven) so a category always means the same
  * color, like M3 "custom colors". Each is an M3 tonal set: `color` (tone 40 light / 80 dark) for
