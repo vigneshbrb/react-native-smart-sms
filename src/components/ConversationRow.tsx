@@ -1,21 +1,24 @@
 import React from 'react';
 import {Pressable, StyleSheet, Text, View} from 'react-native';
 import {useScheme} from '../theme/ThemeProvider';
-import {MAX_FONT_MULTIPLIER, TYPE} from '../theme/tokens';
-import type {Thread} from '../data/types';
+import {MAX_FONT_MULTIPLIER, SPACE, TYPE} from '../theme/tokens';
+import {CATEGORY_LABEL, type Thread} from '../data/types';
 import {shortTime} from '../util/format';
 import {Avatar} from './Avatar';
 import {Icon} from './Icon';
+import {CategoryTag} from './CategoryTag';
 
-type Props = {thread: Thread; onPress: () => void; onLongPress: () => void; selected?: boolean; selecting?: boolean};
+/** showCategory: draw the category tag (used in the All tab; inside a category it would repeat the chip). */
+type Props = {thread: Thread; onPress: () => void; onLongPress: () => void; selected?: boolean; selecting?: boolean; showCategory?: boolean};
 
-export const ConversationRow = React.memo(function Row({thread, onPress, onLongPress, selected = false, selecting = false}: Props) {
+export const ConversationRow = React.memo(function Row({thread, onPress, onLongPress, selected = false, selecting = false, showCategory = false}: Props) {
   const {scheme} = useScheme();
   const unread = thread.unread > 0;
   const spam = thread.category === 'SPAM';
   const a11y = `${thread.name}. ${spam ? 'Spam. ' : ''}${thread.snippet}. ${shortTime(thread.date)}. ${
     unread ? `${thread.unread} unread` : 'Read'
-  }`;
+  }${thread.category && !spam ? `. ${CATEGORY_LABEL[thread.category]}` : ''}`;
+  const tag = thread.category && (showCategory || spam) ? thread.category : null;
   return (
     <Pressable
       onPress={onPress}
@@ -31,7 +34,7 @@ export const ConversationRow = React.memo(function Row({thread, onPress, onLongP
           <Icon name="check" size={24} color={scheme.onPrimary} />
         </View>
       ) : (
-        <Avatar name={thread.name} address={thread.address} photoUri={thread.photoUri} />
+        <Avatar name={thread.name} address={thread.address} photoUri={thread.photoUri} category={thread.category} />
       )}
       <View style={styles.body}>
         <View style={styles.line}>
@@ -47,12 +50,8 @@ export const ConversationRow = React.memo(function Row({thread, onPress, onLongP
             {shortTime(thread.date)}
           </Text>
         </View>
+        {tag && <CategoryTag category={tag} testID={`tag-${tag}`} />}
         <View style={styles.line}>
-          {spam && (
-            <Text style={[TYPE.labelSmall, styles.spam, {color: scheme.onTertiaryContainer, backgroundColor: scheme.tertiaryContainer}]}>
-              Spam
-            </Text>
-          )}
           <Text
             numberOfLines={2}
             maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}
@@ -73,11 +72,10 @@ export const ConversationRow = React.memo(function Row({thread, onPress, onLongP
 });
 
 const styles = StyleSheet.create({
-  row: {flexDirection: 'row', paddingHorizontal: 16, paddingVertical: 12, gap: 16, minHeight: 72, alignItems: 'center'},
-  body: {flex: 1, gap: 2},
+  row: {flexDirection: 'row', paddingHorizontal: SPACE.lg, paddingVertical: SPACE.md, gap: SPACE.lg, minHeight: 72, alignItems: 'center'},
+  body: {flex: 1, gap: SPACE.xs},
   line: {flexDirection: 'row', alignItems: 'center', gap: 8},
   flex: {flex: 1},
   badge: {minWidth: 24, height: 24, borderRadius: 12, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'center'},
   check: {width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center'},
-  spam: {paddingHorizontal: 6, paddingVertical: 2, borderRadius: 4, overflow: 'hidden'},
 });

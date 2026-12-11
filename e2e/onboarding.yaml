@@ -10,14 +10,21 @@ appId: app.smartsms
 # System role dialog
 - tapOn: "Smart SMS"
 - tapOn: "Set as default"
-- assertVisible: "Allow notifications"
-- tapOn:
-    id: "onboarding-grant"
-- tapOn: "Allow"
-- assertVisible: "Show contact names"
-- tapOn:
-    id: "onboarding-grant"
-- tapOn: "Allow"
+# Steps already granted with the SMS role are skipped, so the next two only run when shown.
+- runFlow:
+    when:
+      visible: "Allow notifications"
+    commands:
+      - tapOn:
+          id: "onboarding-grant"
+      - tapOn: "Allow"
+- runFlow:
+    when:
+      visible: "Show contact names"
+    commands:
+      - tapOn:
+          id: "onboarding-grant"
+      - tapOn: "Allow"
 - assertVisible: "Messages"
 - assertVisible:
     id: "chip-ALL"

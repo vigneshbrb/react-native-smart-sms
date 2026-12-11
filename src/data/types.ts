@@ -7,6 +7,17 @@ export const CATEGORY_LABEL: Record<CategoryFilter, string> = {
   UPDATES: 'Updates', PROMOTIONS: 'Promotions', SPAM: 'Spam',
 };
 
+/** One line on what belongs in each category (empty states, Settings legend). */
+export const CATEGORY_HINT: Record<CategoryFilter, string> = {
+  ALL: 'Messages you receive will show up here.',
+  PERSONAL: 'Chats with people.',
+  OTP: 'Verification codes, ready to copy.',
+  TRANSACTIONS: 'Bank, card and payment alerts.',
+  UPDATES: 'Deliveries, bookings and account alerts.',
+  PROMOTIONS: 'Offers and marketing messages.',
+  SPAM: 'Messages that look like spam or scams.',
+};
+
 export type Thread = {
   threadId: number; address: string; name: string; photoUri: string | null;
   snippet: string; date: number; unread: number; category: Category | null; lastType: number;

@@ -4,8 +4,9 @@ import {Appbar, IconButton} from 'react-native-paper';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {api} from '../data/api';
 import {useScheme} from '../theme/ThemeProvider';
-import {MAX_FONT_MULTIPLIER, TYPE} from '../theme/tokens';
+import {MAX_FONT_MULTIPLIER, MIN_TOUCH, TYPE} from '../theme/tokens';
 import {ic} from '../components/Icon';
+import {BarAction} from '../components/BarAction';
 
 type Props = {
   route: {params?: {address?: string; body?: string}};
@@ -34,7 +35,7 @@ export function Compose({route, navigation}: Props) {
   return (
     <KeyboardAvoidingView style={[styles.flex, {backgroundColor: scheme.background}]} behavior="padding">
       <Appbar.Header statusBarHeight={insets.top} style={{backgroundColor: scheme.surface}}>
-        <Appbar.Action icon={ic('back')} onPress={navigation.goBack} accessibilityLabel="Back" />
+        <BarAction icon="back" label="Back" onPress={navigation.goBack} />
         <Appbar.Content title="New message" titleStyle={TYPE.titleLarge} />
       </Appbar.Header>
       <View style={styles.pad}>
@@ -46,13 +47,14 @@ export function Compose({route, navigation}: Props) {
         <TextInput value={body} onChangeText={setBody} placeholder="Text message" multiline autoFocus={!!to}
           placeholderTextColor={scheme.onSurfaceVariant} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER} accessibilityLabel="Message" style={[input, styles.flex]} />
         <IconButton icon={ic('send')} mode="contained" size={24} disabled={!to.trim() || !body.trim()} onPress={send}
-          containerColor={scheme.primary} iconColor={scheme.onPrimary} accessibilityLabel="Send" />
+          containerColor={scheme.primary} iconColor={scheme.onPrimary} accessibilityLabel="Send" style={styles.send} />
       </View>
     </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
+  send: {width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2},
   flex: {flex: 1},
   pad: {padding: 12},
   input: {borderRadius: 24, paddingHorizontal: 16, paddingVertical: 10, minHeight: 48, maxHeight: 160},

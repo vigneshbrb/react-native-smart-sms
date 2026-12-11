@@ -1,24 +1,27 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {Alert, KeyboardAvoidingView, StyleSheet, TextInput, ToastAndroid, View} from 'react-native';
 import {FlashList} from '@shopify/flash-list';
-import {Appbar, Chip, IconButton} from 'react-native-paper';
+import {Appbar, IconButton} from 'react-native-paper';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import NativeSmsRole from '../native/NativeSmsRole';
 import {api, messageKey, useLive} from '../data/api';
-import type {Message} from '../data/types';
+import {CATEGORY_LABEL, type Category, type Message} from '../data/types';
 import {useScheme} from '../theme/ThemeProvider';
-import {MAX_FONT_MULTIPLIER, TYPE} from '../theme/tokens';
+import {MAX_FONT_MULTIPLIER, MIN_TOUCH, SPACE, TYPE} from '../theme/tokens';
 import {MessageBubble} from '../components/MessageBubble';
-import {ic} from '../components/Icon';
+import {Icon, ic} from '../components/Icon';
+import {Pill} from '../components/Pill';
+import {BarAction} from '../components/BarAction';
+import {CategoryTag} from '../components/CategoryTag';
 import {contextChips, isMachineSender} from '../util/format';
 import {SelectionBar} from '../components/SelectionBar';
 import {deleteTitle, plural, useSelection} from '../util/selection';
 
-type Params = {threadId: number; address: string; name: string; query?: string};
+type Params = {threadId: number; address: string; name: string; query?: string; category?: Category | null};
 type Props = {route: {params: Params}; navigation: {goBack: () => void}};
 
 export function ThreadScreen({route, navigation}: Props) {
-  const {threadId, address, name, query} = route.params;
+  const {threadId, address, name, query, category} = route.params;
   const {scheme} = useScheme();
   const insets = useSafeAreaInsets();
   const [text, setText] = useState('');
@@ -95,8 +98,10 @@ export function ThreadScreen({route, navigation}: Props) {
         ]} />
       ) : (
         <Appbar.Header statusBarHeight={insets.top} style={{backgroundColor: scheme.surface}}>
-          <Appbar.Action icon={ic('back')} onPress={navigation.goBack} accessibilityLabel="Back" />
-          <Appbar.Content title={name} subtitle={name !== address ? address : undefined} titleStyle={TYPE.titleLarge} />
+          <BarAction icon="back" label="Back" onPress={navigation.goBack} />
+          <Appbar.Content title={name} subtitle={name !== address ? address : undefined} titleStyle={TYPE.titleLarge}
+            titleMaxFontSizeMultiplier={MAX_FONT_MULTIPLIER} accessibilityLabel={`${name}${category ? `, ${CATEGORY_LABEL[category]}` : ''}`} />
+          {category ? <View style={styles.headerTag}><CategoryTag category={category} testID="thread-category" /></View> : null}
         </Appbar.Header>
       )}
 
@@ -115,18 +120,14 @@ export function ThreadScreen({route, navigation}: Props) {
       />
 
       {(chips.length > 0 || replies.length > 0) && (
-        <View style={styles.chips} accessibilityLabel="Suggestions">
+        <View style={[styles.chips, machine && {paddingBottom: insets.bottom + SPACE.sm}]} accessibilityLabel="Suggestions">
           {chips.map(c => (
-            <Chip key={c.label} icon={ic('copy')} mode="outlined" style={styles.chip}
-              onPress={() => { api.copyOtp(c.code); ToastAndroid.show('OTP copied', ToastAndroid.SHORT); }}>
-              {c.label}
-            </Chip>
+            <Pill key={c.label} label={c.label} icon={size => <Icon name="copy" size={size} color={scheme.onSurfaceVariant} />}
+              onPress={() => { api.copyOtp(c.code); ToastAndroid.show('OTP copied', ToastAndroid.SHORT); }} />
           ))}
           {replies.map(r => (
             // Tap fills the compose box for review; it is never sent automatically.
-            <Chip key={r} mode="outlined" style={styles.chip} onPress={() => setText(r)} accessibilityHint="Puts this reply in the message box">
-              {r}
-            </Chip>
+            <Pill key={r} label={r} onPress={() => setText(r)} accessibilityHint="Puts this reply in the message box" />
           ))}
         </View>
       )}
@@ -145,7 +146,7 @@ export function ThreadScreen({route, navigation}: Props) {
             style={[TYPE.bodyLarge, styles.input, {backgroundColor: scheme.surfaceContainerHigh, color: scheme.onSurface}]}
           />
           <IconButton icon={ic('send')} mode="contained" size={24} disabled={!isDefault || !text.trim()} onPress={send}
-            containerColor={scheme.primary} iconColor={scheme.onPrimary} accessibilityLabel="Send" />
+            containerColor={scheme.primary} iconColor={scheme.onPrimary} accessibilityLabel="Send" style={styles.send} />
         </View>
       )}
     </KeyboardAvoidingView>
@@ -155,8 +156,9 @@ export function ThreadScreen({route, navigation}: Props) {
 const styles = StyleSheet.create({
   flex: {flex: 1},
   list: {paddingVertical: 8},
-  chips: {flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingHorizontal: 12, paddingVertical: 6},
-  chip: {minHeight: 40, justifyContent: 'center'},
+  headerTag: {marginRight: SPACE.md},
+  chips: {flexDirection: 'row', flexWrap: 'wrap', gap: SPACE.sm, paddingHorizontal: SPACE.md, paddingVertical: SPACE.xs},
   compose: {flexDirection: 'row', alignItems: 'flex-end', paddingHorizontal: 8, paddingTop: 4, gap: 4},
-  input: {flex: 1, borderRadius: 24, paddingHorizontal: 16, paddingVertical: 10, minHeight: 48, maxHeight: 160},
+  send: {width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2},
+  input: {flex: 1, borderRadius: 24, paddingHorizontal: 16, paddingVertical: 10, minHeight: MIN_TOUCH, maxHeight: 160},
 });

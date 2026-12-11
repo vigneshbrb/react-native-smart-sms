@@ -1,10 +1,10 @@
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 import {PermissionsAndroid, Platform, ScrollView, StyleSheet, Text, View} from 'react-native';
 import {Button} from 'react-native-paper';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import NativeSmsRole from '../native/NativeSmsRole';
 import {useScheme} from '../theme/ThemeProvider';
-import {TYPE} from '../theme/tokens';
+import {MAX_FONT_MULTIPLIER, TYPE} from '../theme/tokens';
 import {Icon, type IconName} from '../components/Icon';
 
 type Step = {key: 'role' | 'notifications' | 'contacts'; icon: IconName; title: string; why: string; cta: string};
@@ -21,7 +21,21 @@ export function Onboarding({onDone}: {onDone: () => void}) {
   const insets = useSafeAreaInsets();
   const [i, setI] = useState(0);
   const step = STEPS[i];
-  const next = () => (i + 1 < STEPS.length ? setI(i + 1) : onDone());
+
+  // Steps already granted are skipped: holding the SMS role often grants notifications and contacts too.
+  const granted = async (k: Step['key']) => {
+    if (k === 'role') return NativeSmsRole.isDefaultSmsApp();
+    if (k === 'notifications') return NativeSmsRole.notificationsEnabled();
+    return PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.READ_CONTACTS);
+  };
+  const advance = async (from: number) => {
+    for (let j = from; j < STEPS.length; j++) {
+      if (!(await granted(STEPS[j].key).catch(() => false))) return setI(j);
+    }
+    onDone();
+  };
+  const next = () => advance(i + 1);
+  useEffect(() => { advance(0); }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const grant = async () => {
     try {
@@ -40,7 +54,7 @@ export function Onboarding({onDone}: {onDone: () => void}) {
       <View style={[styles.hero, {backgroundColor: scheme.primaryContainer}]}>
         <Icon name={step.icon} size={48} color={scheme.onPrimaryContainer} />
       </View>
-      <Text style={[TYPE.labelLarge, {color: scheme.primary}]}>Step {i + 1} of {STEPS.length}</Text>
+      <Text style={[TYPE.labelLarge, {color: scheme.primary}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>Step {i + 1} of {STEPS.length}</Text>
       <Text style={[TYPE.headlineSmall, styles.center, {color: scheme.onBackground}]} accessibilityRole="header">
         {step.title}
       </Text>

@@ -4,6 +4,9 @@ import {ThemeProvider} from '../src/theme/ThemeProvider';
 import {ConversationRow} from '../src/components/ConversationRow';
 import {CategoryChips} from '../src/components/CategoryChips';
 import type {Thread} from '../src/data/types';
+import {EmptyState} from '../src/components/EmptyState';
+import {Avatar} from '../src/components/Avatar';
+import {CATEGORY_TONES} from '../src/theme/tokens';
 
 const thread: Thread = {
   threadId: 1, address: '+919876543210', name: 'Asha', photoUri: null, snippet: 'Are you coming?',
@@ -27,9 +30,53 @@ describe('accessibility', () => {
 
   it('category chips start with All and expose tab state', () => {
     const r = render(<CategoryChips value="ALL" onChange={() => {}} counts={[{category: 'OTP', total: 3, unread: 1}]} />);
-    const tabs = r.root.findAll(n => n.props.accessibilityRole === 'tab' && n.props.testID);
+    const tabs = r.root.findAll(n => n.props.accessibilityRole === 'tab' && n.props.testID && n.props.accessibilityState);
     expect(tabs[0].props.testID).toBe('chip-ALL');
     expect(tabs[0].props.accessibilityState).toEqual({selected: true});
     expect(tabs.find(t => t.props.testID === 'chip-OTP')!.props.accessibilityLabel).toBe('OTP, 1 unread');
   });
+
+  it('conversation row names the category for TalkBack and shows its tag in the All tab', () => {
+    const r = render(<ConversationRow thread={thread} showCategory onPress={() => {}} onLongPress={() => {}} />);
+    const btn = r.root.find(n => n.props.accessibilityRole === 'button' && typeof n.props.accessibilityLabel === 'string');
+    expect(btn.props.accessibilityLabel).toMatch(/2 unread\. Personal$/);
+    expect(r.root.findAll(n => n.props.testID === 'tag-PERSONAL').length).toBeGreaterThan(0);
+  });
+
+  it('hides the category tag inside a category tab, but always flags spam', () => {
+    const plain = render(<ConversationRow thread={thread} onPress={() => {}} onLongPress={() => {}} />);
+    expect(plain.root.findAll(n => n.props.testID === 'tag-PERSONAL')).toHaveLength(0);
+    const spam = render(<ConversationRow thread={{...thread, category: 'SPAM'}} onPress={() => {}} onLongPress={() => {}} />);
+    expect(spam.root.findAll(n => n.props.testID === 'tag-SPAM').length).toBeGreaterThan(0);
+    const btn = spam.root.find(n => n.props.accessibilityRole === 'button' && typeof n.props.accessibilityLabel === 'string');
+    expect(btn.props.accessibilityLabel).toMatch(/^Asha\. Spam\. /);
+  });
+
+  it('category chips fill the selected chip with the category container color', () => {
+    const r = render(<CategoryChips value="OTP" onChange={() => {}} counts={[]} />);
+    const otp = r.root.findAll(n => n.props.testID === 'chip-OTP' && n.props.accessibilityState)[0];
+    expect(otp.props.accessibilityState).toEqual({selected: true});
+    const filled = otp.findAll(n => JSON.stringify(n.props.style ?? null).includes(CATEGORY_TONES.light.OTP.container));
+    expect(filled.length).toBeGreaterThan(0);
+  });
+
+  it('category chips have a 48dp touch target', () => {
+    const r = render(<CategoryChips value="ALL" onChange={() => {}} counts={[]} />);
+    const tab = r.root.findAll(n => n.props.testID === 'chip-PERSONAL' && n.props.accessibilityState)[0];
+    const flat = Object.assign({}, ...([tab.props.style].flat(Infinity) as object[]).filter(Boolean));
+    expect(flat.minHeight).toBeGreaterThanOrEqual(48);
+  });
+
+  it('business sender avatar uses the category color and icon', () => {
+    const r = render(<Avatar name="AX-HDFCBK" address="AX-HDFCBK" photoUri={null} category="TRANSACTIONS" />);
+    const circle = r.root.findAll(n => n.props.style && JSON.stringify(n.props.style).includes(CATEGORY_TONES.light.TRANSACTIONS.container));
+    expect(circle.length).toBeGreaterThan(0);
+  });
+
+  it('empty state reads as one TalkBack stop with title and help', () => {
+    const r = render(<EmptyState icon="key" category="OTP" title="No OTPs" body="Verification codes, ready to copy." testID="empty" />);
+    const box = r.root.find(n => n.props.testID === 'empty' && n.props.accessible);
+    expect(box.props.accessibilityLabel).toBe('No OTPs. Verification codes, ready to copy.');
+  });
 });
+

@@ -1,16 +1,17 @@
 import React, {useCallback, useEffect, useState} from 'react';
-import {AppState, ScrollView, StyleSheet, Text} from 'react-native';
+import {AppState, ScrollView, StyleSheet, Text, View} from 'react-native';
 import {Appbar, Button, Dialog, Divider, List, Portal, Switch} from 'react-native-paper';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import NativeSmsRole from '../native/NativeSmsRole';
 import {api} from '../data/api';
-import type {AppSettings} from '../data/types';
+import {CATEGORY_FILTERS, CATEGORY_HINT, CATEGORY_LABEL, type AppSettings, type Category} from '../data/types';
 import {useScheme} from '../theme/ThemeProvider';
-import {TYPE} from '../theme/tokens';
-import {ic} from '../components/Icon';
+import {CATEGORY_ICON, MAX_FONT_MULTIPLIER, SPACE, TYPE} from '../theme/tokens';
+import {Icon} from '../components/Icon';
+import {BarAction} from '../components/BarAction';
 
 export function SettingsScreen({navigation}: {navigation: {goBack: () => void}}) {
-  const {scheme} = useScheme();
+  const {scheme, tones} = useScheme();
   const insets = useSafeAreaInsets();
   const [s, setS] = useState<AppSettings | null>(null);
   const [autofill, setAutofill] = useState(false);
@@ -36,15 +37,22 @@ export function SettingsScreen({navigation}: {navigation: {goBack: () => void}})
   const row = (k: keyof AppSettings, title: string, desc: string) => (
     <List.Item title={title} description={desc} descriptionNumberOfLines={3} titleNumberOfLines={2}
       onPress={() => s && toggle(k)(!s[k])} accessibilityRole="switch" accessibilityState={{checked: !!s?.[k]}}
-      right={() => <Switch value={!!s?.[k]} onValueChange={toggle(k)} accessibilityLabel={title} />} />
+      right={() => (
+        // The row is the switch for TalkBack; hiding the inner Switch avoids a second, duplicate stop.
+        <View importantForAccessibility="no-hide-descendants">
+          <Switch value={!!s?.[k]} onValueChange={toggle(k)} />
+        </View>
+      )} />
   );
 
   return (
-    <ScrollView style={{backgroundColor: scheme.background}} contentContainerStyle={{paddingBottom: insets.bottom + 24}}>
+    <View style={[styles.flex, {backgroundColor: scheme.background}]}>
+      {/* App bar stays fixed; only the list scrolls, so content never slides under the status bar. */}
       <Appbar.Header statusBarHeight={insets.top} style={{backgroundColor: scheme.surface}}>
-        <Appbar.Action icon={ic('back')} onPress={navigation.goBack} accessibilityLabel="Back" />
-        <Appbar.Content title="Settings" titleStyle={TYPE.titleLarge} />
+        <BarAction icon="back" label="Back" onPress={navigation.goBack} />
+        <Appbar.Content title="Settings" titleStyle={TYPE.titleLarge} titleMaxFontSizeMultiplier={MAX_FONT_MULTIPLIER} />
       </Appbar.Header>
+      <ScrollView contentContainerStyle={{paddingBottom: insets.bottom + SPACE.xl}}>
 
       <List.Section title="One-time passwords">
         {row('keyboardOtp', 'Keyboard OTP suggestion', 'Copies a new OTP so your keyboard can suggest it. Cleared after 60 seconds if unchanged.')}
@@ -59,6 +67,18 @@ export function SettingsScreen({navigation}: {navigation: {goBack: () => void}})
       <Divider />
       <List.Section title="Conversations">
         {row('smartReply', 'Smart reply', 'Suggests short replies, generated on this phone.')}
+      </List.Section>
+      <Divider />
+      <List.Section title="Categories">
+        {CATEGORIES.map(c => (
+          <List.Item key={c} title={CATEGORY_LABEL[c]} description={CATEGORY_HINT[c]} titleMaxFontSizeMultiplier={MAX_FONT_MULTIPLIER}
+            descriptionNumberOfLines={2} testID={`legend-${c}`}
+            left={() => (
+              <View style={[styles.legendIcon, {backgroundColor: tones[c].container}]}>
+                <Icon name={CATEGORY_ICON[c]} size={20} color={tones[c].onContainer} />
+              </View>
+            )} />
+        ))}
       </List.Section>
       <Divider />
       <List.Section title="Default SMS app">
@@ -87,13 +107,21 @@ export function SettingsScreen({navigation}: {navigation: {goBack: () => void}})
             </Text>
           </Dialog.Content>
           <Dialog.Actions>
-            <Button onPress={() => setDisclose(false)}>Cancel</Button>
-            <Button onPress={() => { setDisclose(false); NativeSmsRole.openAutofillSettings(); }}>Continue</Button>
+            <Button onPress={() => setDisclose(false)} contentStyle={styles.dialogBtn}>Cancel</Button>
+            <Button onPress={() => { setDisclose(false); NativeSmsRole.openAutofillSettings(); }} contentStyle={styles.dialogBtn}>Continue</Button>
           </Dialog.Actions>
         </Dialog>
       </Portal>
-    </ScrollView>
+      </ScrollView>
+    </View>
   );
 }
 
-const styles = StyleSheet.create({note: {paddingHorizontal: 16}});
+const CATEGORIES = CATEGORY_FILTERS.filter((c): c is Category => c !== 'ALL');
+
+const styles = StyleSheet.create({
+  flex: {flex: 1},
+  note: {paddingHorizontal: SPACE.lg},
+  dialogBtn: {minHeight: 48},
+  legendIcon: {width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', marginLeft: SPACE.lg},
+});

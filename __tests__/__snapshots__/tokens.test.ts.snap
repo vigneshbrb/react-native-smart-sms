@@ -1,5 +1,86 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`category colors defines a tone and an icon for every category: tones 1`] = `
+{
+  "dark": {
+    "OTP": {
+      "color": "#7CDA9A",
+      "container": "#005229",
+      "onColor": "#00391B",
+      "onContainer": "#98F7B5",
+    },
+    "PERSONAL": {
+      "color": "#ADC6FF",
+      "container": "#004494",
+      "onColor": "#002E69",
+      "onContainer": "#D8E2FF",
+    },
+    "PROMOTIONS": {
+      "color": "#F9ABFF",
+      "container": "#7B008F",
+      "onColor": "#570066",
+      "onContainer": "#FFD6FE",
+    },
+    "SPAM": {
+      "color": "#FFB4AB",
+      "container": "#93000A",
+      "onColor": "#690005",
+      "onContainer": "#FFDAD6",
+    },
+    "TRANSACTIONS": {
+      "color": "#F8BD2A",
+      "container": "#5C4200",
+      "onColor": "#402D00",
+      "onContainer": "#FFDEA1",
+    },
+    "UPDATES": {
+      "color": "#4FD8EB",
+      "container": "#004F58",
+      "onColor": "#00363D",
+      "onContainer": "#97F0FF",
+    },
+  },
+  "light": {
+    "OTP": {
+      "color": "#006D3B",
+      "container": "#98F7B5",
+      "onColor": "#FFFFFF",
+      "onContainer": "#00210E",
+    },
+    "PERSONAL": {
+      "color": "#005AC1",
+      "container": "#D8E2FF",
+      "onColor": "#FFFFFF",
+      "onContainer": "#001A41",
+    },
+    "PROMOTIONS": {
+      "color": "#9A25AE",
+      "container": "#FFD6FE",
+      "onColor": "#FFFFFF",
+      "onContainer": "#35003F",
+    },
+    "SPAM": {
+      "color": "#BA1A1A",
+      "container": "#FFDAD6",
+      "onColor": "#FFFFFF",
+      "onContainer": "#410002",
+    },
+    "TRANSACTIONS": {
+      "color": "#7A5900",
+      "container": "#FFDEA1",
+      "onColor": "#FFFFFF",
+      "onContainer": "#261900",
+    },
+    "UPDATES": {
+      "color": "#006874",
+      "container": "#97F0FF",
+      "onColor": "#FFFFFF",
+      "onContainer": "#001F24",
+    },
+  },
+}
+`;
+
 exports[`theme tokens maps every M3 role to a system dynamic color resource: dark 1`] = `
 {
   "background": "system_neutral1_900",

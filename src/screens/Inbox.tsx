@@ -5,21 +5,29 @@ import {Appbar, Button, Dialog, FAB, List, Menu, Portal, ProgressBar} from 'reac
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import NativeSmsRole from '../native/NativeSmsRole';
 import {api, useClassifyProgress, useLive} from '../data/api';
-import {CATEGORY_FILTERS, CATEGORY_LABEL, type Category, type CategoryCount, type CategoryFilter, type Thread} from '../data/types';
+import {CATEGORY_FILTERS, CATEGORY_HINT, CATEGORY_LABEL, type Category, type CategoryCount, type CategoryFilter, type Thread} from '../data/types';
 import {useScheme} from '../theme/ThemeProvider';
-import {TYPE} from '../theme/tokens';
+import {CATEGORY_ICON, MAX_FONT_MULTIPLIER, SPACE, TYPE} from '../theme/tokens';
 import {ConversationRow} from '../components/ConversationRow';
 import {CategoryChips} from '../components/CategoryChips';
 import {LimitedBanner} from '../components/Banner';
-import {ic} from '../components/Icon';
+import {Icon, ic} from '../components/Icon';
+import {BarAction} from '../components/BarAction';
+import {EmptyState} from '../components/EmptyState';
 import {SelectionBar} from '../components/SelectionBar';
 import {deleteTitle, plural, useSelection} from '../util/selection';
 
 type Nav = {navigate: (screen: string, params?: object) => void};
 const PAGE = 50;
 
+/** Empty-state title per tab; the body says what belongs there, so an empty tab still explains it. */
+const EMPTY_TITLE: Record<CategoryFilter, string> = {
+  ALL: 'No messages yet', PERSONAL: 'No personal messages', OTP: 'No OTPs', TRANSACTIONS: 'No transactions',
+  UPDATES: 'No updates', PROMOTIONS: 'No promotions', SPAM: 'No spam',
+};
+
 export function Inbox({navigation}: {navigation: Nav}) {
-  const {scheme} = useScheme();
+  const {scheme, tones} = useScheme();
   const insets = useSafeAreaInsets();
   const [filter, setFilter] = useState<CategoryFilter>('ALL'); // spec: All is default
   const [limit, setLimit] = useState(PAGE);
@@ -54,7 +62,10 @@ export function Inbox({navigation}: {navigation: Nav}) {
   const [moving, setMoving] = useState<Thread>();
   const moveTo = (t: Thread) => setMoving(t);
   const confirmMove = (c: Category) => {
-    if (moving) api.setCategory(moving.threadId, moving.address, c);
+    if (moving) {
+      api.setCategory(moving.threadId, moving.address, c);
+      ToastAndroid.show(`Moved to ${CATEGORY_LABEL[c]}`, ToastAndroid.SHORT);
+    }
     setMoving(undefined);
     sel.clear();
   };
@@ -68,7 +79,9 @@ export function Inbox({navigation}: {navigation: Nav}) {
   const selectAll = () => api.threadIds(filter).then(ids => sel.set(ids)).catch(() => {});
 
   const markSelectedRead = () =>
-    api.markThreadsRead([...sel.selected]).then(sel.clear).catch(() => ToastAndroid.show('Could not mark as read', ToastAndroid.SHORT));
+    api.markThreadsRead([...sel.selected])
+      .then(() => { ToastAndroid.show(`${plural(sel.selected.size, 'conversation')} marked as read`, ToastAndroid.SHORT); sel.clear(); })
+      .catch(() => ToastAndroid.show('Could not mark as read', ToastAndroid.SHORT));
 
   const deleteSelected = () => {
     const ids = [...sel.selected];
@@ -88,7 +101,7 @@ export function Inbox({navigation}: {navigation: Nav}) {
   const tabUnread = counts.data.find(c => c.category === filter)?.unread ?? 0;
   const markAllRead = () => {
     setMenuOpen(false);
-    api.markAllRead(filter).catch(() => ToastAndroid.show('Could not mark as read', ToastAndroid.SHORT));
+    api.markAllRead(filter).then(() => ToastAndroid.show('All marked as read', ToastAndroid.SHORT)).catch(() => ToastAndroid.show('Could not mark as read', ToastAndroid.SHORT));
   };
 
   const single = sel.selected.size === 1 ? threads.data.find(t => sel.selected.has(t.threadId)) : undefined;
@@ -105,10 +118,10 @@ export function Inbox({navigation}: {navigation: Nav}) {
       ) : (
         <Appbar.Header mode="small" statusBarHeight={insets.top} style={{backgroundColor: scheme.surface}}>
           <Appbar.Content title="Messages" titleStyle={TYPE.titleLarge} />
-          <Appbar.Action icon={ic('search')} onPress={() => navigation.navigate('Search')} accessibilityLabel="Search messages" />
-          <Appbar.Action icon={ic('settings')} onPress={() => navigation.navigate('Settings')} accessibilityLabel="Settings" />
+          <BarAction icon="search" label="Search messages" onPress={() => navigation.navigate('Search')} />
+          <BarAction icon="settings" label="Settings" onPress={() => navigation.navigate('Settings')} />
           <Menu visible={menuOpen} onDismiss={() => setMenuOpen(false)}
-            anchor={<Appbar.Action icon={ic('more')} onPress={() => setMenuOpen(true)} accessibilityLabel="More options" testID="inbox-more" />}>
+            anchor={<BarAction icon="more" label="More options" onPress={() => setMenuOpen(true)} testID="inbox-more" />}>
             <Menu.Item title="Mark all as read" disabled={!perm.role || tabUnread === 0} onPress={markAllRead} />
           </Menu>
         </Appbar.Header>
@@ -134,7 +147,7 @@ export function Inbox({navigation}: {navigation: Nav}) {
       {progress && (
         <View style={styles.progress} accessibilityLabel={`Sorting messages ${progress.done} of ${progress.total}`}>
           <ProgressBar progress={progress.total ? progress.done / progress.total : 0} color={scheme.primary} />
-          <Text style={[TYPE.labelSmall, {color: scheme.onSurfaceVariant}]}>Sorting messages… {progress.done}/{progress.total}</Text>
+          <Text style={[TYPE.labelSmall, {color: scheme.onSurfaceVariant}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>Sorting messages… {progress.done}/{progress.total}</Text>
         </View>
       )}
 
@@ -145,17 +158,17 @@ export function Inbox({navigation}: {navigation: Nav}) {
         contentContainerStyle={{paddingBottom: insets.bottom + 96}}
         ListEmptyComponent={
           threads.loading ? null : (
-            <Text style={[TYPE.bodyLarge, styles.empty, {color: scheme.onSurfaceVariant}]}>
-              {filter === 'ALL' ? 'No messages yet' : `No ${CATEGORY_LABEL[filter].toLowerCase()} messages`}
-            </Text>
+            <EmptyState icon={filter === 'ALL' ? 'sms' : CATEGORY_ICON[filter]} category={filter === 'ALL' ? undefined : filter}
+              title={EMPTY_TITLE[filter]} body={CATEGORY_HINT[filter]} testID={`empty-${filter}`}
+              action={filter === 'ALL' && perm.role ? 'Start chat' : undefined} onAction={() => navigation.navigate('Compose')} />
           )
         }
         extraData={sel.selected}
         renderItem={({item}) => (
-          <ConversationRow thread={item} selecting={sel.active} selected={sel.selected.has(item.threadId)}
+          <ConversationRow thread={item} showCategory={filter === 'ALL'} selecting={sel.active} selected={sel.selected.has(item.threadId)}
             onPress={() => sel.active
               ? sel.toggle(item.threadId)
-              : navigation.navigate('Thread', {threadId: item.threadId, address: item.address, name: item.name})}
+              : navigation.navigate('Thread', {threadId: item.threadId, address: item.address, name: item.name, category: item.category})}
             onLongPress={() => sel.toggle(item.threadId)} />
         )}
       />
@@ -175,12 +188,17 @@ export function Inbox({navigation}: {navigation: Nav}) {
           </Dialog.Content>
           <Dialog.ScrollArea style={styles.moveList}>
             {CATEGORY_FILTERS.filter((c): c is Category => c !== 'ALL' && c !== moving?.category).map(c => (
-              <List.Item key={c} title={CATEGORY_LABEL[c]} onPress={() => confirmMove(c)}
-                accessibilityRole="button" testID={`move-${c}`} />
+              <List.Item key={c} title={CATEGORY_LABEL[c]} onPress={() => confirmMove(c)} titleMaxFontSizeMultiplier={MAX_FONT_MULTIPLIER}
+                left={() => (
+                  <View style={[styles.moveIcon, {backgroundColor: tones[c].container}]}>
+                    <Icon name={CATEGORY_ICON[c]} size={20} color={tones[c].onContainer} />
+                  </View>
+                )}
+                accessibilityRole="button" accessibilityLabel={`Move to ${CATEGORY_LABEL[c]}`} testID={`move-${c}`} style={styles.moveItem} />
             ))}
           </Dialog.ScrollArea>
           <Dialog.Actions>
-            <Button onPress={() => setMoving(undefined)}>Cancel</Button>
+            <Button onPress={() => setMoving(undefined)} contentStyle={styles.dialogBtn}>Cancel</Button>
           </Dialog.Actions>
         </Dialog>
       </Portal>
@@ -190,8 +208,10 @@ export function Inbox({navigation}: {navigation: Nav}) {
 
 const styles = StyleSheet.create({
   flex: {flex: 1},
-  fab: {position: 'absolute', right: 16},
-  empty: {textAlign: 'center', marginTop: 64},
-  progress: {paddingHorizontal: 16, gap: 4, paddingBottom: 4},
+  fab: {position: 'absolute', right: SPACE.lg},
+  progress: {paddingHorizontal: SPACE.lg, gap: SPACE.xs, paddingBottom: SPACE.xs},
   moveList: {paddingHorizontal: 0},
+  dialogBtn: {minHeight: 48},
+  moveItem: {paddingHorizontal: SPACE.xl, minHeight: 56},
+  moveIcon: {width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center'},
 });

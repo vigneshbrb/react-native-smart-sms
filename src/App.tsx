@@ -46,7 +46,7 @@ function normalize(url: string): string {
 }
 
 function Root() {
-  const {scheme, dark} = useScheme();
+  const {scheme, dark, reduceMotion} = useScheme();
   const [onboarded, setOnboarded] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -67,7 +67,7 @@ function Root() {
         <Onboarding onDone={() => setOnboarded(true)} />
       ) : (
         <NavigationContainer theme={navTheme} linking={linking}>
-          <Stack.Navigator screenOptions={{headerShown: false, animation: 'default'}}>
+          <Stack.Navigator screenOptions={{headerShown: false, animation: reduceMotion ? 'none' : 'default'}}>
             <Stack.Screen name="Inbox" component={Inbox as never} />
             <Stack.Screen name="Thread" component={ThreadScreen as never} />
             <Stack.Screen name="Compose" component={Compose as never} />

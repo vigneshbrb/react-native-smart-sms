@@ -12,7 +12,7 @@ export function LimitedBanner({icon, text, action, onAction}: {icon: IconName; t
     <View style={[styles.box, {backgroundColor: scheme.secondaryContainer}]} accessibilityRole="alert">
       <Icon name={icon} color={scheme.onSecondaryContainer} />
       <Text style={[TYPE.bodyMedium, styles.text, {color: scheme.onSecondaryContainer}]}>{text}</Text>
-      <Button mode="text" onPress={onAction} compact textColor={scheme.primary}>
+      <Button mode="text" onPress={onAction} compact textColor={scheme.primary} contentStyle={styles.btn}>
         {action}
       </Button>
     </View>
@@ -22,4 +22,5 @@ export function LimitedBanner({icon, text, action, onAction}: {icon: IconName; t
 const styles = StyleSheet.create({
   box: {flexDirection: 'row', alignItems: 'center', gap: 12, marginHorizontal: 12, marginTop: 8, paddingLeft: 16, paddingRight: 4, paddingVertical: 8, borderRadius: 16},
   text: {flex: 1},
+  btn: {minHeight: 48},
 });

@@ -16,7 +16,8 @@ type Props = {
 const STATE_LABEL = {received: '', sending: 'Sending…', sent: 'Sent', delivered: 'Delivered', failed: 'Not sent'};
 
 export const MessageBubble = React.memo(function Bubble({message: m, query, onLongPress, onRetry, selecting = false, selected = false, onPress}: Props) {
-  const {scheme} = useScheme();
+  const {scheme, tones} = useScheme();
+  const otpTone = tones.OTP; // OTP code and its Copy button use the OTP category color everywhere
   const mine = m.type !== 1;
   const bg = mine ? scheme.primary : scheme.surfaceContainerHigh;
   const fg = mine ? scheme.onPrimary : scheme.onSurface;
@@ -43,7 +44,7 @@ export const MessageBubble = React.memo(function Bubble({message: m, query, onLo
         onPress={() => copyOtp(code)}
         accessibilityRole="button"
         accessibilityLabel={`One-time password ${code.split('').join(' ')}. Tap to copy.`}
-        style={[styles.otp, {backgroundColor: scheme.tertiaryContainer, color: scheme.onTertiaryContainer}]}>
+        style={[styles.otp, {backgroundColor: otpTone.container, color: otpTone.onContainer}]}>
         {' '}{m.body.slice(start, end)}{' '}
       </Text>,
       <Text key="b">{m.body.slice(end)}</Text>,
@@ -69,24 +70,24 @@ export const MessageBubble = React.memo(function Bubble({message: m, query, onLo
         {m.otp && (
           <Pressable
             onPress={() => copyOtp(m.otp!.code)}
-            android_ripple={{color: scheme.onTertiaryContainer + '1F'}}
+            android_ripple={{color: otpTone.onContainer + '1F'}}
             accessibilityRole="button"
             accessibilityLabel={`Copy code ${m.otp.code}`}
-            style={[styles.otpChip, {backgroundColor: scheme.tertiaryContainer}]}>
-            <Icon name="copy" size={18} color={scheme.onTertiaryContainer} />
-            <Text style={[TYPE.labelLarge, {color: scheme.onTertiaryContainer}]}>Copy {m.otp.code}</Text>
+            style={[styles.otpChip, {backgroundColor: otpTone.container}]}>
+            <Icon name="copy" size={18} color={otpTone.onContainer} />
+            <Text style={[TYPE.labelLarge, {color: otpTone.onContainer}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>Copy {m.otp.code}</Text>
           </Pressable>
         )}
       </Pressable>
       <View style={[styles.meta, mine && styles.metaRight]}>
-        <Text style={[TYPE.labelSmall, {color: m.state === 'failed' ? scheme.error : scheme.onSurfaceVariant}]}>
+        <Text style={[TYPE.labelSmall, {color: m.state === 'failed' ? scheme.error : scheme.onSurfaceVariant}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>
           {shortTime(m.date)}{STATE_LABEL[m.state] ? ` · ${STATE_LABEL[m.state]}` : ''}
         </Text>
         {m.state === 'delivered' && <Icon name="doneAll" size={14} color={scheme.primary} />}
         {m.state === 'failed' && (
-          <Pressable onPress={onRetry} accessibilityRole="button" accessibilityLabel="Retry sending" hitSlop={12} style={styles.retry}>
+          <Pressable onPress={onRetry} accessibilityRole="button" accessibilityLabel="Retry sending" style={styles.retry}>
             <Icon name="error" size={16} color={scheme.error} />
-            <Text style={[TYPE.labelMedium, {color: scheme.primary}]}>Retry</Text>
+            <Text style={[TYPE.labelMedium, {color: scheme.primary}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>Retry</Text>
           </Pressable>
         )}
       </View>
@@ -98,13 +99,13 @@ const styles = StyleSheet.create({
   wrap: {paddingHorizontal: 12, marginVertical: 3, maxWidth: '100%'},
   left: {alignItems: 'flex-start'},
   right: {alignItems: 'flex-end'},
-  bubble: {maxWidth: '82%', paddingHorizontal: 14, paddingVertical: 10, borderRadius: 20, gap: 8},
+  bubble: {maxWidth: '82%', minHeight: 48, justifyContent: 'center', paddingHorizontal: 14, paddingVertical: 10, borderRadius: 20, gap: 8},
   mine: {borderBottomRightRadius: 6},
   theirs: {borderBottomLeftRadius: 6},
   otp: {fontWeight: '700', letterSpacing: 1},
-  otpChip: {flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingHorizontal: 12, minHeight: 36, borderRadius: 18},
+  otpChip: {flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingHorizontal: 12, minHeight: 48, borderRadius: 24},
   image: {width: 220, height: 220, borderRadius: 12},
   meta: {flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2, paddingHorizontal: 6},
   metaRight: {justifyContent: 'flex-end'},
-  retry: {flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 32, marginLeft: 8},
+  retry: {flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 48, paddingHorizontal: 8},
 });

@@ -3,7 +3,8 @@ import {Appbar} from 'react-native-paper';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {useScheme} from '../theme/ThemeProvider';
 import {TYPE} from '../theme/tokens';
-import {ic, type IconName} from './Icon';
+import {type IconName} from './Icon';
+import {BarAction} from './BarAction';
 
 export type SelectionAction = {icon: IconName; label: string; onPress: () => void; disabled?: boolean};
 
@@ -13,10 +14,10 @@ export function SelectionBar({count, onClose, actions}: {count: number; onClose:
   const insets = useSafeAreaInsets();
   return (
     <Appbar.Header mode="small" statusBarHeight={insets.top} style={{backgroundColor: scheme.surfaceContainerHigh}}>
-      <Appbar.Action icon={ic('close')} onPress={onClose} accessibilityLabel="Exit selection" />
+      <BarAction icon="close" label="Exit selection" onPress={onClose} />
       <Appbar.Content title={`${count} selected`} titleStyle={TYPE.titleLarge} accessibilityLiveRegion="polite" />
       {actions.map(a => (
-        <Appbar.Action key={a.label} icon={ic(a.icon)} onPress={a.onPress} disabled={a.disabled} accessibilityLabel={a.label} testID={`sel-${a.icon}`} />
+        <BarAction key={a.label} icon={a.icon} label={a.label} onPress={a.onPress} disabled={a.disabled} testID={`sel-${a.icon}`} />
       ))}
     </Appbar.Header>
   );

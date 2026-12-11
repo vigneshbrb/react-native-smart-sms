@@ -1,3 +1,4 @@
+/* eslint-env jest */
 /* Mocks for our TurboModules (no native runtime in Jest). */
 const mockSub = {remove: jest.fn()};
 jest.mock('./src/native/NativeSmsRole', () => ({
