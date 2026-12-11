@@ -18,6 +18,7 @@ import {SelectionBar} from '../components/SelectionBar';
 import {deleteTitle, plural, useDeferredDelete, useSelection} from '../util/selection';
 import {joinBodies, messageDetails, quoteReply, replySnippet, selectedInOrder} from '../util/messages';
 import {haptic} from '../util/haptics';
+import {useOtpFresh} from '../util/otp';
 import {UndoSnackbar} from '../components/UndoSnackbar';
 
 type Params = {threadId: number; address: string; name: string; query?: string; category?: Category | null};
@@ -76,7 +77,8 @@ export function ThreadScreen({route, navigation}: Props) {
     return () => { alive = false; };
   }, [threadId, last?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const chips = useMemo(() => contextChips(last), [last]);
+  const otpFresh = useOtpFresh(last?.otp ? last.date : undefined);
+  const chips = useMemo(() => contextChips(otpFresh ? last : undefined), [last, otpFresh]); // no "Copy code" once expired
 
   const send = async () => {
     const typed = text.trim();
@@ -210,6 +212,9 @@ export function ThreadScreen({route, navigation}: Props) {
           ))}
         </View>
       )}
+
+      {/* No compose box or suggestions (e.g. an expired OTP): keep the last message above the navigation bar. */}
+      {machine && chips.length === 0 && replies.length === 0 && <View style={{height: insets.bottom}} />}
 
       {replyTo && !machine && (
         <View style={[styles.reply, {backgroundColor: scheme.surfaceContainer, borderLeftColor: scheme.primary}]} testID="reply-preview"
