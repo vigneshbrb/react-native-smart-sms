@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import NativeMessages from '../native/NativeMessages';
-import type {AppSettings, CategoryCount, CategoryFilter, ContactSuggestion, GestureSettings, Message, Thread} from './types';
+import type {AppSettings, CategoryCount, CategoryFilter, ContactSuggestion, GestureSettings, Message, SimState, Thread} from './types';
 
 export const api = {
   threads: (offset: number, limit: number, category: CategoryFilter) =>
@@ -18,7 +18,9 @@ export const api = {
   markAllRead: (category: CategoryFilter) => NativeMessages.markAllRead(category),
   deleteThreads: (ids: number[]) => NativeMessages.deleteThreads(ids),
   deleteMessages: (keys: string[]) => NativeMessages.deleteMessages(keys),
-  send: (address: string, body: string) => NativeMessages.send(address, body),
+  send: (address: string, body: string, subId?: number) =>
+    subId == null ? NativeMessages.send(address, body) : NativeMessages.sendOnSim(address, body, subId),
+  sims: (threadId: number, address: string, picked: number) => NativeMessages.getSims(threadId, address, picked) as Promise<SimState>,
   retry: (id: number) => NativeMessages.retry(id),
   search: (q: string) => NativeMessages.search(q, 200) as Promise<Message[]>,
   setCategory: (threadId: number, address: string, c: string) => NativeMessages.setCategory(threadId, address, c),

@@ -25,6 +25,8 @@ import {useIconSize, useLargeText} from '../theme/scale';
 import {activeSwipes, useGestures} from '../util/gestures';
 import {Launch, SendEntrance, useLaunch} from '../components/SendMotion';
 import {useSendTracker} from '../util/sendStatus';
+import {SimNote, SimSelector} from '../components/SimSelector';
+import {useSims} from '../util/sims';
 
 type Params = {threadId: number; address: string; name: string; query?: string; category?: Category | null};
 type Props = {route: {params: Params}; navigation: {goBack: () => void; navigate: (screen: string, params?: object) => void}};
@@ -70,6 +72,8 @@ export function ThreadScreen({route, navigation}: Props) {
   );
   useEffect(() => msgs.refresh(), [limit]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const sim = useSims(threadId, address, msgs.data);
+
   const last = msgs.data[0];
   const tracker = useSendTracker(msgs.data, msgs.loading);
   const launch = useLaunch();
@@ -94,14 +98,14 @@ export function ThreadScreen({route, navigation}: Props) {
 
   const send = async () => {
     const typed = text.trim();
-    if (!typed) return;
+    if (!typed || sim.blocked) return;
     launch.play();
     const quoted = replyTo;
     setText('');
     setReplies([]);
     setReplyTo(undefined);
     try {
-      await api.send(address, quoteReply(quoted?.body, typed));
+      await api.send(address, quoteReply(quoted?.body, typed), sim.subId);
     } catch {
       ToastAndroid.show('Could not send', ToastAndroid.SHORT);
       setText(typed);
@@ -204,12 +208,12 @@ export function ThreadScreen({route, navigation}: Props) {
         data={shown}
         inverted
         keyExtractor={messageKey}
-        extraData={[sel.selected, senders.length, bubbleSwipe, latestKey]}
+        extraData={[sel.selected, senders.length, bubbleSwipe, latestKey, sim.sims]}
         onEndReached={() => msgs.data.length >= limit && setLimit(limit + 100)}
         contentContainerStyle={styles.list}
         renderItem={({item}) => (
           <SendEntrance id={messageKey(item)} enter={tracker.isFresh(messageKey(item))} onEnter={tracker.entered}>
-          <MessageBubble message={item} latest={messageKey(item) === latestKey} query={query} showSender={senders.length > 1} selecting={sel.active} selected={sel.selected.has(messageKey(item))}
+          <MessageBubble message={item} latest={messageKey(item) === latestKey} sim={sim.dual ? sim.sims.find(s => s.subId === item.subId) : undefined} query={query} showSender={senders.length > 1} selecting={sel.active} selected={sel.selected.has(messageKey(item))}
             onPress={() => sel.toggle(messageKey(item))} onLongPress={() => longPress(messageKey(item))}
             onReply={canReply ? () => reply(item) : undefined}
             swipeRight={bubbleSwipe}
@@ -253,6 +257,8 @@ export function ThreadScreen({route, navigation}: Props) {
         </View>
       )}
 
+      {machine ? null : <SimNote choice={sim} />}
+
       {machine ? null : (
         <View style={[styles.compose, {paddingBottom: insets.bottom + 8}]}>
           <TextInput
@@ -266,9 +272,10 @@ export function ThreadScreen({route, navigation}: Props) {
             accessibilityLabel="Message"
             style={[TYPE.bodyLarge, styles.input, {backgroundColor: scheme.surfaceContainerHigh, color: scheme.onSurface}]}
           />
+          <SimSelector choice={sim} />
           <Launch style={launch.style}>
-          <IconButton icon={ic('send')} mode="contained" size={24} disabled={!isDefault || !text.trim()} onPress={send}
-            containerColor={scheme.primary} iconColor={scheme.onPrimary} accessibilityLabel="Send" style={styles.send} />
+          <IconButton icon={ic('send')} mode="contained" size={24} disabled={!isDefault || !text.trim() || sim.blocked} onPress={send}
+            containerColor={scheme.primary} iconColor={scheme.onPrimary} accessibilityLabel={sim.sendLabel} style={styles.send} />
           </Launch>
         </View>
       )}

@@ -5,19 +5,27 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.Telephony.Sms
-import android.telephony.SmsManager
 import app.smartsms.core.SecureLog
+import app.smartsms.core.SimChoice
 import app.smartsms.data.SmsRepository
 
 /** Sends SMS with multipart split; status updates land in [SmsStatusReceiver]. */
 class SmsSender(private val context: Context) {
     data class Result(val uri: Uri?, val threadId: Long)
 
-    fun send(address: String, body: String, existing: Uri? = null): Result {
+    /**
+     * [subId]: the SIM chosen on screen. Without one (retry, notification reply, respond-via-message)
+     * a retry reuses the row's SIM and a new message the conversation's last SIM, else the system default.
+     */
+    fun send(address: String, body: String, existing: Uri? = null, subId: Int = SimChoice.NONE): Result {
         val repo = SmsRepository(context)
-        val uri = existing ?: repo.insertOutgoing(address, body)
-        uri?.let { repo.setType(it, Sms.MESSAGE_TYPE_OUTBOX); repo.setStatus(it, Sms.STATUS_PENDING) }
-        val sm = context.getSystemService(SmsManager::class.java)
+        val sim = if (subId != SimChoice.NONE) subId else simFor(repo, address, existing)
+        val uri = existing ?: repo.insertOutgoing(address, body, sim)
+        uri?.let {
+            repo.setType(it, Sms.MESSAGE_TYPE_OUTBOX); repo.setStatus(it, Sms.STATUS_PENDING)
+            if (existing != null && sim != SimChoice.NONE) repo.setSubscription(it, sim)
+        }
+        val sm = Sims(context).smsManager(sim)
         val parts = sm.divideMessage(body)
         val n = parts.size
         val sent = ArrayList<PendingIntent>(n)
@@ -34,6 +42,18 @@ class SmsSender(private val context: Context) {
             uri?.let { repo.setType(it, Sms.MESSAGE_TYPE_FAILED); repo.setStatus(it, Sms.STATUS_FAILED) }
         }
         return Result(uri, uri?.let(repo::threadIdOf) ?: -1)
+    }
+
+    /** No screen here to explain a switch, so an unavailable SIM is not swapped for the other one. */
+    private fun simFor(repo: SmsRepository, address: String, existing: Uri?): Int {
+        val sims = Sims(context)
+        val active = sims.active()
+        val default = sims.defaultSmsId()
+        val lastUsed = if (existing == null && active.size > 1) repo.lastSubscriptionFor(address, active.map { it.subId }) else SimChoice.NONE
+        val choice = SimChoice.choose(active.map { it.toChoice() }, SimChoice.NONE, lastUsed, default).preferred
+        val fallback = if (choice != SimChoice.NONE) choice else default
+        if (existing == null) return fallback
+        return SimChoice.forRetry(active.map { it.subId }, repo.subscriptionOf(existing), fallback)
     }
 
     private fun status(action: String, uri: Uri?, part: Int, total: Int): PendingIntent {

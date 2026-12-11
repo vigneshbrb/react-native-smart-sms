@@ -4,6 +4,7 @@ import android.provider.Telephony.Sms
 import app.smartsms.core.BulkIds
 import app.smartsms.core.Category
 import app.smartsms.core.OtpExtractor
+import app.smartsms.core.SimChoice
 import app.smartsms.data.Contacts
 import app.smartsms.data.Conversations
 import app.smartsms.data.MetadataDb
@@ -90,7 +91,7 @@ class MessagesModule(private val ctx: ReactApplicationContext) : NativeMessagesS
     private fun SmsRepository.Message.toMap(): WritableMap = Arguments.createMap().apply {
         putDouble("id", id.toDouble()); putDouble("threadId", threadId.toDouble()); putString("address", address)
         putString("body", body); putDouble("date", date.toDouble()); putInt("type", type); putBoolean("read", read)
-        putInt("status", status); putBoolean("isMms", isMms)
+        putInt("status", status); putBoolean("isMms", isMms); putInt("subId", subId)
         putString("state", when {
             type == Sms.MESSAGE_TYPE_INBOX -> "received"
             type == Sms.MESSAGE_TYPE_FAILED || status == Sms.STATUS_FAILED -> "failed"
@@ -283,5 +284,35 @@ class MessagesModule(private val ctx: ReactApplicationContext) : NativeMessagesS
             putArray("nameRanges", ranges(m.nameRanges)); putArray("numberRanges", ranges(m.numberRanges))
         })
         out
+    }
+
+    override fun getSims(threadId: Double, address: String, picked: Double, promise: Promise) = async(promise) {
+        val sims = app.smartsms.sms.Sims(ctx)
+        val active = sims.active()
+        // Single-SIM phones skip the history lookup: there is nothing to choose.
+        val lastUsed = when {
+            active.size < 2 -> SimChoice.NONE
+            threadId >= 0 -> repo.lastSubscription(convs.members(threadId.toLong()), active.map { it.subId })
+            else -> repo.lastSubscriptionFor(address, active.map { it.subId })
+        }
+        val choice = SimChoice.choose(active.map { it.toChoice() }, picked.toInt(), lastUsed, sims.defaultSmsId())
+        Arguments.createMap().apply {
+            putArray("sims", Arguments.createArray().apply {
+                active.forEach { s ->
+                    pushMap(Arguments.createMap().apply {
+                        putInt("subId", s.subId); putInt("slot", s.slot); putString("name", s.name); putString("carrier", s.carrier)
+                        putString("number", s.number); putString("color", s.color); putString("status", s.status.name)
+                    })
+                }
+            })
+            putInt("selected", choice.selected); putInt("preferred", choice.preferred)
+        }
+    }
+
+    override fun sendOnSim(address: String, body: String, subId: Double, promise: Promise) = async(promise) {
+        requireRole()
+        val r = SmsSender(ctx).send(address, body, subId = subId.toInt())
+        Events.emit(Events.Event(Events.MESSAGES_CHANGED, r.threadId))
+        r.threadId.toDouble()
     }
 }

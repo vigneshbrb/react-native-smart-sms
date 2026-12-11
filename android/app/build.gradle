@@ -167,6 +167,7 @@ def ALLOWED_PERMISSIONS = [
     "android.permission.RECEIVE_MMS", "android.permission.RECEIVE_WAP_PUSH",
     "android.permission.READ_CONTACTS", "android.permission.POST_NOTIFICATIONS",
     "android.permission.RECEIVE_BOOT_COMPLETED",
+    "android.permission.READ_PHONE_STATE", // dual-SIM send: list SIMs and their service state
     "app.smartsms.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION", // androidx signature-level, app-internal
 ] as Set
 def FORBIDDEN_PERMISSIONS = ["android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE"] as Set

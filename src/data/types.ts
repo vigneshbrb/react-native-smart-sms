@@ -34,7 +34,14 @@ export type Message = {
   id: number; threadId: number; address: string; body: string; date: number; type: number;
   read: boolean; status: number; isMms: boolean; state: MessageState; otp?: OtpSpan; images: string[];
   name?: string;
+  /** SIM (subscription) that sent or received it; -1 when unknown. */
+  subId?: number;
 };
+
+export type SimStatus = 'READY' | 'NO_SERVICE' | 'AIRPLANE_MODE' | 'NO_SMS';
+export type Sim = {subId: number; slot: number; name: string; carrier: string; number: string; color: string; status: SimStatus};
+/** selected differs from preferred when the preferred SIM cannot send. -1 when no SIM is listed. */
+export type SimState = {sims: Sim[]; selected: number; preferred: number};
 
 export type CategoryCount = {category: CategoryFilter; total: number; unread: number};
 export type AppSettings = {keyboardOtp: boolean; otpOnLockScreen: boolean; smartReply: boolean; groupSenders: boolean};
