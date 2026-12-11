@@ -72,6 +72,13 @@ class MetadataDb private constructor(context: Context, passphrase: ByteArray) :
         }, SQLiteDatabase.CONFLICT_REPLACE)
     }
 
+    /** Newest OTP received at or after [since], as (code, sender, messageId, receivedAt). */
+    fun latestOtp(since: Long): app.smartsms.core.OtpCache.Entry? =
+        readableDatabase.rawQuery(
+            "SELECT code, sender, message_id, received_at FROM otp_record WHERE received_at >= ? ORDER BY received_at DESC LIMIT 1",
+            arrayOf(since.toString()),
+        ).use { if (it.moveToFirst()) app.smartsms.core.OtpCache.Entry(it.getString(0), it.getString(1), it.getLong(2), it.getLong(3)) else null }
+
     fun purgeOtps(olderThan: Long): Int =
         writableDatabase.delete("otp_record", "received_at < ?", arrayOf(olderThan.toString()))
 

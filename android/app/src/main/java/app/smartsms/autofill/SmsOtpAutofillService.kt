@@ -25,6 +25,7 @@ import androidx.autofill.inline.UiVersions
 import androidx.autofill.inline.v1.InlineSuggestionUi
 import app.smartsms.R
 import app.smartsms.core.OtpCache
+import app.smartsms.data.MetadataDb
 
 /**
  * Opt-in Autofill provider. Offers only the latest unexpired OTP, only for OTP-like fields.
@@ -33,7 +34,7 @@ import app.smartsms.core.OtpCache
 class SmsOtpAutofillService : AutofillService() {
 
     override fun onFillRequest(request: FillRequest, cancel: CancellationSignal, callback: FillCallback) {
-        val otp = OtpCache.shared.latest()
+        val otp = latestOtp()
         val structure = request.fillContexts.lastOrNull()?.structure
         if (otp == null || structure == null) return callback.onSuccess(null)
         val fields = mutableListOf<AutofillId>()
@@ -62,6 +63,14 @@ class SmsOtpAutofillService : AutofillService() {
         }
         callback.onSuccess(FillResponse.Builder().addDataset(ds).build())
     }
+
+    /**
+     * In-memory cache first; if the process was killed after the SMS arrived (common on OEM
+     * battery savers), fall back to the encrypted DB, which keeps OTPs for the same 10 minutes.
+     */
+    private fun latestOtp(): OtpCache.Entry? = OtpCache.shared.latest() ?: runCatching {
+        MetadataDb.get(this).latestOtp(System.currentTimeMillis() - OtpCache.TTL_MS)?.also(OtpCache.shared::put)
+    }.getOrNull()
 
     override fun onSaveRequest(request: SaveRequest, callback: SaveCallback) = callback.onSuccess()
 
