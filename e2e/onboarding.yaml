@@ -1,0 +1,31 @@
+# Fresh install: SMS role -> notifications -> contacts, each with a rationale first.
+appId: app.smartsms
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Make Smart SMS your SMS app"
+- assertVisible: "No internet access. Nothing leaves your device."
+- tapOn:
+    id: "onboarding-grant"
+# System role dialog
+- tapOn: "Smart SMS"
+- tapOn: "Set as default"
+# Steps already granted with the SMS role are skipped, so the next two only run when shown.
+- runFlow:
+    when:
+      visible: "Allow notifications"
+    commands:
+      - tapOn:
+          id: "onboarding-grant"
+      - tapOn: "Allow"
+- runFlow:
+    when:
+      visible: "Show contact names"
+    commands:
+      - tapOn:
+          id: "onboarding-grant"
+      - tapOn: "Allow"
+- assertVisible: "Messages"
+- assertVisible:
+    id: "chip-ALL"
+- takeScreenshot: onboarding-done

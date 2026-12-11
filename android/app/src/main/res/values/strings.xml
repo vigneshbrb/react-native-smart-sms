@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Smart SMS</string>
+    <string name="channel_otp">One-time passwords</string>
+    <string name="channel_otp_desc">Highlighted alerts for verification codes</string>
+    <string name="channel_messages">Messages</string>
+    <string name="channel_spam">Spam</string>
+    <string name="otp_from">OTP from %1$s</string>
+    <string name="copy">Copy</string>
+    <string name="otp_copied">OTP copied</string>
+    <string name="reply">Reply</string>
+    <string name="mark_read">Mark as read</string>
+    <string name="you">You</string>
+    <string name="spam_label">Spam</string>
+    <string name="autofill_service_label">Smart SMS OTP</string>
+    <string name="autofill_otp_label">OTP %1$s from SMS</string>
+</resources>

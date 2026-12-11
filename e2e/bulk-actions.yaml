@@ -1,0 +1,46 @@
+appId: app.smartsms
+# Needs 3 unread messages from 5550000001..3 (injected by run.sh).
+---
+- launchApp
+# Mark all as read from the menu
+- assertVisible: "5550000001"
+- tapOn:
+    id: "inbox-more"
+- tapOn: "Mark all as read"
+- assertNotVisible: ".*unread.*"
+# Selection mode: long-press, toggle, Back exits
+- longPressOn: "5550000001"
+- assertVisible: "1 selected"
+- tapOn: "5550000002"
+- assertVisible: "2 selected"
+- tapOn: "5550000002"
+- assertVisible: "1 selected"
+- pressKey: back
+- assertNotVisible: "1 selected"
+# Cancel keeps the selection
+- longPressOn: "5550000001"
+- tapOn: "5550000002"
+- tapOn: "Delete"
+- assertVisible: "Delete 2 conversations?"
+- tapOn: "Cancel"
+- assertVisible: "2 selected"
+- assertVisible: "5550000001"
+# Confirm deletes both
+- tapOn: "Delete"
+- tapOn:
+    text: "Delete"
+    index: 1
+- assertNotVisible: "5550000001"
+- assertNotVisible: "5550000002"
+- assertVisible: "5550000003"
+# Select all in a thread deletes every message and returns to the list
+- tapOn: "5550000003"
+- longPressOn: "Bulk test 3"
+- tapOn: "Select all"
+- tapOn: "Delete"
+- assertVisible: "Delete 1 message?"
+- tapOn:
+    text: "Delete"
+    index: 1
+- assertVisible: "Messages"
+- assertNotVisible: "5550000003"

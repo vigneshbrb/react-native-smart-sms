@@ -1,0 +1,23 @@
+appId: app.smartsms
+---
+- launchApp
+- tapOn: "Start chat"
+- tapOn: "To: phone number"
+- inputText: "5551112222"
+- tapOn: "Text message"
+- inputText: "Hello from Smart SMS"
+- tapOn: "Send"
+- assertVisible: "Hello from Smart SMS"
+- assertVisible: "Sent|Delivered|Sending…"
+- longPressOn: "Hello from Smart SMS"
+- assertVisible: "1 selected"
+- tapOn: "Delete"
+- assertVisible: "Delete 1 message?"
+- tapOn:
+    text: "Delete"
+    index: 1
+- assertNotVisible: "Hello from Smart SMS"
+- pressKey: back
+- tapOn: "Search messages"
+- inputText: "dinner"
+- assertVisible: "5551234567"

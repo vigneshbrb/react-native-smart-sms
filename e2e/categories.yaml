@@ -1,0 +1,22 @@
+# Pre-step (run.sh) sends: bank debit, promo, delivery update, personal.
+appId: app.smartsms
+---
+- launchApp
+- assertVisible: {id: "chip-ALL"}
+- assertVisible: "AX-HDFCBK"
+- assertVisible: "JD-MYNTRA-P"
+- tapOn: {id: "chip-PROMOTIONS"}
+- assertVisible: "JD-MYNTRA-P"
+- assertNotVisible: "AX-HDFCBK"
+- tapOn: {id: "chip-TRANSACTIONS"}
+- assertVisible: "AX-HDFCBK"
+- tapOn: {id: "chip-ALL"}
+# Move promo sender to Personal; future messages follow.
+- longPressOn: "JD-MYNTRA-P"
+- tapOn: "Move to category"
+# All five other categories are offered, plus Cancel.
+- assertVisible: {id: "move-SPAM"}
+- assertVisible: "Cancel"
+- tapOn: {id: "move-PERSONAL"}
+- tapOn: {id: "chip-PERSONAL"}
+- assertVisible: "JD-MYNTRA-P"

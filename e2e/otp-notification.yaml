@@ -1,0 +1,9 @@
+# Pre-step (run.sh): adb emu sms send HDFCBK "845210 is your OTP for login. Do not share it."
+appId: app.smartsms
+---
+- openNotifications
+- assertVisible: "845210"
+- assertVisible: "OTP from HDFCBK"
+- tapOn: "Copy"
+- assertNotVisible: "845210"
+- pressKey: back

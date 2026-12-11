@@ -1,0 +1,12 @@
+appId: app.smartsms
+---
+- launchApp:
+    clearState: true
+- tapOn: {id: "onboarding-grant"}
+- tapOn: "Smart SMS"
+- tapOn: "Set as default"
+- tapOn: {id: "onboarding-grant"}
+- tapOn: "Don.t allow"
+- tapOn: {id: "onboarding-skip"}
+- assertVisible: "Notifications are off, so OTP alerts won't show."
+- assertVisible: "Contacts access is off. Showing numbers instead of names."

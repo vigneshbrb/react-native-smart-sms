@@ -1,0 +1,13 @@
+# Pre-step (run.sh): adb emu sms send 5551234567 "Are you coming for dinner tonight?"
+appId: app.smartsms
+---
+- launchApp
+- tapOn: "5551234567"
+- assertVisible: "Yes"
+- assertVisible: "No"
+- tapOn: "Yes"
+- assertVisible:
+    text: "Yes"
+    enabled: true
+- tapOn: "Send"
+- assertVisible: "Sent|Delivered"

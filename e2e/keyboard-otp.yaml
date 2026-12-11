@@ -1,0 +1,13 @@
+# Gboard clipboard suggestion. Pre-step (run.sh): open a login page in Chrome, focus field, then send OTP SMS.
+appId: com.android.chrome
+---
+- tapOn:
+    id: "com.android.chrome:id/url_bar"
+- inputText: "data:text/html,<input autocomplete=one-time-code inputmode=numeric autofocus>"
+- pressKey: enter
+- tapOn:
+    point: "50%,15%"
+- extendedWaitUntil:
+    visible: "731904"
+    timeout: 4000
+- takeScreenshot: gboard-otp-chip

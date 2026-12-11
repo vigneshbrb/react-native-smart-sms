@@ -1,0 +1,12 @@
+appId: app.smartsms
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "onboarding-skip"
+- tapOn:
+    id: "onboarding-skip"
+- tapOn:
+    id: "onboarding-skip"
+- assertVisible: "Smart SMS isn't your SMS app. Sending, deleting and marking as read are off."
+- assertVisible: "Set default"

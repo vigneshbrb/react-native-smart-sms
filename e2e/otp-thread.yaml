@@ -1,0 +1,9 @@
+appId: app.smartsms
+---
+- launchApp
+- tapOn: {id: "chip-OTP"}
+- tapOn: "HDFCBK"
+- assertVisible: "Copy 845210"
+- assertVisible: "Copy code"
+- tapOn: "Copy code"
+- assertVisible: "OTP copied"
