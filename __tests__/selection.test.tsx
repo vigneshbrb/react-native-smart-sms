@@ -45,7 +45,7 @@ function render(el: React.ReactElement) {
 
 const thread: Thread = {
   threadId: 1, address: '+919876543210', name: 'Asha', photoUri: null, snippet: 'Hi',
-  date: Date.now(), unread: 0, category: 'PERSONAL', lastType: 1,
+  date: Date.now(), unread: 0, category: 'PERSONAL', lastType: 1, threadIds: [1], senders: ['+919876543210'],
 };
 
 describe('selection UI', () => {

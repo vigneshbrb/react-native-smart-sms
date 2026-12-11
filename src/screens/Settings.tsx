@@ -67,6 +67,7 @@ export function SettingsScreen({navigation}: {navigation: {goBack: () => void}})
       <Divider />
       <List.Section title="Conversations">
         {row('smartReply', 'Smart reply', 'Suggests short replies, generated on this phone.')}
+        {row('groupSenders', 'Group business senders', 'Shows one conversation per company, e.g. JD-HDFCBK-S and AX-HDFCBK together as HDFC Bank.')}
       </List.Section>
       <Divider />
       <List.Section title="Categories">

@@ -5,6 +5,7 @@ import app.smartsms.core.BulkIds
 import app.smartsms.core.Category
 import app.smartsms.core.OtpExtractor
 import app.smartsms.data.Contacts
+import app.smartsms.data.Conversations
 import app.smartsms.data.MetadataDb
 import app.smartsms.data.Settings
 import app.smartsms.data.SmsRepository
@@ -29,6 +30,7 @@ class MessagesModule(private val ctx: ReactApplicationContext) : NativeMessagesS
     private val repo by lazy { SmsRepository(ctx) }
     private val db by lazy { MetadataDb.get(ctx) }
     private val contacts by lazy { Contacts(ctx) }
+    private val convs by lazy { Conversations(repo, db) }
 
     private val listener: (Events.Event) -> Unit = { e ->
         when (e.type) {
@@ -49,27 +51,39 @@ class MessagesModule(private val ctx: ReactApplicationContext) : NativeMessagesS
 
     private fun requireRole() { if (!RoleState.isDefaultSms(ctx)) throw IllegalStateException("not_default_sms_app") }
 
-    override fun getThreads(offset: Double, limit: Double, category: String, promise: Promise) = async(promise) {
-        val cats = db.threadCategories()
+    /** Conversations in a tab ("ALL" or a category); business senders of one company are one conversation. */
+    private fun conversationsIn(category: String): List<Conversations.Conversation> {
         val wanted = Category.parse(category)
+        return convs.all().filter { wanted == null || it.category == wanted }
+    }
+
+    override fun getThreads(offset: Double, limit: Double, category: String, promise: Promise) = async(promise) {
         val out = Arguments.createArray()
         // Filter before paging so each category tab pages correctly.
-        val all = repo.threads(0, Int.MAX_VALUE).filter { wanted == null || cats[it.threadId] == wanted }
-        for (t in all.drop(offset.toInt()).take(limit.toInt())) {
-            val c = contacts.lookup(t.address)
-            out.pushMap(Arguments.createMap().apply {
-                putDouble("threadId", t.threadId.toDouble()); putString("address", t.address)
-                putString("name", c?.name ?: t.address); putString("photoUri", c?.photoUri)
-                putString("snippet", t.snippet); putDouble("date", t.date.toDouble()); putInt("unread", t.unread)
-                putString("category", cats[t.threadId]?.name); putInt("lastType", t.lastType)
-            })
-        }
+        for (cv in conversationsIn(category).drop(offset.toInt()).take(limit.toInt())) out.pushMap(cv.toMap())
         out
+    }
+
+    private fun Conversations.Conversation.toMap(): WritableMap {
+        val t = latest
+        val c = contacts.lookup(t.address)
+        return Arguments.createMap().apply {
+            putDouble("threadId", t.threadId.toDouble()); putString("address", t.address)
+            putString("name", c?.name ?: businessName ?: t.address); putString("photoUri", c?.photoUri)
+            putString("snippet", t.snippet); putDouble("date", t.date.toDouble()); putInt("unread", unread)
+            putString("category", category?.name); putInt("lastType", t.lastType)
+            putArray("threadIds", Arguments.createArray().apply { threadIds.forEach { pushDouble(it.toDouble()) } })
+            putArray("senders", Arguments.createArray().apply { senders.forEach(::pushString) })
+        }
+    }
+
+    override fun getConversation(threadId: Double, promise: Promise) = async(promise) {
+        convs.find(threadId.toLong())?.toMap()
     }
 
     override fun getMessages(threadId: Double, offset: Double, limit: Double, promise: Promise) = async(promise) {
         val out = Arguments.createArray()
-        for (m in repo.messages(threadId.toLong(), offset.toInt(), limit.toInt())) out.pushMap(m.toMap())
+        for (m in repo.messages(convs.members(threadId.toLong()), offset.toInt(), limit.toInt())) out.pushMap(m.toMap())
         out
     }
 
@@ -93,12 +107,11 @@ class MessagesModule(private val ctx: ReactApplicationContext) : NativeMessagesS
     }
 
     override fun categoryCounts(promise: Promise) = async(promise) {
-        val cats = db.threadCategories()
-        val threads = repo.threads(0, Int.MAX_VALUE)
+        val threads = convs.all()
         val out = Arguments.createArray()
         out.pushMap(count("ALL", threads.size, threads.sumOf { it.unread }))
         for (c in Category.entries) {
-            val ts = threads.filter { cats[it.threadId] == c }
+            val ts = threads.filter { it.category == c }
             out.pushMap(count(c.name, ts.size, ts.sumOf { it.unread }))
         }
         out
@@ -115,19 +128,16 @@ class MessagesModule(private val ctx: ReactApplicationContext) : NativeMessagesS
     }
 
     /** Thread ids in a tab ("ALL" or a category), same filter as [getThreads]. */
-    private fun threadIdsIn(category: String): List<Long> {
-        val wanted = Category.parse(category)
-        val cats = if (wanted == null) emptyMap() else db.threadCategories()
-        return repo.threads(0, Int.MAX_VALUE).filter { wanted == null || cats[it.threadId] == wanted }.map { it.threadId }
-    }
+    private fun threadIdsIn(category: String): List<Long> = conversationsIn(category).map { it.threadId }
 
     private fun ReadableArray.longs(): List<Long> = (0 until size()).map { getDouble(it).toLong() }
     private fun ReadableArray.strings(): List<String> = (0 until size()).mapNotNull { getString(it) }
 
     override fun markThreadRead(threadId: Double, promise: Promise) = async(promise) {
         requireRole()
-        repo.markThreadRead(threadId.toLong())
-        cancelFor(listOf(threadId.toLong()))
+        val ids = convs.members(threadId.toLong())
+        repo.markThreadsRead(ids)
+        cancelFor(ids)
         changed(threadId.toLong())
         null
     }
@@ -137,7 +147,7 @@ class MessagesModule(private val ctx: ReactApplicationContext) : NativeMessagesS
     }
 
     override fun deleteThread(threadId: Double, promise: Promise) = async(promise) {
-        requireRole(); repo.deleteThread(threadId.toLong()); cancelFor(listOf(threadId.toLong())); changed(); null
+        requireRole(); val ids = convs.members(threadId.toLong()); repo.deleteThreads(ids); cancelFor(ids); changed(); null
     }
 
     override fun getThreadIds(category: String, promise: Promise) = async(promise) {
@@ -145,12 +155,12 @@ class MessagesModule(private val ctx: ReactApplicationContext) : NativeMessagesS
     }
 
     override fun getMessageKeys(threadId: Double, promise: Promise) = async(promise) {
-        Arguments.createArray().apply { repo.messageKeys(threadId.toLong()).forEach(::pushString) }
+        Arguments.createArray().apply { repo.messageKeys(convs.members(threadId.toLong())).forEach(::pushString) }
     }
 
     override fun markThreadsRead(threadIds: ReadableArray, promise: Promise) = async(promise) {
         requireRole()
-        val ids = threadIds.longs()
+        val ids = convs.members(threadIds.longs())
         repo.markThreadsRead(ids); cancelFor(ids); changed()
         null
     }
@@ -158,15 +168,17 @@ class MessagesModule(private val ctx: ReactApplicationContext) : NativeMessagesS
     override fun markAllRead(category: String, promise: Promise) = async(promise) {
         requireRole()
         val ids = threadIdsIn(category)
-        if (Category.parse(category) == null) repo.markAllRead() else repo.markThreadsRead(ids)
-        cancelFor(ids); changed()
+        val members = convs.members(ids)
+        if (Category.parse(category) == null) repo.markAllRead() else repo.markThreadsRead(members)
+        cancelFor(members); changed()
         ids.size.toDouble()
     }
 
     override fun deleteThreads(threadIds: ReadableArray, promise: Promise) = async(promise) {
         requireRole()
         val ids = threadIds.longs().distinct()
-        repo.deleteThreads(ids); cancelFor(ids); changed()
+        val members = convs.members(ids)
+        repo.deleteThreads(members); cancelFor(members); changed()
         ids.size.toDouble()
     }
 
@@ -196,14 +208,16 @@ class MessagesModule(private val ctx: ReactApplicationContext) : NativeMessagesS
     override fun search(query: String, limit: Double, promise: Promise) = async(promise) {
         val out = Arguments.createArray()
         for (m in repo.search(query, limit.toInt())) out.pushMap(m.toMap().apply {
-            putString("name", contacts.lookup(m.address)?.name ?: m.address)
+            putString("name", contacts.lookup(m.address)?.name ?: displayName(m.address))
         })
         out
     }
 
     override fun setCategory(threadId: Double, address: String, category: String, promise: Promise) = async(promise) {
         val c = Category.parse(category) ?: throw IllegalArgumentException("unknown category")
-        Categorizer(ctx).moveSender(threadId.toLong(), address, c)
+        val categorizer = Categorizer(ctx)
+        // The override is keyed by company, so it covers every sender in the group; each member thread moves now.
+        for (id in convs.members(threadId.toLong())) categorizer.moveSender(id, address, c)
         Events.emit(Events.Event(Events.MESSAGES_CHANGED, threadId.toLong()))
         null
     }
@@ -215,7 +229,7 @@ class MessagesModule(private val ctx: ReactApplicationContext) : NativeMessagesS
     override fun smartReplies(threadId: Double, promise: Promise) = async(promise) {
         val out = Arguments.createArray()
         if (!Settings(db).smartReply) return@async out
-        val last = repo.messages(threadId.toLong(), 0, 1).firstOrNull()
+        val last = repo.messages(convs.members(threadId.toLong()), 0, 1).firstOrNull()
         if (last != null && last.type == Sms.MESSAGE_TYPE_INBOX && OtpExtractor.extract(last.body) == null) {
             SmartReplyEngine(ctx).suggest(last.address, db.threadCategory(threadId.toLong()), last.body).forEach(out::pushString)
         }
@@ -228,12 +242,17 @@ class MessagesModule(private val ctx: ReactApplicationContext) : NativeMessagesS
 
     override fun setSetting(key: String, value: Boolean, promise: Promise) = async(promise) {
         require(key in Settings.KEYS) { "unknown setting" }
-        Settings(db).set(key, value); null
+        Settings(db).set(key, value)
+        if (key == Settings.GROUP_SENDERS) changed() // the inbox regroups
+        null
     }
 
     override fun cancelNotifications(threadId: Double) {
-        MessageNotifier.cancel(ctx, threadId.toLong()); OtpNotifier.cancel(ctx, threadId.toLong())
+        io.execute { runCatching { cancelFor(convs.members(threadId.toLong())) } }
     }
+
+    private fun displayName(address: String): String =
+        (if (Settings(db).groupSenders) app.smartsms.core.SenderKey.displayName(address) else null) ?: address
 
     override fun lookupContact(address: String, promise: Promise) = async(promise) {
         val c = contacts.lookup(address)

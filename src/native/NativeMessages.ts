@@ -37,6 +37,8 @@ export interface Spec extends TurboModule {
   setSetting(key: string, value: boolean): Promise<void>;
   cancelNotifications(threadId: number): void;
   lookupContact(address: string): Promise<Object>;
+  /** The conversation (Thread) containing this thread id: a company's sender threads are one. Null if gone. */
+  getConversation(threadId: number): Promise<Object | null>;
 
   readonly onMessagesChanged: CodegenTypes.EventEmitter<MessagesChangedEvent>;
   readonly onClassifyProgress: CodegenTypes.EventEmitter<ClassifyProgressEvent>;

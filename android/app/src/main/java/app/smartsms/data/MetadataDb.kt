@@ -60,9 +60,12 @@ class MetadataDb private constructor(context: Context, passphrase: ByteArray) :
         }, SQLiteDatabase.CONFLICT_REPLACE)
     }
 
+    /** Company-wide override first, then one stored under the exact address before sender grouping existed. */
     fun senderOverride(sender: String): Category? =
-        readableDatabase.rawQuery("SELECT category FROM sender_override WHERE sender=?", arrayOf(normalizeSender(sender))).use {
-            if (it.moveToFirst()) Category.parse(it.getString(0)) else null
+        listOf(normalizeSender(sender), legacySenderKey(sender)).distinct().firstNotNullOfOrNull { key ->
+            readableDatabase.rawQuery("SELECT category FROM sender_override WHERE sender=?", arrayOf(key)).use {
+                if (it.moveToFirst()) Category.parse(it.getString(0)) else null
+            }
         }
 
     // --- OTP records (10 min retention) ---
@@ -106,7 +109,10 @@ class MetadataDb private constructor(context: Context, passphrase: ByteArray) :
             }
         }
 
-        fun normalizeSender(s: String): String {
+        /** Phones: last 10 digits. Business senders: the company key, so every operator prefix/DLT suffix shares it. */
+        fun normalizeSender(s: String): String = app.smartsms.core.SenderKey.overrideKey(s)
+
+        private fun legacySenderKey(s: String): String {
             val t = s.trim()
             val digits = t.filter { it.isDigit() }
             return if (digits.length >= 10 && t.all { it.isDigit() || it in "+ -()" }) digits.takeLast(10) else t.uppercase()

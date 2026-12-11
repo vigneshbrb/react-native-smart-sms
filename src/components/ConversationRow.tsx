@@ -15,7 +15,9 @@ export const ConversationRow = React.memo(function Row({thread, onPress, onLongP
   const {scheme} = useScheme();
   const unread = thread.unread > 0;
   const spam = thread.category === 'SPAM';
-  const a11y = `${thread.name}. ${spam ? 'Spam. ' : ''}${thread.snippet}. ${shortTime(thread.date)}. ${
+  const senderCount = thread.senders?.length ?? 1;
+  const group = senderCount > 1 ? `, ${senderCount} senders` : '';
+  const a11y = `${thread.name}${group}. ${spam ? 'Spam. ' : ''}${thread.snippet}. ${shortTime(thread.date)}. ${
     unread ? `${thread.unread} unread` : 'Read'
   }${thread.category && !spam ? `. ${CATEGORY_LABEL[thread.category]}` : ''}`;
   const tag = thread.category && (showCategory || spam) ? thread.category : null;
@@ -44,6 +46,13 @@ export const ConversationRow = React.memo(function Row({thread, onPress, onLongP
             style={[TYPE.titleMedium, styles.flex, {color: scheme.onSurface, fontWeight: unread ? '700' : '500'}]}>
             {thread.name}
           </Text>
+          {senderCount > 1 && (
+            // Several sender IDs (e.g. JD-HDFCBK-S, AX-HDFCBK) merged into this conversation; announced in the row label.
+            <Text maxFontSizeMultiplier={MAX_FONT_MULTIPLIER} importantForAccessibility="no" testID="sender-count"
+              style={[TYPE.labelSmall, {color: scheme.onSurfaceVariant}]}>
+              {senderCount} senders
+            </Text>
+          )}
           <Text
             maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}
             style={[TYPE.labelMedium, {color: unread ? scheme.primary : scheme.onSurfaceVariant}]}>

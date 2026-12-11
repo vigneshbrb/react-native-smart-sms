@@ -11,11 +11,13 @@ type Props = {
   message: Message; query?: string; onLongPress: () => void; onRetry: () => void;
   /** Selection mode: taps toggle selection instead of copying or selecting text. */
   selecting?: boolean; selected?: boolean; onPress?: () => void;
+  /** In a conversation that merges several sender IDs, name the one this message came from. */
+  showSender?: boolean;
 };
 
 const STATE_LABEL = {received: '', sending: 'Sending…', sent: 'Sent', delivered: 'Delivered', failed: 'Not sent'};
 
-export const MessageBubble = React.memo(function Bubble({message: m, query, onLongPress, onRetry, selecting = false, selected = false, onPress}: Props) {
+export const MessageBubble = React.memo(function Bubble({message: m, query, onLongPress, onRetry, selecting = false, selected = false, onPress, showSender = false}: Props) {
   const {scheme, tones} = useScheme();
   const otpTone = tones.OTP; // OTP code and its Copy button use the OTP category color everywhere
   const mine = m.type !== 1;
@@ -57,7 +59,7 @@ export const MessageBubble = React.memo(function Bubble({message: m, query, onLo
         onPress={selecting ? onPress : undefined}
         onLongPress={onLongPress}
         accessibilityState={selecting ? {selected} : undefined}
-        accessibilityLabel={`${mine ? 'You' : 'Received'}: ${m.body}. ${shortTime(m.date)}. ${STATE_LABEL[m.state]}`}
+        accessibilityLabel={`${mine ? 'You' : showSender ? `From ${m.address}` : 'Received'}: ${m.body}. ${shortTime(m.date)}. ${STATE_LABEL[m.state]}`}
         style={[styles.bubble, {backgroundColor: bg}, mine ? styles.mine : styles.theirs]}>
         {m.images.map(uri => (
           <Image key={uri} source={{uri}} style={styles.image} resizeMode="cover" accessibilityLabel="MMS image" />
@@ -81,7 +83,7 @@ export const MessageBubble = React.memo(function Bubble({message: m, query, onLo
       </Pressable>
       <View style={[styles.meta, mine && styles.metaRight]}>
         <Text style={[TYPE.labelSmall, {color: m.state === 'failed' ? scheme.error : scheme.onSurfaceVariant}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>
-          {shortTime(m.date)}{STATE_LABEL[m.state] ? ` · ${STATE_LABEL[m.state]}` : ''}
+          {showSender && !mine ? `${m.address} · ` : ''}{shortTime(m.date)}{STATE_LABEL[m.state] ? ` · ${STATE_LABEL[m.state]}` : ''}
         </Text>
         {m.state === 'delivered' && <Icon name="doneAll" size={14} color={scheme.primary} />}
         {m.state === 'failed' && (

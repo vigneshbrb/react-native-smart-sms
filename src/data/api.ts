@@ -27,6 +27,7 @@ export const api = {
   settings: () => NativeMessages.getSettings() as Promise<AppSettings>,
   setSetting: (k: keyof AppSettings, v: boolean) => NativeMessages.setSetting(k, v),
   cancelNotifications: (threadId: number) => NativeMessages.cancelNotifications(threadId),
+  conversation: (threadId: number) => NativeMessages.getConversation(threadId) as Promise<Thread | null>,
   contact: (address: string) => NativeMessages.lookupContact(address) as Promise<{name: string; photoUri: string | null}>,
 };
 
