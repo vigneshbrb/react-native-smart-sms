@@ -112,9 +112,6 @@ export const MessageBubble = React.memo(function Bubble({message: m, query, onLo
         )}
       </Pressable>
       <View style={[styles.meta, mine && styles.metaRight]}>
-        <Text style={[TYPE.labelSmall, {color: m.state === 'failed' ? scheme.error : scheme.onSurfaceVariant}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>
-          {showSender && !mine ? `${m.address} · ` : ''}{shortTime(m.date)}{STATE_LABEL[m.state] ? ` · ${STATE_LABEL[m.state]}` : ''}
-        </Text>
         {sim && (
           <View style={[styles.sim, {borderColor: scheme.outline}]} testID={`sim-badge-${m.id}`}
             importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
@@ -122,6 +119,9 @@ export const MessageBubble = React.memo(function Bubble({message: m, query, onLo
             <Text style={[TYPE.labelSmall, {color: scheme.onSurfaceVariant}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>{simSlot(sim)}</Text>
           </View>
         )}
+        <Text style={[TYPE.labelSmall, {color: m.state === 'failed' ? scheme.error : scheme.onSurfaceVariant}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>
+          {showSender && !mine ? `${m.address} · ` : ''}{shortTime(m.date)}{STATE_LABEL[m.state] ? ` · ${STATE_LABEL[m.state]}` : ''}
+        </Text>
         {m.state === 'delivered' && <Icon name="doneAll" size={14} color={scheme.primary} />}
         {m.state === 'failed' && (
           <Pressable onPress={onRetry} accessibilityRole="button" accessibilityLabel={sim ? `Retry sending with ${simLabel(sim)}` : 'Retry sending'} style={styles.retry}>
