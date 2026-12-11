@@ -1,5 +1,5 @@
-import React, {useCallback, useEffect, useState} from 'react';
-import {Alert, AppState, PermissionsAndroid, StyleSheet, Text, ToastAndroid, View} from 'react-native';
+import React, {useCallback, useEffect, useMemo, useState} from 'react';
+import {Alert, AppState, PermissionsAndroid, ScrollView, StyleSheet, Text, ToastAndroid, View} from 'react-native';
 import {FlashList} from '@shopify/flash-list';
 import {Appbar, Button, Dialog, FAB, List, Menu, Portal, ProgressBar} from 'react-native-paper';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -7,7 +7,7 @@ import NativeSmsRole from '../native/NativeSmsRole';
 import {api, useClassifyProgress, useLive} from '../data/api';
 import {CATEGORY_FILTERS, CATEGORY_HINT, CATEGORY_LABEL, type Category, type CategoryCount, type CategoryFilter, type Thread} from '../data/types';
 import {useScheme} from '../theme/ThemeProvider';
-import {CATEGORY_ICON, MAX_FONT_MULTIPLIER, SPACE, TYPE} from '../theme/tokens';
+import {CATEGORY_ICON, SPACE, TYPE} from '../theme/tokens';
 import {ConversationRow} from '../components/ConversationRow';
 import {CategoryChips} from '../components/CategoryChips';
 import {LimitedBanner} from '../components/Banner';
@@ -15,7 +15,12 @@ import {Icon, ic} from '../components/Icon';
 import {BarAction} from '../components/BarAction';
 import {EmptyState} from '../components/EmptyState';
 import {SelectionBar} from '../components/SelectionBar';
-import {deleteTitle, plural, useSelection} from '../util/selection';
+import {deleteTitle, plural, useDeferredDelete, useSelection} from '../util/selection';
+import {UndoSnackbar} from '../components/UndoSnackbar';
+import {haptic} from '../util/haptics';
+import {callNumber, canCall} from '../util/call';
+import {NO_FONT_CAP} from '../theme/scale';
+import {activeSwipes, useGestures} from '../util/gestures';
 
 type Nav = {navigate: (screen: string, params?: object) => void};
 const PAGE = 50;
@@ -34,6 +39,8 @@ export function Inbox({navigation}: {navigation: Nav}) {
   const [perm, setPerm] = useState({role: true, notif: true, contacts: true});
   const [menuOpen, setMenuOpen] = useState(false);
   const sel = useSelection<number>();
+  const {left: swipeLeft, right: swipeRight} = activeSwipes(useGestures());
+  const rowData = useMemo(() => [sel.selected, swipeLeft, swipeRight], [sel.selected, swipeLeft, swipeRight]);
   const progress = useClassifyProgress();
 
   const checkPerms = useCallback(async () => {
@@ -55,6 +62,24 @@ export function Inbox({navigation}: {navigation: Nav}) {
   }, [perm.role]);
 
   const threads = useLive(() => api.threads(0, limit, filter), [] as Thread[]);
+  const undoable = useDeferredDelete<number>();
+  const shown = useMemo(
+    () => (undoable.pending.size ? threads.data.filter(t => !undoable.pending.has(t.threadId)) : threads.data),
+    [threads.data, undoable.pending],
+  );
+
+  // Delete from a row: hidden at once, deleted from the phone when the Undo window closes (Gmail-style, no dialog).
+  const swipeDelete = useCallback((t: Thread) => {
+    undoable.schedule([t.threadId], `Conversation with ${t.name} deleted`, ids =>
+      api.deleteThreads(ids).catch(() => ToastAndroid.show('Could not delete', ToastAndroid.SHORT)));
+  }, [undoable]);
+
+  // Mark read / unread from a row.
+  const toggleRead = useCallback((t: Thread) => {
+    const done = t.unread > 0 ? api.markThreadsRead([t.threadId]) : api.markThreadUnread(t.threadId);
+    done.then(() => ToastAndroid.show(t.unread > 0 ? 'Marked as read' : 'Marked as unread', ToastAndroid.SHORT))
+      .catch(() => ToastAndroid.show('Could not change read state', ToastAndroid.SHORT));
+  }, []);
   const counts = useLive(() => api.counts(), [] as CategoryCount[]);
   useEffect(() => threads.refresh(), [filter, limit]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -114,7 +139,8 @@ export function Inbox({navigation}: {navigation: Nav}) {
           ...(single ? [{icon: 'label' as const, label: 'Move to category', onPress: () => moveTo(single)}] : []),
           {icon: 'doneAll', label: 'Mark as read', onPress: markSelectedRead, disabled: !perm.role},
           {icon: 'delete', label: 'Delete', onPress: deleteSelected, disabled: !perm.role},
-        ]} />
+        ]} overflow={single && canCall(single.address, single.senders)
+          ? [{icon: 'phone', label: `Call ${single.name}`, onPress: () => { sel.clear(); callNumber(single.address); }}] : []} />
       ) : (
         <Appbar.Header mode="small" statusBarHeight={insets.top} style={{backgroundColor: scheme.surface}}>
           <Appbar.Content title="Messages" titleStyle={TYPE.titleLarge} />
@@ -122,7 +148,7 @@ export function Inbox({navigation}: {navigation: Nav}) {
           <BarAction icon="settings" label="Settings" onPress={() => navigation.navigate('Settings')} />
           <Menu visible={menuOpen} onDismiss={() => setMenuOpen(false)}
             anchor={<BarAction icon="more" label="More options" onPress={() => setMenuOpen(true)} testID="inbox-more" />}>
-            <Menu.Item title="Mark all as read" disabled={!perm.role || tabUnread === 0} onPress={markAllRead} />
+            <Menu.Item title="Mark all as read" titleMaxFontSizeMultiplier={NO_FONT_CAP} disabled={!perm.role || tabUnread === 0} onPress={markAllRead} />
           </Menu>
         </Appbar.Header>
       )}
@@ -147,12 +173,12 @@ export function Inbox({navigation}: {navigation: Nav}) {
       {progress && (
         <View style={styles.progress} accessibilityLabel={`Sorting messages ${progress.done} of ${progress.total}`}>
           <ProgressBar progress={progress.total ? progress.done / progress.total : 0} color={scheme.primary} />
-          <Text style={[TYPE.labelSmall, {color: scheme.onSurfaceVariant}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>Sorting messages… {progress.done}/{progress.total}</Text>
+          <Text style={[TYPE.labelSmall, {color: scheme.onSurfaceVariant}]}>Sorting messages… {progress.done}/{progress.total}</Text>
         </View>
       )}
 
       <FlashList
-        data={threads.data}
+        data={shown}
         keyExtractor={t => String(t.threadId)}
         onEndReached={() => threads.data.length >= limit && setLimit(limit + PAGE)}
         contentContainerStyle={{paddingBottom: insets.bottom + 96}}
@@ -163,13 +189,17 @@ export function Inbox({navigation}: {navigation: Nav}) {
               action={filter === 'ALL' && perm.role ? 'Start chat' : undefined} onAction={() => navigation.navigate('Compose')} />
           )
         }
-        extraData={sel.selected}
+        extraData={rowData}
         renderItem={({item}) => (
           <ConversationRow thread={item} showCategory={filter === 'ALL'} selecting={sel.active} selected={sel.selected.has(item.threadId)}
             onPress={() => sel.active
               ? sel.toggle(item.threadId)
               : navigation.navigate('Thread', {threadId: item.threadId, address: item.address, name: item.name, category: item.category})}
-            onLongPress={() => sel.toggle(item.threadId)} />
+            onLongPress={() => { if (!sel.active) haptic('longPress'); sel.toggle(item.threadId); }}
+            onDelete={perm.role ? () => swipeDelete(item) : undefined}
+            onToggleRead={perm.role ? () => toggleRead(item) : undefined}
+            onMove={() => moveTo(item)} swipeLeft={swipeLeft} swipeRight={swipeRight}
+            onCall={canCall(item.address, item.senders) ? () => callNumber(item.address) : undefined} />
         )}
       />
 
@@ -178,8 +208,11 @@ export function Inbox({navigation}: {navigation: Nav}) {
         color={scheme.onPrimaryContainer} disabled={!perm.role} visible={!sel.active}
         onPress={() => navigation.navigate('Compose')} accessibilityLabel="Start a new conversation" />
 
+      <UndoSnackbar visible={undoable.visible} label={undoable.label} onUndo={undoable.undo} onDismiss={undoable.flush}
+        bottom={insets.bottom + 72} />
+
       <Portal>
-        <Dialog visible={!!moving} onDismiss={() => setMoving(undefined)} testID="move-dialog">
+        <Dialog visible={!!moving} onDismiss={() => setMoving(undefined)} style={styles.dialog} testID="move-dialog">
           <Dialog.Title>Move to category</Dialog.Title>
           <Dialog.Content>
             <Text style={[TYPE.bodyMedium, {color: scheme.onSurfaceVariant}]}>
@@ -187,8 +220,9 @@ export function Inbox({navigation}: {navigation: Nav}) {
             </Text>
           </Dialog.Content>
           <Dialog.ScrollArea style={styles.moveList}>
+            <ScrollView>
             {CATEGORY_FILTERS.filter((c): c is Category => c !== 'ALL' && c !== moving?.category).map(c => (
-              <List.Item key={c} title={CATEGORY_LABEL[c]} onPress={() => confirmMove(c)} titleMaxFontSizeMultiplier={MAX_FONT_MULTIPLIER}
+              <List.Item key={c} title={CATEGORY_LABEL[c]} onPress={() => confirmMove(c)}
                 left={() => (
                   <View style={[styles.moveIcon, {backgroundColor: tones[c].container}]}>
                     <Icon name={CATEGORY_ICON[c]} size={20} color={tones[c].onContainer} />
@@ -196,6 +230,7 @@ export function Inbox({navigation}: {navigation: Nav}) {
                 )}
                 accessibilityRole="button" accessibilityLabel={`Move to ${CATEGORY_LABEL[c]}`} testID={`move-${c}`} style={styles.moveItem} />
             ))}
+            </ScrollView>
           </Dialog.ScrollArea>
           <Dialog.Actions>
             <Button onPress={() => setMoving(undefined)} contentStyle={styles.dialogBtn}>Cancel</Button>
@@ -210,6 +245,7 @@ const styles = StyleSheet.create({
   flex: {flex: 1},
   fab: {position: 'absolute', right: SPACE.lg},
   progress: {paddingHorizontal: SPACE.lg, gap: SPACE.xs, paddingBottom: SPACE.xs},
+  dialog: {maxHeight: '85%'},
   moveList: {paddingHorizontal: 0},
   dialogBtn: {minHeight: 48},
   moveItem: {paddingHorizontal: SPACE.xl, minHeight: 56},

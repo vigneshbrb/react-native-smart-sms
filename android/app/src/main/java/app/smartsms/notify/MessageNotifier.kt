@@ -10,6 +10,7 @@ import androidx.core.app.RemoteInput
 import androidx.core.graphics.drawable.IconCompat
 import app.smartsms.R
 import app.smartsms.core.Category
+import app.smartsms.core.SenderKey
 
 /** Per-conversation MessagingStyle notification with inline reply and smart-reply choices. */
 object MessageNotifier {
@@ -18,26 +19,32 @@ object MessageNotifier {
     fun show(
         context: Context, threadId: Long, address: String, name: String, photoUri: String?,
         body: String, time: Long, category: Category, suggestions: List<String>,
+        /** Do Not Disturb "only chosen contacts": arrive silently and minimised. */
+        held: Boolean = false,
     ) {
         val nm = NotificationManagerCompat.from(context)
         if (!nm.areNotificationsEnabled()) return
         val spam = category == Category.SPAM
+        val quiet = spam || held
         val sender = Person.Builder().setName(name).setKey(address).apply {
+            // Lets the system's Do Not Disturb rules (messages from contacts / starred) recognise the sender.
+            if (SenderKey.isNumeric(address)) setUri("tel:" + Uri.encode(address))
             photoUri?.let { icon(context, it)?.let(::setIcon) }
         }.build()
         val me = Person.Builder().setName(context.getString(R.string.you)).build()
         val style = NotificationCompat.MessagingStyle(me)
             .addMessage(if (spam) context.getString(R.string.spam_label) + " · " + body else body, time, sender)
-        val b = NotificationCompat.Builder(context, if (spam) Channels.SPAM else Channels.MESSAGES)
+        val b = NotificationCompat.Builder(context, if (spam) Channels.SPAM else if (held) Channels.HELD else Channels.MESSAGES)
             .setSmallIcon(R.drawable.ic_stat_sms)
             .setStyle(style)
             .setCategory(NotificationCompat.CATEGORY_MESSAGE)
-            .setPriority(if (spam) NotificationCompat.PRIORITY_MIN else NotificationCompat.PRIORITY_HIGH)
-            .setSilent(spam)
+            .setPriority(if (quiet) NotificationCompat.PRIORITY_MIN else NotificationCompat.PRIORITY_HIGH)
+            .setSilent(quiet)
             .setAutoCancel(true)
             .setGroup("thread_$threadId")
             .setContentIntent(Intents.openThread(context, threadId, address))
             .setAllowSystemGeneratedContextualActions(false)
+        if (!quiet) b.addPerson(sender)
 
         b.addAction(NotificationCompat.Action.Builder(R.drawable.ic_done, context.getString(R.string.mark_read),
             Intents.broadcast(context, Intents.ACTION_MARK_READ, id(threadId) + 7) { putExtra(Intents.EXTRA_THREAD, threadId) }).build())

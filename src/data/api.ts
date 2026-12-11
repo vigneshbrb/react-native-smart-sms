@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import NativeMessages from '../native/NativeMessages';
-import type {AppSettings, CategoryCount, CategoryFilter, Message, Thread} from './types';
+import type {AppSettings, CategoryCount, CategoryFilter, ContactSuggestion, DndSettings, GestureSettings, Message, SimState, Thread} from './types';
 
 export const api = {
   threads: (offset: number, limit: number, category: CategoryFilter) =>
@@ -14,10 +14,13 @@ export const api = {
   threadIds: (category: CategoryFilter) => NativeMessages.getThreadIds(category),
   messageKeys: (threadId: number) => NativeMessages.getMessageKeys(threadId),
   markThreadsRead: (ids: number[]) => NativeMessages.markThreadsRead(ids),
+  markThreadUnread: (threadId: number) => NativeMessages.markThreadUnread(threadId),
   markAllRead: (category: CategoryFilter) => NativeMessages.markAllRead(category),
   deleteThreads: (ids: number[]) => NativeMessages.deleteThreads(ids),
   deleteMessages: (keys: string[]) => NativeMessages.deleteMessages(keys),
-  send: (address: string, body: string) => NativeMessages.send(address, body),
+  send: (address: string, body: string, subId?: number) =>
+    subId == null ? NativeMessages.send(address, body) : NativeMessages.sendOnSim(address, body, subId),
+  sims: (threadId: number, address: string, picked: number) => NativeMessages.getSims(threadId, address, picked) as Promise<SimState>,
   retry: (id: number) => NativeMessages.retry(id),
   search: (q: string) => NativeMessages.search(q, 200) as Promise<Message[]>,
   setCategory: (threadId: number, address: string, c: string) => NativeMessages.setCategory(threadId, address, c),
@@ -26,8 +29,19 @@ export const api = {
   smartReplies: (threadId: number) => NativeMessages.smartReplies(threadId),
   settings: () => NativeMessages.getSettings() as Promise<AppSettings>,
   setSetting: (k: keyof AppSettings, v: boolean) => NativeMessages.setSetting(k, v),
+  gestures: () => NativeMessages.getSettings() as Promise<Partial<GestureSettings>>,
+  setGesture: <K extends keyof GestureSettings>(k: K, v: GestureSettings[K]) =>
+    typeof v === 'boolean' ? NativeMessages.setSetting(k, v) : NativeMessages.setChoiceSetting(k, v as string),
   cancelNotifications: (threadId: number) => NativeMessages.cancelNotifications(threadId),
+  conversation: (threadId: number) => NativeMessages.getConversation(threadId) as Promise<Thread | null>,
   contact: (address: string) => NativeMessages.lookupContact(address) as Promise<{name: string; photoUri: string | null}>,
+  searchContacts: (q: string, limit = 20) => NativeMessages.searchContacts(q, limit) as Promise<ContactSuggestion[]>,
+  dnd: async () => {
+    const r = (await NativeMessages.getDnd()) as {config: string; active: boolean};
+    return {settings: JSON.parse(r.config) as DndSettings, active: r.active};
+  },
+  setDnd: (s: DndSettings) => NativeMessages.setDnd(JSON.stringify(s)),
+  openDndSettings: () => NativeMessages.openDndSettings(),
 };
 
 /** Re-runs [load] whenever native reports a message change (optionally only for one thread). */

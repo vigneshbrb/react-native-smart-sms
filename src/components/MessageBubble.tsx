@@ -1,26 +1,71 @@
 import React from 'react';
-import {Image, Pressable, StyleSheet, Text, ToastAndroid, View} from 'react-native';
+import {Image, Pressable, StyleSheet, Text, ToastAndroid, View, type AccessibilityActionEvent} from 'react-native';
+import {Button} from 'react-native-paper';
 import {useScheme} from '../theme/ThemeProvider';
-import {MAX_FONT_MULTIPLIER, TYPE} from '../theme/tokens';
-import type {Message} from '../data/types';
-import {api} from '../data/api';
+import {TYPE} from '../theme/tokens';
+import type {BubbleSwipe, Message, Sim} from '../data/types';
+import {simLabel, simSlot} from '../util/sims';
+import {swipeFirst, swipeLook} from '../util/gestures';
+import {api, messageKey} from '../data/api';
 import {highlight, shortTime} from '../util/format';
+import {useOtpFresh} from '../util/otp';
 import {Icon} from './Icon';
+import {Swipeable} from './Swipeable';
+import {useIconSize} from '../theme/scale';
+import {StatusIcon} from './SendMotion';
 
 type Props = {
   message: Message; query?: string; onLongPress: () => void; onRetry: () => void;
   /** Selection mode: taps toggle selection instead of copying or selecting text. */
   selecting?: boolean; selected?: boolean; onPress?: () => void;
+  /** In a conversation that merges several sender IDs, name the one this message came from. */
+  showSender?: boolean;
+  /** The TalkBack "Reply" action (and swipe) quotes this message above the compose box. Omit where replying is impossible. */
+  onReply?: () => void;
+  /** What swiping right does. */
+  swipeRight?: BubbleSwipe;
+  /** TalkBack actions for what the selection bar offers. */
+  onCopy?: () => void; onDelete?: () => void;
+  /** The newest outgoing message carries the delivery indicator (sending and failed ones always do). */
+  latest?: boolean;
+  /** The SIM that sent or received this message; pass only on dual-SIM phones. */
+  sim?: Sim;
 };
+
+/** TalkBack custom actions: swipes and the selection bar are hard to reach, so each is offered here too. */
+export function bubbleActions({selecting, selected, reply, copy, del, swipeRight = 'reply'}: {
+  selecting: boolean; selected: boolean; reply: boolean; copy: boolean; del: boolean; swipeRight?: BubbleSwipe;
+}) {
+  const actions = [
+    ...(reply && !selecting ? [{name: 'reply', label: 'Reply'}] : []),
+    {name: 'select', label: selected ? 'Deselect' : 'Select'},
+    ...(copy ? [{name: 'copy', label: 'Copy text'}] : []),
+    ...(del ? [{name: 'delete', label: 'Delete'}] : []),
+  ];
+  return swipeFirst(actions, [swipeRight]);
+}
 
 const STATE_LABEL = {received: '', sending: 'Sending…', sent: 'Sent', delivered: 'Delivered', failed: 'Not sent'};
 
-export const MessageBubble = React.memo(function Bubble({message: m, query, onLongPress, onRetry, selecting = false, selected = false, onPress}: Props) {
-  const {scheme, tones} = useScheme();
-  const otpTone = tones.OTP; // OTP code and its Copy button use the OTP category color everywhere
+export const MessageBubble = React.memo(function Bubble({message: m, query, onLongPress, onRetry, selecting = false, selected = false, onPress, showSender = false, onReply, onCopy, onDelete, swipeRight = 'reply', latest = false, sim}: Props) {
+  const {scheme} = useScheme();
+  const iconSize = useIconSize();
+  const onAction = (e: AccessibilityActionEvent) => {
+    const name = e.nativeEvent.actionName;
+    if (name === 'reply') onReply?.();
+    else if (name === 'select') (selecting ? onPress : onLongPress)?.();
+    else if (name === 'copy') onCopy?.();
+    else if (name === 'delete') onDelete?.();
+  };
+  const otp = useOtpFresh(m.otp ? m.date : undefined) ? m.otp : undefined; // an expired code is plain text
   const mine = m.type !== 1;
   const bg = mine ? scheme.primary : scheme.surfaceContainerHigh;
   const fg = mine ? scheme.onPrimary : scheme.onSurface;
+
+  const swipeRun = {reply: onReply, select: onLongPress, none: undefined}[swipeRight];
+  const look = swipeLook(swipeRight, scheme);
+  // Reply keeps its quiet, background-less arrow.
+  const side = swipeRun && look ? {...look, color: swipeRight === 'reply' ? 'transparent' : look.color, onSwipe: swipeRun} : undefined;
 
   const copyOtp = (code: string) => {
     if (selecting) return onPress?.();
@@ -29,14 +74,14 @@ export const MessageBubble = React.memo(function Bubble({message: m, query, onLo
   };
 
   const renderBody = () => {
-    if (!m.otp) {
+    if (!otp) {
       return highlight(m.body, query ?? '').map((c, i) => (
         <Text key={i} style={c.hit ? {backgroundColor: scheme.tertiaryContainer, color: scheme.onTertiaryContainer} : undefined}>
           {c.text}
         </Text>
       ));
     }
-    const {start, end, code} = m.otp;
+    const {start, end, code} = otp;
     return [
       <Text key="a">{m.body.slice(0, start)}</Text>,
       <Text
@@ -44,54 +89,65 @@ export const MessageBubble = React.memo(function Bubble({message: m, query, onLo
         onPress={() => copyOtp(code)}
         accessibilityRole="button"
         accessibilityLabel={`One-time password ${code.split('').join(' ')}. Tap to copy.`}
-        style={[styles.otp, {backgroundColor: otpTone.container, color: otpTone.onContainer}]}>
-        {' '}{m.body.slice(start, end)}{' '}
+        style={styles.otp}>
+        {m.body.slice(start, end)}
       </Text>,
       <Text key="b">{m.body.slice(end)}</Text>,
     ];
   };
 
   return (
+    <Swipeable disabled={selecting || !side} threshold={64} maxTravel={80} testID={`bubble-${m.id}`} right={side}>
     <View style={[styles.wrap, mine ? styles.right : styles.left, selected && {backgroundColor: scheme.secondaryContainer}]}>
       <Pressable
         onPress={selecting ? onPress : undefined}
         onLongPress={onLongPress}
         accessibilityState={selecting ? {selected} : undefined}
-        accessibilityLabel={`${mine ? 'You' : 'Received'}: ${m.body}. ${shortTime(m.date)}. ${STATE_LABEL[m.state]}`}
+        accessibilityHint={selecting ? 'Toggles selection.' : `Long press to select.${side ? ` Swipe right to ${swipeRight}.` : ''}`}
+        accessibilityActions={bubbleActions({selecting, selected, reply: !!onReply, copy: !!onCopy && !!m.body, del: !!onDelete, swipeRight})}
+        onAccessibilityAction={onAction}
+        accessibilityLabel={`${mine ? (m.autoReply ? 'You, auto-reply' : 'You') : showSender ? `From ${m.address}` : 'Received'}: ${m.body}. ${shortTime(m.date)}. ${STATE_LABEL[m.state]}${sim ? `. ${simLabel(sim)}` : ''}`}
         style={[styles.bubble, {backgroundColor: bg}, mine ? styles.mine : styles.theirs]}>
         {m.images.map(uri => (
           <Image key={uri} source={{uri}} style={styles.image} resizeMode="cover" accessibilityLabel="MMS image" />
         ))}
         {!!m.body && (
-          <Text style={[TYPE.bodyLarge, {color: fg}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER} selectable={!selecting}>
+          <Text style={[TYPE.bodyLarge, {color: fg}]} selectable={!selecting}>
             {renderBody()}
           </Text>
         )}
-        {m.otp && (
-          <Pressable
-            onPress={() => copyOtp(m.otp!.code)}
-            android_ripple={{color: otpTone.onContainer + '1F'}}
-            accessibilityRole="button"
-            accessibilityLabel={`Copy code ${m.otp.code}`}
-            style={[styles.otpChip, {backgroundColor: otpTone.container}]}>
-            <Icon name="copy" size={18} color={otpTone.onContainer} />
-            <Text style={[TYPE.labelLarge, {color: otpTone.onContainer}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>Copy {m.otp.code}</Text>
-          </Pressable>
+        {otp && (
+          <Button
+            mode="contained-tonal"
+            icon={({color}) => <Icon name="copy" size={iconSize(18)} color={color} />}
+            onPress={() => copyOtp(otp.code)}
+            accessibilityLabel={`Copy code ${otp.code}`}
+            style={styles.otpButton}
+            contentStyle={styles.otpButtonContent}>
+            Copy {otp.code}
+          </Button>
         )}
       </Pressable>
       <View style={[styles.meta, mine && styles.metaRight]}>
-        <Text style={[TYPE.labelSmall, {color: m.state === 'failed' ? scheme.error : scheme.onSurfaceVariant}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>
-          {shortTime(m.date)}{STATE_LABEL[m.state] ? ` · ${STATE_LABEL[m.state]}` : ''}
+        {sim && (
+          <View style={[styles.sim, {borderColor: scheme.outline}]} testID={`sim-badge-${m.id}`}
+            importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+            <View style={[styles.simDot, {backgroundColor: sim.color}]} />
+            <Text style={[TYPE.labelSmall, {color: scheme.onSurfaceVariant}]}>{simSlot(sim)}</Text>
+          </View>
+        )}
+        <Text style={[TYPE.labelSmall, styles.shrink, {color: m.state === 'failed' ? scheme.error : scheme.onSurfaceVariant}]}>
+          {showSender && !mine ? `${m.address} · ` : ''}{m.autoReply ? 'Auto-reply · ' : ''}{shortTime(m.date)}{STATE_LABEL[m.state] ? ` · ${STATE_LABEL[m.state]}` : ''}
         </Text>
-        {m.state === 'delivered' && <Icon name="doneAll" size={14} color={scheme.primary} />}
+        {mine && (latest || m.state === 'sending' || m.state === 'failed') && <StatusIcon id={messageKey(m)} state={m.state} />}
         {m.state === 'failed' && (
-          <Pressable onPress={onRetry} accessibilityRole="button" accessibilityLabel="Retry sending" style={styles.retry}>
-            <Icon name="error" size={16} color={scheme.error} />
-            <Text style={[TYPE.labelMedium, {color: scheme.primary}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>Retry</Text>
+          <Pressable onPress={onRetry} accessibilityRole="button" accessibilityLabel={sim ? `Retry sending with ${simLabel(sim)}` : 'Retry sending'} style={styles.retry}>
+            <Text style={[TYPE.labelMedium, {color: scheme.primary}]}>Retry</Text>
           </Pressable>
         )}
       </View>
     </View>
+    </Swipeable>
   );
 });
 
@@ -103,9 +159,13 @@ const styles = StyleSheet.create({
   mine: {borderBottomRightRadius: 6},
   theirs: {borderBottomLeftRadius: 6},
   otp: {fontWeight: '700', letterSpacing: 1},
-  otpChip: {flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingHorizontal: 12, minHeight: 48, borderRadius: 24},
+  otpButton: {alignSelf: 'flex-start', borderRadius: 24},
+  otpButtonContent: {minHeight: 48},
+  shrink: {flexShrink: 1},
   image: {width: 220, height: 220, borderRadius: 12},
-  meta: {flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2, paddingHorizontal: 6},
+  sim: {flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderRadius: 6, paddingHorizontal: 4},
+  simDot: {width: 6, height: 6, borderRadius: 3},
+  meta: {flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 4, marginTop: 2, paddingHorizontal: 6},
   metaRight: {justifyContent: 'flex-end'},
-  retry: {flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 48, paddingHorizontal: 8},
+  retry: {flexDirection: 'row', alignItems: 'center', justifyContent: 'center', minHeight: 48, minWidth: 48, paddingHorizontal: 8},
 });

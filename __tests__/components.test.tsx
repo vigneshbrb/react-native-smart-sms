@@ -7,10 +7,13 @@ import type {Thread} from '../src/data/types';
 import {EmptyState} from '../src/components/EmptyState';
 import {Avatar} from '../src/components/Avatar';
 import {CATEGORY_TONES} from '../src/theme/tokens';
+import {MessageBubble} from '../src/components/MessageBubble';
+import {OTP_TTL_MS} from '../src/util/otp';
+import type {Message} from '../src/data/types';
 
 const thread: Thread = {
   threadId: 1, address: '+919876543210', name: 'Asha', photoUri: null, snippet: 'Are you coming?',
-  date: Date.now(), unread: 2, category: 'PERSONAL', lastType: 1,
+  date: Date.now(), unread: 2, category: 'PERSONAL', lastType: 1, threadIds: [1], senders: ['+919876543210'],
 };
 
 function render(el: React.ReactElement) {
@@ -26,6 +29,14 @@ describe('accessibility', () => {
     const r = render(<ConversationRow thread={thread} onPress={() => {}} onLongPress={() => {}} />);
     const btn = r.root.find(n => n.props.accessibilityRole === 'button' && typeof n.props.accessibilityLabel === 'string');
     expect(btn.props.accessibilityLabel).toMatch(/Asha\. Are you coming\?\. .+\. 2 unread/);
+  });
+
+  it('grouped conversation row says how many senders it merges', () => {
+    const group: Thread = {...thread, name: 'HDFC Bank', address: 'JD-HDFCBK-S', threadIds: [4, 7, 9], senders: ['JD-HDFCBK-S', 'VD-HDFCBK-S', 'AX-HDFCBK']};
+    const r = render(<ConversationRow thread={group} onPress={() => {}} onLongPress={() => {}} />);
+    const btn = r.root.find(n => n.props.accessibilityRole === 'button' && typeof n.props.accessibilityLabel === 'string');
+    expect(btn.props.accessibilityLabel).toMatch(/^HDFC Bank, 3 senders\. /);
+    expect(r.root.findAll(n => n.props.testID === 'sender-count').length).toBeGreaterThan(0);
   });
 
   it('category chips start with All and expose tab state', () => {
@@ -80,3 +91,56 @@ describe('accessibility', () => {
   });
 });
 
+describe('OTP in a chat bubble', () => {
+  const NOW = 1_800_000_000_000;
+  const body = 'Your OTP is 123456';
+  const otpMessage = (date: number): Message => ({
+    id: 1, threadId: 1, address: 'AX-HDFCBK', body, date, type: 1, read: true, status: 0,
+    isMms: false, state: 'received', images: [], otp: {code: '123456', start: 12, end: 18},
+  });
+  const bubble = (date: number) => render(<MessageBubble message={otpMessage(date)} onLongPress={() => {}} onRetry={() => {}} />);
+  const copyButtons = (r: ReactTestRenderer.ReactTestRenderer) =>
+    r.root.findAll(n => n.props.accessibilityLabel === 'Copy code 123456');
+  const tappableCode = (r: ReactTestRenderer.ReactTestRenderer) =>
+    r.root.findAll(n => String(n.props.accessibilityLabel).startsWith('One-time password'));
+
+  beforeEach(() => jest.useFakeTimers({now: NOW}));
+  afterEach(() => jest.useRealTimers());
+
+  it('offers a 48dp Copy button and an emphasised code while fresh, with no OTP category color', () => {
+    const r = bubble(NOW - 60_000);
+    expect(copyButtons(r).length).toBeGreaterThan(0);
+    expect(tappableCode(r).length).toBeGreaterThan(0);
+    const tree = JSON.stringify(r.toJSON());
+    expect(tree).toContain('"minHeight":48');
+    expect(tree).toContain('"fontWeight":"700"');
+    for (const tone of [CATEGORY_TONES.light.OTP, CATEGORY_TONES.dark.OTP]) {
+      expect(tree).not.toContain(tone.container);
+      expect(tree).not.toContain(tone.onContainer);
+    }
+    act(() => r.unmount());
+  });
+
+  it('shows an expired code as plain text', () => {
+    const r = bubble(NOW - OTP_TTL_MS);
+    expect(copyButtons(r)).toHaveLength(0);
+    expect(tappableCode(r)).toHaveLength(0);
+    expect(JSON.stringify(r.toJSON())).toContain(body);
+  });
+
+  it('removes the button by itself when the window passes, using one timer', () => {
+    const r = bubble(NOW - OTP_TTL_MS + 5_000);
+    act(() => { jest.advanceTimersByTime(4_999); });
+    expect(copyButtons(r).length).toBeGreaterThan(0);
+    act(() => { jest.advanceTimersByTime(1); });
+    expect(copyButtons(r)).toHaveLength(0);
+    expect(tappableCode(r)).toHaveLength(0);
+  });
+
+  it('uses the same validity window as the native OtpCache', () => {
+    const {readFileSync} = require('fs') as {readFileSync: (path: string, encoding: 'utf8') => string};
+    const kotlin = readFileSync('android/app/src/main/java/app/smartsms/core/OtpCache.kt', 'utf8');
+    const factors = kotlin.match(/const val TTL_MS = ([\d *]+)L/)![1].split('*').map(Number);
+    expect(factors.reduce((a, b) => a * b)).toBe(OTP_TTL_MS);
+  });
+});

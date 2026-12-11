@@ -19,6 +19,8 @@ export interface Spec extends TurboModule {
   /** Every message key ("s<id>" SMS, "m<id>" MMS) in a thread, without bodies. */
   getMessageKeys(threadId: number): Promise<string[]>;
   markThreadsRead(threadIds: ReadonlyArray<number>): Promise<void>;
+  /** Marks the newest received message of the conversation unread. */
+  markThreadUnread(threadId: number): Promise<void>;
   /** Marks every conversation in the tab read. Resolves the number of conversations. */
   markAllRead(category: string): Promise<number>;
   /** Resolves the number of conversations deleted. */
@@ -35,8 +37,27 @@ export interface Spec extends TurboModule {
   smartReplies(threadId: number): Promise<string[]>;
   getSettings(): Promise<Object>;
   setSetting(key: string, value: boolean): Promise<void>;
+  /** String settings with fixed values (swipe gestures); rejects unknown keys or values. */
+  setChoiceSetting(key: string, value: string): Promise<void>;
   cancelNotifications(threadId: number): void;
   lookupContact(address: string): Promise<Object>;
+  /** Ranked recipient suggestions (ContactSuggestion[], see src/data/types.ts). Empty query: recents. */
+  searchContacts(query: string, limit: number): Promise<Object[]>;
+  /** The conversation (Thread) containing this thread id: a company's sender threads are one. Null if gone. */
+  getConversation(threadId: number): Promise<Object | null>;
+
+  /**
+   * {sims: Sim[], selected, preferred} (see src/data/types.ts). threadId < 0: look history up by
+   * address. picked: subscription chosen on screen, -1 for none.
+   */
+  getSims(threadId: number, address: string, picked: number): Promise<Object>;
+  /** Like send, on the given SIM. */
+  sendOnSim(address: string, body: string, subId: number): Promise<number>;
+  /** Do Not Disturb mode: {config: DndSettings as JSON, active: is the phone in DND now}. */
+  getDnd(): Promise<Object>;
+  setDnd(config: string): Promise<void>;
+  /** Opens the system's Do Not Disturb settings. */
+  openDndSettings(): void;
 
   readonly onMessagesChanged: CodegenTypes.EventEmitter<MessagesChangedEvent>;
   readonly onClassifyProgress: CodegenTypes.EventEmitter<ClassifyProgressEvent>;

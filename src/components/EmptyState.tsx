@@ -2,7 +2,7 @@ import React from 'react';
 import {StyleSheet, Text, View} from 'react-native';
 import {Button} from 'react-native-paper';
 import {useScheme} from '../theme/ThemeProvider';
-import {MAX_FONT_MULTIPLIER, MIN_TOUCH, SPACE, TYPE} from '../theme/tokens';
+import {MIN_TOUCH, SPACE, TYPE} from '../theme/tokens';
 import type {Category} from '../data/types';
 import {Icon, type IconName} from './Icon';
 
@@ -18,11 +18,11 @@ export function EmptyState({icon, title, body, category, action, onAction, testI
       <View style={[styles.circle, {backgroundColor: bg}]}>
         <Icon name={icon} size={40} color={fg} />
       </View>
-      <Text style={[TYPE.titleMedium, styles.center, {color: scheme.onSurface}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER} accessibilityRole="header">
+      <Text style={[TYPE.titleMedium, styles.center, {color: scheme.onSurface}]} accessibilityRole="header">
         {title}
       </Text>
       {body ? (
-        <Text style={[TYPE.bodyMedium, styles.center, {color: scheme.onSurfaceVariant}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>
+        <Text style={[TYPE.bodyMedium, styles.center, {color: scheme.onSurfaceVariant}]}>
           {body}
         </Text>
       ) : null}

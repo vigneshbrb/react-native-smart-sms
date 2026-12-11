@@ -1,12 +1,13 @@
 import React from 'react';
 import {Pressable, StyleSheet, Text, View, type AccessibilityRole} from 'react-native';
 import {useScheme} from '../theme/ThemeProvider';
-import {MAX_FONT_MULTIPLIER, MIN_TOUCH, SPACE, TYPE} from '../theme/tokens';
+import {useIconSize} from '../theme/scale';
+import {MIN_TOUCH, SPACE, TYPE} from '../theme/tokens';
 
 type Props = {
   label: string;
   onPress: () => void;
-  /** Rendered before the label (size in dp). */
+  /** Rendered before the label (size in dp, already scaled with the text). */
   icon?: (size: number) => React.ReactNode;
   selected?: boolean;
   /** Fill when selected, and its text/icon color. Defaults to secondaryContainer. */
@@ -25,6 +26,7 @@ type Props = {
  */
 export function Pill({label, onPress, icon, selected = false, fill, onFill, accessibilityRole = 'button', accessibilityLabel, accessibilityHint, testID}: Props) {
   const {scheme} = useScheme();
+  const iconSize = useIconSize();
   const bg = fill ?? scheme.secondaryContainer;
   const fg = selected ? onFill ?? scheme.onSecondaryContainer : scheme.onSurfaceVariant;
   return (
@@ -39,8 +41,8 @@ export function Pill({label, onPress, icon, selected = false, fill, onFill, acce
       {({pressed}) => (
         <View style={[styles.pill, selected ? {backgroundColor: bg, borderColor: bg} : {borderColor: scheme.outline}]}>
           {pressed && <View style={[StyleSheet.absoluteFill, {backgroundColor: fg, opacity: 0.12}]} />}
-          {icon?.(18)}
-          <Text style={[TYPE.labelLarge, {color: fg, fontWeight: selected ? '700' : '500'}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER} numberOfLines={1}>
+          {icon?.(iconSize(18))}
+          <Text style={[TYPE.labelLarge, styles.label, {color: fg, fontWeight: selected ? '700' : '500'}]}>
             {label}
           </Text>
         </View>
@@ -50,9 +52,10 @@ export function Pill({label, onPress, icon, selected = false, fill, onFill, acce
 }
 
 const styles = StyleSheet.create({
-  touch: {minHeight: MIN_TOUCH, justifyContent: 'center'},
+  touch: {minHeight: MIN_TOUCH, maxWidth: '100%', justifyContent: 'center'},
+  label: {flexShrink: 1},
   pill: {
-    flexDirection: 'row', alignItems: 'center', gap: SPACE.sm, minHeight: 36, paddingHorizontal: SPACE.md,
+    flexDirection: 'row', alignItems: 'center', gap: SPACE.sm, minHeight: 36, paddingHorizontal: SPACE.md, paddingVertical: SPACE.xs,
     borderRadius: 10, borderWidth: 1, overflow: 'hidden',
   },
 });

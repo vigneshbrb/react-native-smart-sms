@@ -5,10 +5,13 @@ import android.app.assist.AssistStructure
 import android.content.Intent
 import android.os.Build
 import android.os.CancellationSignal
+import android.os.Handler
+import android.os.Looper
 import android.service.autofill.AutofillService
 import android.service.autofill.Dataset
 import android.service.autofill.Field
 import android.service.autofill.FillCallback
+import android.service.autofill.FillEventHistory
 import android.service.autofill.FillRequest
 import android.service.autofill.FillResponse
 import android.service.autofill.InlinePresentation
@@ -26,6 +29,7 @@ import androidx.autofill.inline.v1.InlineSuggestionUi
 import app.smartsms.R
 import app.smartsms.core.OtpCache
 import app.smartsms.data.MetadataDb
+import app.smartsms.notify.OtpNotifier
 
 /**
  * Opt-in Autofill provider. Offers only the latest unexpired OTP, only for OTP-like fields.
@@ -62,6 +66,20 @@ class SmsOtpAutofillService : AutofillService() {
             }.build()
         }
         callback.onSuccess(FillResponse.Builder().addDataset(ds).build())
+        dismissWhenUsed(otp.code)
+    }
+
+    /** The system reports a picked suggestion only through the fill history, so look a few times. */
+    private fun dismissWhenUsed(code: String) {
+        val app = applicationContext
+        val handler = Handler(Looper.getMainLooper())
+        for (delay in USED_CHECKS_MS) handler.postDelayed({
+            runCatching {
+                if (fillEventHistory?.events?.any { it.type == FillEventHistory.Event.TYPE_DATASET_SELECTED } == true) {
+                    OtpNotifier.cancelCode(app, code)
+                }
+            }
+        }, delay)
     }
 
     /**
@@ -95,5 +113,9 @@ class SmsOtpAutofillService : AutofillService() {
                 maxLength = node.maxTextLength,
             )) out += id
         for (i in 0 until node.childCount) collect(node.getChildAt(i), out)
+    }
+
+    private companion object {
+        val USED_CHECKS_MS = longArrayOf(2_000, 5_000, 10_000, 30_000, 60_000)
     }
 }

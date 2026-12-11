@@ -34,6 +34,29 @@ export function highlight(text: string, q: string): {text: string; hit: boolean}
   return out;
 }
 
+/** Split text into hit/non-hit chunks from [start, end) ranges (as returned by native contact search). */
+export function splitRanges(text: string, ranges: [number, number][]): {text: string; hit: boolean}[] {
+  const out: {text: string; hit: boolean}[] = [];
+  let i = 0;
+  [...ranges]
+    .sort((a, b) => a[0] - b[0])
+    .forEach(([s, e]) => {
+      const start = Math.max(i, Math.min(s, text.length));
+      const end = Math.min(Math.max(e, start), text.length);
+      if (start > i) out.push({text: text.slice(i, start), hit: false});
+      if (end > start) out.push({text: text.slice(start, end), hit: true});
+      i = Math.max(i, end);
+    });
+  if (i < text.length || out.length === 0) out.push({text: text.slice(i), hit: false});
+  return out;
+}
+
+/** True when the To field holds something we can send to as-is (a phone number or short code). */
+export function looksLikeNumber(q: string): boolean {
+  const t = q.trim();
+  return /\d/.test(t) && /^[\d+\-().\s]+$/.test(t) && t.replace(/\D/g, '').length >= 3;
+}
+
 /** Context action chips for a thread (spec: "Copy code" for OTP threads). */
 export function contextChips(last: {otp?: {code: string}; type: number} | undefined): {label: string; code: string}[] {
   if (last?.type === 1 && last.otp) return [{label: 'Copy code', code: last.otp.code}];

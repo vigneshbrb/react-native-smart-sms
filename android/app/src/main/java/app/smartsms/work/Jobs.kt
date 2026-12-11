@@ -30,11 +30,14 @@ class SmartSmsJobService : JobService() {
                 when (params.jobId) {
                     JOB_BACKFILL -> backfill()
                     JOB_OTP_PURGE -> purge()
+                    JOB_DND_WATCH -> if (!app.smartsms.sms.Dnd.isActive(this)) app.smartsms.sms.Dnd.store(this).endSession()
                 }
             } catch (t: Throwable) {
                 SecureLog.e("Jobs", "job ${params.jobId} failed", t)
             } finally {
                 jobFinished(params, stopped && params.jobId == JOB_BACKFILL)
+                // A content-trigger job fires once; re-arm it while auto-reply is on.
+                if (params.jobId == JOB_DND_WATCH) runCatching { app.smartsms.sms.Dnd.sync(this, rearm = true) }
             }
         }
         return true
@@ -74,6 +77,7 @@ class SmartSmsJobService : JobService() {
         const val JOB_BACKFILL = 1
         const val JOB_OTP_PURGE = 2
         const val BATCH = 500
+        const val JOB_DND_WATCH = 40
         private val executor = Executors.newSingleThreadExecutor()
 
         private fun info(ctx: Context, id: Int) = JobInfo.Builder(id, ComponentName(ctx, SmartSmsJobService::class.java))
@@ -83,6 +87,17 @@ class SmartSmsJobService : JobService() {
             val js = ctx.getSystemService(JobScheduler::class.java)
             if (js.getPendingJob(JOB_BACKFILL) != null) return
             js.schedule(info(ctx, JOB_BACKFILL).setOverrideDeadline(1_000).build())
+        }
+
+        /** Runs when the system's Do Not Disturb state changes, even if the app process is gone. */
+        fun watchDnd(ctx: Context, rearm: Boolean = false) {
+            val js = ctx.getSystemService(JobScheduler::class.java)
+            // Right after the job ran it may still be listed as pending, so [rearm] replaces it.
+            if (!rearm && js.getPendingJob(JOB_DND_WATCH) != null) return
+            js.schedule(info(ctx, JOB_DND_WATCH)
+                .addTriggerContentUri(JobInfo.TriggerContentUri(android.provider.Settings.Global.getUriFor("zen_mode"), 0))
+                .setTriggerContentUpdateDelay(500).setTriggerContentMaxDelay(2_000)
+                .build())
         }
 
         fun schedulePurge(ctx: Context) {

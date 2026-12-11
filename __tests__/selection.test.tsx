@@ -45,7 +45,7 @@ function render(el: React.ReactElement) {
 
 const thread: Thread = {
   threadId: 1, address: '+919876543210', name: 'Asha', photoUri: null, snippet: 'Hi',
-  date: Date.now(), unread: 0, category: 'PERSONAL', lastType: 1,
+  date: Date.now(), unread: 0, category: 'PERSONAL', lastType: 1, threadIds: [1], senders: ['+919876543210'],
 };
 
 describe('selection UI', () => {
@@ -64,7 +64,7 @@ describe('selection UI', () => {
         {icon: 'delete', label: 'Delete', onPress: onDelete, disabled: true},
       ]} />,
     );
-    expect(r.root.findAll(n => n.props.title === '3 selected').length).toBeGreaterThan(0);
+    expect(r.root.findAll(n => n.props.accessibilityLabel === '3 selected').length).toBeGreaterThan(0);
     const del = r.root.find(n => n.props.testID === 'sel-delete' && n.props.disabled !== undefined);
     expect(del.props.disabled).toBe(true);
   });
