@@ -239,4 +239,18 @@ class MessagesModule(private val ctx: ReactApplicationContext) : NativeMessagesS
         val c = contacts.lookup(address)
         Arguments.createMap().apply { putString("name", c?.name ?: address); putString("photoUri", c?.photoUri) }
     }
+
+    override fun searchContacts(query: String, limit: Double, promise: Promise) = async(promise) {
+        val out = Arguments.createArray()
+        fun ranges(rs: List<IntRange>) = Arguments.createArray().apply {
+            rs.forEach { r -> pushArray(Arguments.createArray().apply { pushInt(r.first); pushInt(r.last + 1) }) }
+        }
+        for (m in contacts.search(query, limit.toInt(), repo)) out.pushMap(Arguments.createMap().apply {
+            val c = m.candidate
+            putString("name", c.name); putString("number", c.number); putString("label", c.label)
+            putString("photoUri", c.photoUri); putBoolean("recent", m.recent); putDouble("contactId", c.contactId.toDouble())
+            putArray("nameRanges", ranges(m.nameRanges)); putArray("numberRanges", ranges(m.numberRanges))
+        })
+        out
+    }
 }

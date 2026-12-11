@@ -41,6 +41,7 @@ jest.mock('./src/native/NativeMessages', () => ({
     setSetting: jest.fn(() => Promise.resolve()),
     cancelNotifications: jest.fn(),
     lookupContact: jest.fn(a => Promise.resolve({name: a, photoUri: null})),
+    searchContacts: jest.fn(() => Promise.resolve([])),
     onMessagesChanged: jest.fn(() => mockSub),
     onClassifyProgress: jest.fn(() => mockSub),
   },

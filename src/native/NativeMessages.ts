@@ -37,6 +37,8 @@ export interface Spec extends TurboModule {
   setSetting(key: string, value: boolean): Promise<void>;
   cancelNotifications(threadId: number): void;
   lookupContact(address: string): Promise<Object>;
+  /** Ranked recipient suggestions (ContactSuggestion[], see src/data/types.ts). Empty query: recents. */
+  searchContacts(query: string, limit: number): Promise<Object[]>;
 
   readonly onMessagesChanged: CodegenTypes.EventEmitter<MessagesChangedEvent>;
   readonly onClassifyProgress: CodegenTypes.EventEmitter<ClassifyProgressEvent>;

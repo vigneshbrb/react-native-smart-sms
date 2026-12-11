@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import NativeMessages from '../native/NativeMessages';
-import type {AppSettings, CategoryCount, CategoryFilter, Message, Thread} from './types';
+import type {AppSettings, CategoryCount, CategoryFilter, ContactSuggestion, Message, Thread} from './types';
 
 export const api = {
   threads: (offset: number, limit: number, category: CategoryFilter) =>
@@ -28,6 +28,7 @@ export const api = {
   setSetting: (k: keyof AppSettings, v: boolean) => NativeMessages.setSetting(k, v),
   cancelNotifications: (threadId: number) => NativeMessages.cancelNotifications(threadId),
   contact: (address: string) => NativeMessages.lookupContact(address) as Promise<{name: string; photoUri: string | null}>,
+  searchContacts: (q: string, limit = 20) => NativeMessages.searchContacts(q, limit) as Promise<ContactSuggestion[]>,
 };
 
 /** Re-runs [load] whenever native reports a message change (optionally only for one thread). */

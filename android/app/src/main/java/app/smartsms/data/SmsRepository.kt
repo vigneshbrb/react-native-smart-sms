@@ -194,6 +194,22 @@ class SmsRepository(private val context: Context) {
         return out
     }
 
+    /** Per-address SMS history since [since]: newest date and sent/received counts (recipient ranking). */
+    data class AddressStats(val address: String, val lastDate: Long, val sent: Int, val received: Int)
+
+    fun conversationStats(since: Long): List<AddressStats> {
+        val out = HashMap<String, AddressStats>()
+        cr.query(Sms.CONTENT_URI, arrayOf(Sms.ADDRESS, Sms.DATE, Sms.TYPE), "${Sms.DATE}>?", arrayOf(since.toString()), null)?.use { c ->
+            while (c.moveToNext()) {
+                val a = c.getString(0) ?: continue
+                val sent = if (c.getInt(2) == Sms.MESSAGE_TYPE_INBOX) 0 else 1
+                val prev = out[a]
+                out[a] = AddressStats(a, maxOf(prev?.lastDate ?: 0, c.getLong(1)), (prev?.sent ?: 0) + sent, (prev?.received ?: 0) + 1 - sent)
+            }
+        }
+        return out.values.toList()
+    }
+
     private fun Cursor.toMessage() = Message(getLong(0), getLong(1), getString(2) ?: "", getString(3) ?: "",
         getLong(4), getInt(5), getInt(6) != 0, getInt(7))
 }

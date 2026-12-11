@@ -34,3 +34,10 @@ export type Message = {
 
 export type CategoryCount = {category: CategoryFilter; total: number; unread: number};
 export type AppSettings = {keyboardOtp: boolean; otpOnLockScreen: boolean; smartReply: boolean};
+
+/** A recipient suggestion: one phone number of a contact, or a recent non-contact number (name ""). */
+export type ContactSuggestion = {
+  name: string; number: string; label: string; photoUri: string | null; recent: boolean; contactId: number;
+  /** [start, end) offsets of the matched text, for highlighting. */
+  nameRanges: [number, number][]; numberRanges: [number, number][];
+};
