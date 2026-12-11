@@ -18,6 +18,10 @@ type Props = {
   maxTravel?: number;
   /** Slide off-screen before onSwipe (delete), instead of springing back (reply). */
   dismissOnLeft?: boolean;
+  /** The same for a swipe to the right. */
+  dismissOnRight?: boolean;
+  /** Also take horizontal drags that have no action, so letting go is not read as a tap on the content. */
+  absorb?: boolean;
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
   testID?: string;
@@ -53,13 +57,13 @@ export function clampTravel(dx: number, max: number, canRight: boolean, canLeft:
  * Swipes are not reachable with TalkBack: every user of this must also offer the same action as an
  * accessibility action on its content.
  */
-export function Swipeable({children, right, left, threshold = 72, maxTravel = 96, dismissOnLeft = false, disabled = false, style, testID}: Props) {
+export function Swipeable({children, right, left, threshold = 72, maxTravel = 96, dismissOnLeft = false, dismissOnRight = false, absorb = false, disabled = false, style, testID}: Props) {
   const {reduceMotion} = useScheme();
   const x = useRef(new Animated.Value(0)).current;
   const width = useRef(0);
   const armed = useRef(false);
-  const cfg = useRef({right, left, threshold, maxTravel, dismissOnLeft, disabled, reduceMotion});
-  cfg.current = {right, left, threshold, maxTravel, dismissOnLeft, disabled, reduceMotion};
+  const cfg = useRef({right, left, threshold, maxTravel, dismissOnLeft, dismissOnRight, absorb, disabled, reduceMotion});
+  cfg.current = {right, left, threshold, maxTravel, dismissOnLeft, dismissOnRight, absorb, disabled, reduceMotion};
 
   const responder = useMemo(() => {
     const settle = (to: number, done?: () => void) => {
@@ -74,7 +78,8 @@ export function Swipeable({children, right, left, threshold = 72, maxTravel = 96
       anim.start(() => done?.());
     };
     const can = () => ({r: !cfg.current.disabled && !!cfg.current.right, l: !cfg.current.disabled && !!cfg.current.left});
-    const claim = (_: unknown, g: {dx: number; dy: number}) => isHorizontalSwipe(g.dx, g.dy, can().r, can().l);
+    const claim = (_: unknown, g: {dx: number; dy: number}) =>
+      isHorizontalSwipe(g.dx, g.dy, cfg.current.absorb || can().r, cfg.current.absorb || can().l);
     return PanResponder.create({
       onMoveShouldSetPanResponderCapture: claim,
       onMoveShouldSetPanResponder: claim,
@@ -82,7 +87,8 @@ export function Swipeable({children, right, left, threshold = 72, maxTravel = 96
       onPanResponderGrant: () => { armed.current = false; },
       onPanResponderMove: (_, g) => {
         const {r, l} = can();
-        const max = cfg.current.dismissOnLeft && g.dx < 0 ? width.current || 9999 : cfg.current.maxTravel;
+        const dismisses = g.dx < 0 ? cfg.current.dismissOnLeft : cfg.current.dismissOnRight;
+        const max = dismisses ? width.current || 9999 : cfg.current.maxTravel;
         x.setValue(clampTravel(g.dx, max, r, l));
         const past = Math.abs(g.dx) >= cfg.current.threshold;
         if (past !== armed.current) {
@@ -96,6 +102,10 @@ export function Swipeable({children, right, left, threshold = 72, maxTravel = 96
         if (out === 'left' && cfg.current.dismissOnLeft) {
           // Slide out, fire, then reset so a recycled row (or an Undo) comes back in place.
           settle(-(width.current || 400), () => { cfg.current.left?.onSwipe(); x.setValue(0); });
+          return;
+        }
+        if (out === 'right' && cfg.current.dismissOnRight) {
+          settle(width.current || 400, () => { cfg.current.right?.onSwipe(); x.setValue(0); });
           return;
         }
         settle(0);

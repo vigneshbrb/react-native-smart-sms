@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import NativeMessages from '../native/NativeMessages';
-import type {AppSettings, CategoryCount, CategoryFilter, ContactSuggestion, Message, Thread} from './types';
+import type {AppSettings, CategoryCount, CategoryFilter, ContactSuggestion, GestureSettings, Message, Thread} from './types';
 
 export const api = {
   threads: (offset: number, limit: number, category: CategoryFilter) =>
@@ -27,6 +27,9 @@ export const api = {
   smartReplies: (threadId: number) => NativeMessages.smartReplies(threadId),
   settings: () => NativeMessages.getSettings() as Promise<AppSettings>,
   setSetting: (k: keyof AppSettings, v: boolean) => NativeMessages.setSetting(k, v),
+  gestures: () => NativeMessages.getSettings() as Promise<Partial<GestureSettings>>,
+  setGesture: <K extends keyof GestureSettings>(k: K, v: GestureSettings[K]) =>
+    typeof v === 'boolean' ? NativeMessages.setSetting(k, v) : NativeMessages.setChoiceSetting(k, v as string),
   cancelNotifications: (threadId: number) => NativeMessages.cancelNotifications(threadId),
   conversation: (threadId: number) => NativeMessages.getConversation(threadId) as Promise<Thread | null>,
   contact: (address: string) => NativeMessages.lookupContact(address) as Promise<{name: string; photoUri: string | null}>,

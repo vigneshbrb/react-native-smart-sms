@@ -9,6 +9,7 @@ import {useScheme} from '../theme/ThemeProvider';
 import {CATEGORY_ICON, MAX_FONT_MULTIPLIER, SPACE, TYPE} from '../theme/tokens';
 import {Icon} from '../components/Icon';
 import {BarAction} from '../components/BarAction';
+import {GestureSettingsSection} from '../components/GestureSettingsSection';
 
 export function SettingsScreen({navigation}: {navigation: {goBack: () => void}}) {
   const {scheme, tones} = useScheme();
@@ -69,6 +70,8 @@ export function SettingsScreen({navigation}: {navigation: {goBack: () => void}})
         {row('smartReply', 'Smart reply', 'Suggests short replies, generated on this phone.')}
         {row('groupSenders', 'Group business senders', 'Shows one conversation per company, e.g. JD-HDFCBK-S and AX-HDFCBK together as HDFC Bank.')}
       </List.Section>
+      <Divider />
+      <GestureSettingsSection />
       <Divider />
       <List.Section title="Categories">
         {CATEGORIES.map(c => (
