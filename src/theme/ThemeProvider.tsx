@@ -1,6 +1,6 @@
 import React, {createContext, useContext, useEffect, useMemo, useState} from 'react';
 import {AccessibilityInfo, AppState, Platform, useColorScheme} from 'react-native';
-import {MD3DarkTheme, MD3LightTheme, PaperProvider, configureFonts, type MD3Theme} from 'react-native-paper';
+import {MD3DarkTheme, MD3LightTheme, PaperProvider, type MD3Theme} from 'react-native-paper';
 import NativeSmsRole from '../native/NativeSmsRole';
 import {CATEGORY_TONES, resolveScheme, type CategoryKey, type CategoryTone, type Scheme} from './tokens';
 
@@ -17,15 +17,18 @@ function readSystemColors(): Record<string, string> {
   }
 }
 
-/** Paper fonts with fontFamily removed so text always renders in the OS system font. */
-function systemFonts(base: MD3Theme['fonts']): MD3Theme['fonts'] {
+/**
+ * Paper fonts with fontFamily removed so text always renders in the OS system font (e.g. OnePlus Sans).
+ * Not passed through configureFonts(), which merges Paper's own 'sans-serif' families back in.
+ */
+export function systemFonts(base: MD3Theme['fonts']): MD3Theme['fonts'] {
   const out: Record<string, object> = {};
   Object.entries(base).forEach(([k, v]) => {
     const rest = {...(v as object)};
     Reflect.deleteProperty(rest, 'fontFamily');
     out[k] = rest;
   });
-  return configureFonts({config: out as never});
+  return out as unknown as MD3Theme['fonts'];
 }
 
 export function ThemeProvider({children}: {children: React.ReactNode}) {

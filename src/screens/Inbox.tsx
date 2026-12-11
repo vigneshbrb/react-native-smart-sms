@@ -1,5 +1,5 @@
 import React, {useCallback, useEffect, useMemo, useState} from 'react';
-import {Alert, AppState, PermissionsAndroid, StyleSheet, Text, ToastAndroid, View} from 'react-native';
+import {Alert, AppState, PermissionsAndroid, ScrollView, StyleSheet, Text, ToastAndroid, View} from 'react-native';
 import {FlashList} from '@shopify/flash-list';
 import {Appbar, Button, Dialog, FAB, List, Menu, Portal, ProgressBar} from 'react-native-paper';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -7,7 +7,7 @@ import NativeSmsRole from '../native/NativeSmsRole';
 import {api, useClassifyProgress, useLive} from '../data/api';
 import {CATEGORY_FILTERS, CATEGORY_HINT, CATEGORY_LABEL, type Category, type CategoryCount, type CategoryFilter, type Thread} from '../data/types';
 import {useScheme} from '../theme/ThemeProvider';
-import {CATEGORY_ICON, MAX_FONT_MULTIPLIER, SPACE, TYPE} from '../theme/tokens';
+import {CATEGORY_ICON, SPACE, TYPE} from '../theme/tokens';
 import {ConversationRow} from '../components/ConversationRow';
 import {CategoryChips} from '../components/CategoryChips';
 import {LimitedBanner} from '../components/Banner';
@@ -19,6 +19,7 @@ import {deleteTitle, plural, useDeferredDelete, useSelection} from '../util/sele
 import {UndoSnackbar} from '../components/UndoSnackbar';
 import {haptic} from '../util/haptics';
 import {callNumber, canCall} from '../util/call';
+import {NO_FONT_CAP} from '../theme/scale';
 
 type Nav = {navigate: (screen: string, params?: object) => void};
 const PAGE = 50;
@@ -144,7 +145,7 @@ export function Inbox({navigation}: {navigation: Nav}) {
           <BarAction icon="settings" label="Settings" onPress={() => navigation.navigate('Settings')} />
           <Menu visible={menuOpen} onDismiss={() => setMenuOpen(false)}
             anchor={<BarAction icon="more" label="More options" onPress={() => setMenuOpen(true)} testID="inbox-more" />}>
-            <Menu.Item title="Mark all as read" disabled={!perm.role || tabUnread === 0} onPress={markAllRead} />
+            <Menu.Item title="Mark all as read" titleMaxFontSizeMultiplier={NO_FONT_CAP} disabled={!perm.role || tabUnread === 0} onPress={markAllRead} />
           </Menu>
         </Appbar.Header>
       )}
@@ -169,7 +170,7 @@ export function Inbox({navigation}: {navigation: Nav}) {
       {progress && (
         <View style={styles.progress} accessibilityLabel={`Sorting messages ${progress.done} of ${progress.total}`}>
           <ProgressBar progress={progress.total ? progress.done / progress.total : 0} color={scheme.primary} />
-          <Text style={[TYPE.labelSmall, {color: scheme.onSurfaceVariant}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>Sorting messages… {progress.done}/{progress.total}</Text>
+          <Text style={[TYPE.labelSmall, {color: scheme.onSurfaceVariant}]}>Sorting messages… {progress.done}/{progress.total}</Text>
         </View>
       )}
 
@@ -207,7 +208,7 @@ export function Inbox({navigation}: {navigation: Nav}) {
         bottom={insets.bottom + 72} />
 
       <Portal>
-        <Dialog visible={!!moving} onDismiss={() => setMoving(undefined)} testID="move-dialog">
+        <Dialog visible={!!moving} onDismiss={() => setMoving(undefined)} style={styles.dialog} testID="move-dialog">
           <Dialog.Title>Move to category</Dialog.Title>
           <Dialog.Content>
             <Text style={[TYPE.bodyMedium, {color: scheme.onSurfaceVariant}]}>
@@ -215,8 +216,9 @@ export function Inbox({navigation}: {navigation: Nav}) {
             </Text>
           </Dialog.Content>
           <Dialog.ScrollArea style={styles.moveList}>
+            <ScrollView>
             {CATEGORY_FILTERS.filter((c): c is Category => c !== 'ALL' && c !== moving?.category).map(c => (
-              <List.Item key={c} title={CATEGORY_LABEL[c]} onPress={() => confirmMove(c)} titleMaxFontSizeMultiplier={MAX_FONT_MULTIPLIER}
+              <List.Item key={c} title={CATEGORY_LABEL[c]} onPress={() => confirmMove(c)}
                 left={() => (
                   <View style={[styles.moveIcon, {backgroundColor: tones[c].container}]}>
                     <Icon name={CATEGORY_ICON[c]} size={20} color={tones[c].onContainer} />
@@ -224,6 +226,7 @@ export function Inbox({navigation}: {navigation: Nav}) {
                 )}
                 accessibilityRole="button" accessibilityLabel={`Move to ${CATEGORY_LABEL[c]}`} testID={`move-${c}`} style={styles.moveItem} />
             ))}
+            </ScrollView>
           </Dialog.ScrollArea>
           <Dialog.Actions>
             <Button onPress={() => setMoving(undefined)} contentStyle={styles.dialogBtn}>Cancel</Button>
@@ -238,6 +241,7 @@ const styles = StyleSheet.create({
   flex: {flex: 1},
   fab: {position: 'absolute', right: SPACE.lg},
   progress: {paddingHorizontal: SPACE.lg, gap: SPACE.xs, paddingBottom: SPACE.xs},
+  dialog: {maxHeight: '85%'},
   moveList: {paddingHorizontal: 0},
   dialogBtn: {minHeight: 48},
   moveItem: {paddingHorizontal: SPACE.xl, minHeight: 56},

@@ -1,12 +1,13 @@
 import React from 'react';
 import {Image, Pressable, StyleSheet, Text, ToastAndroid, View, type AccessibilityActionEvent} from 'react-native';
 import {useScheme} from '../theme/ThemeProvider';
-import {MAX_FONT_MULTIPLIER, TYPE} from '../theme/tokens';
+import {TYPE} from '../theme/tokens';
 import type {Message} from '../data/types';
 import {api} from '../data/api';
 import {highlight, shortTime} from '../util/format';
 import {Icon} from './Icon';
 import {Swipeable} from './Swipeable';
+import {useIconSize} from '../theme/scale';
 
 type Props = {
   message: Message; query?: string; onLongPress: () => void; onRetry: () => void;
@@ -34,6 +35,7 @@ const STATE_LABEL = {received: '', sending: 'Sending…', sent: 'Sent', delivere
 
 export const MessageBubble = React.memo(function Bubble({message: m, query, onLongPress, onRetry, selecting = false, selected = false, onPress, showSender = false, onReply, onCopy, onDelete}: Props) {
   const {scheme, tones} = useScheme();
+  const iconSize = useIconSize();
   const onAction = (e: AccessibilityActionEvent) => {
     const name = e.nativeEvent.actionName;
     if (name === 'reply') onReply?.();
@@ -92,7 +94,7 @@ export const MessageBubble = React.memo(function Bubble({message: m, query, onLo
           <Image key={uri} source={{uri}} style={styles.image} resizeMode="cover" accessibilityLabel="MMS image" />
         ))}
         {!!m.body && (
-          <Text style={[TYPE.bodyLarge, {color: fg}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER} selectable={!selecting}>
+          <Text style={[TYPE.bodyLarge, {color: fg}]} selectable={!selecting}>
             {renderBody()}
           </Text>
         )}
@@ -103,20 +105,20 @@ export const MessageBubble = React.memo(function Bubble({message: m, query, onLo
             accessibilityRole="button"
             accessibilityLabel={`Copy code ${m.otp.code}`}
             style={[styles.otpChip, {backgroundColor: otpTone.container}]}>
-            <Icon name="copy" size={18} color={otpTone.onContainer} />
-            <Text style={[TYPE.labelLarge, {color: otpTone.onContainer}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>Copy {m.otp.code}</Text>
+            <Icon name="copy" size={iconSize(18)} color={otpTone.onContainer} />
+            <Text style={[TYPE.labelLarge, styles.shrink, {color: otpTone.onContainer}]}>Copy {m.otp.code}</Text>
           </Pressable>
         )}
       </Pressable>
       <View style={[styles.meta, mine && styles.metaRight]}>
-        <Text style={[TYPE.labelSmall, {color: m.state === 'failed' ? scheme.error : scheme.onSurfaceVariant}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>
+        <Text style={[TYPE.labelSmall, styles.shrink, {color: m.state === 'failed' ? scheme.error : scheme.onSurfaceVariant}]}>
           {showSender && !mine ? `${m.address} · ` : ''}{shortTime(m.date)}{STATE_LABEL[m.state] ? ` · ${STATE_LABEL[m.state]}` : ''}
         </Text>
-        {m.state === 'delivered' && <Icon name="doneAll" size={14} color={scheme.primary} />}
+        {m.state === 'delivered' && <Icon name="doneAll" size={iconSize(14)} color={scheme.primary} />}
         {m.state === 'failed' && (
           <Pressable onPress={onRetry} accessibilityRole="button" accessibilityLabel="Retry sending" style={styles.retry}>
-            <Icon name="error" size={16} color={scheme.error} />
-            <Text style={[TYPE.labelMedium, {color: scheme.primary}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>Retry</Text>
+            <Icon name="error" size={iconSize(16)} color={scheme.error} />
+            <Text style={[TYPE.labelMedium, {color: scheme.primary}]}>Retry</Text>
           </Pressable>
         )}
       </View>
@@ -133,9 +135,10 @@ const styles = StyleSheet.create({
   mine: {borderBottomRightRadius: 6},
   theirs: {borderBottomLeftRadius: 6},
   otp: {fontWeight: '700', letterSpacing: 1},
-  otpChip: {flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingHorizontal: 12, minHeight: 48, borderRadius: 24},
+  otpChip: {flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 4, minHeight: 48, borderRadius: 24},
+  shrink: {flexShrink: 1},
   image: {width: 220, height: 220, borderRadius: 12},
-  meta: {flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2, paddingHorizontal: 6},
+  meta: {flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 4, marginTop: 2, paddingHorizontal: 6},
   metaRight: {justifyContent: 'flex-end'},
   retry: {flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 48, paddingHorizontal: 8},
 });

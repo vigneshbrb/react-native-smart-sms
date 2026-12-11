@@ -9,7 +9,7 @@ import {api} from '../data/api';
 import type {ContactSuggestion} from '../data/types';
 import NativeSmsRole from '../native/NativeSmsRole';
 import {useScheme} from '../theme/ThemeProvider';
-import {MAX_FONT_MULTIPLIER, MIN_TOUCH, SPACE, TYPE} from '../theme/tokens';
+import {MIN_TOUCH, SPACE, TYPE} from '../theme/tokens';
 import {ic} from '../components/Icon';
 import {Avatar} from '../components/Avatar';
 import {BarAction} from '../components/BarAction';
@@ -108,7 +108,7 @@ export function Compose({route, navigation}: Props) {
     <>
       {!recipient && !granted && (
         <View style={styles.permission} testID="contacts-permission">
-          <Text style={[TYPE.bodyMedium, muted, styles.flex]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>
+          <Text style={[TYPE.bodyMedium, muted, styles.flex]}>
             Allow contacts to find people by name.
           </Text>
           <Button onPress={askContacts} accessibilityLabel="Allow contacts access" contentStyle={styles.minTouch} compact>
@@ -120,13 +120,13 @@ export function Compose({route, navigation}: Props) {
         <Pressable onPress={() => pick({number: raw, name: '', photoUri: null})} accessibilityRole="button"
           accessibilityLabel={`Send to ${raw}`} testID="suggestion-raw" android_ripple={{color: scheme.onSurface + '1F'}} style={styles.rawRow}>
           <Avatar name="" address={raw} photoUri={null} size={40} />
-          <Text style={[TYPE.bodyLarge, {color: scheme.onSurface}, styles.flex]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>
+          <Text style={[TYPE.bodyLarge, {color: scheme.onSurface}, styles.flex]}>
             Send to {raw}
           </Text>
         </Pressable>
       )}
       {!recipient && !raw && results.length > 0 && (
-        <Text style={[TYPE.labelLarge, muted, styles.section]} accessibilityRole="header" maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>
+        <Text style={[TYPE.labelLarge, muted, styles.section]} accessibilityRole="header">
           Recent
         </Text>
       )}
@@ -144,7 +144,7 @@ export function Compose({route, navigation}: Props) {
           <View style={[styles.chip, {backgroundColor: scheme.secondaryContainer}]} testID="recipient-chip"
             accessible accessibilityLabel={`To ${recipient.name ? `${recipient.name}, ${recipient.number}` : recipient.number}`}>
             <Avatar name={recipient.name} address={recipient.number} photoUri={recipient.photoUri} size={32} />
-            <Text style={[TYPE.labelLarge, styles.shrink, {color: scheme.onSecondaryContainer}]} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>
+            <Text style={[TYPE.labelLarge, styles.shrink, {color: scheme.onSecondaryContainer}]} numberOfLines={1}>
               {recipient.name || recipient.number}
             </Text>
             <IconButton icon={ic('close')} size={18} onPress={clearRecipient} iconColor={scheme.onSecondaryContainer}
@@ -157,7 +157,7 @@ export function Compose({route, navigation}: Props) {
               if (results[0] && !showRaw) pick(results[0]);
               else if (looksLikeNumber(raw)) pick({number: raw, name: '', photoUri: null});
             }}
-            placeholderTextColor={scheme.onSurfaceVariant} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER} accessibilityLabel="Recipient"
+            placeholderTextColor={scheme.onSurfaceVariant} accessibilityLabel="Recipient"
             accessibilityHint="Type a name or phone number" testID="to-input" style={input} />
         )}
       </View>
@@ -170,7 +170,7 @@ export function Compose({route, navigation}: Props) {
       )}
       <View style={[styles.compose, {paddingBottom: insets.bottom + 8}]}>
         <TextInput ref={bodyRef} value={body} onChangeText={setBody} placeholder="Text message" multiline autoFocus={!!recipient}
-          placeholderTextColor={scheme.onSurfaceVariant} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER} accessibilityLabel="Message" style={[input, styles.flex]} />
+          placeholderTextColor={scheme.onSurfaceVariant} accessibilityLabel="Message" style={[input, styles.flex]} />
         <IconButton icon={ic('send')} mode="contained" size={24} disabled={!to || !body.trim()} onPress={send}
           containerColor={scheme.primary} iconColor={scheme.onPrimary} accessibilityLabel="Send" style={styles.send} />
       </View>

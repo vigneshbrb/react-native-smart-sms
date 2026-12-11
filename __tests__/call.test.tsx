@@ -27,7 +27,7 @@ describe('dialUri', () => {
 
 describe('callNumber', () => {
   it('opens the dialer with the cleaned number', async () => {
-    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(true);
+    const open = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     await callNumber('+91 98765 43210');
     expect(open).toHaveBeenCalledWith('tel:+919876543210');
     open.mockRestore();

@@ -64,7 +64,7 @@ describe('selection UI', () => {
         {icon: 'delete', label: 'Delete', onPress: onDelete, disabled: true},
       ]} />,
     );
-    expect(r.root.findAll(n => n.props.title === '3 selected').length).toBeGreaterThan(0);
+    expect(r.root.findAll(n => n.props.accessibilityLabel === '3 selected').length).toBeGreaterThan(0);
     const del = r.root.find(n => n.props.testID === 'sel-delete' && n.props.disabled !== undefined);
     expect(del.props.disabled).toBe(true);
   });

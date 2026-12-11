@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react';
 import {Linking, StatusBar} from 'react-native';
-import {NavigationContainer, DefaultTheme, DarkTheme, type LinkingOptions} from '@react-navigation/native';
+import {NavigationContainer, DefaultTheme, DarkTheme, type InitialState, type LinkingOptions} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
 import NativeSmsRole from './native/NativeSmsRole';
@@ -45,7 +45,10 @@ function normalize(url: string): string {
   return `smartsms://compose?address=${encodeURIComponent(decodeURIComponent(m[2]).split(',')[0])}&body=${encodeURIComponent(body)}`;
 }
 
-function Root() {
+/** The JS runtime outlives the Activity, so this survives Android recreating it (font size, display size, bold text). */
+let savedNavigation: InitialState | undefined;
+
+function Root({recreated}: {recreated?: boolean}) {
   const {scheme, dark, reduceMotion} = useScheme();
   const [onboarded, setOnboarded] = useState<boolean | null>(null);
 
@@ -66,7 +69,8 @@ function Root() {
       {!onboarded ? (
         <Onboarding onDone={() => setOnboarded(true)} />
       ) : (
-        <NavigationContainer theme={navTheme} linking={linking}>
+        <NavigationContainer theme={navTheme} linking={linking}
+          initialState={recreated ? savedNavigation : undefined} onStateChange={state => { savedNavigation = state; }}>
           <Stack.Navigator screenOptions={{headerShown: false, animation: reduceMotion ? 'none' : 'default'}}>
             <Stack.Screen name="Inbox" component={Inbox as never} />
             <Stack.Screen name="Thread" component={ThreadScreen as never} />
@@ -80,11 +84,12 @@ function Root() {
   );
 }
 
-export default function App() {
+/** recreated: set by MainActivity when Android rebuilt it, so a fresh launch or notification tap is unaffected. */
+export default function App({recreated}: {recreated?: boolean}) {
   return (
     <SafeAreaProvider>
       <ThemeProvider>
-        <Root />
+        <Root recreated={recreated} />
       </ThemeProvider>
     </SafeAreaProvider>
   );

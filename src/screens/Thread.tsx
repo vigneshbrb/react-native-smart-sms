@@ -1,5 +1,5 @@
 import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
-import {Alert, KeyboardAvoidingView, Platform, Share, StyleSheet, Text, TextInput, ToastAndroid, View, type TextInputInstance} from 'react-native';
+import {Alert, KeyboardAvoidingView, Platform, ScrollView, Share, StyleSheet, Text, TextInput, ToastAndroid, View, type TextInputInstance} from 'react-native';
 import {FlashList} from '@shopify/flash-list';
 import {Appbar, Button, Dialog, IconButton, Portal} from 'react-native-paper';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -7,7 +7,7 @@ import NativeSmsRole from '../native/NativeSmsRole';
 import {api, messageKey, useLive} from '../data/api';
 import {CATEGORY_LABEL, type Category, type Message, type Thread} from '../data/types';
 import {useScheme} from '../theme/ThemeProvider';
-import {MAX_FONT_MULTIPLIER, MIN_TOUCH, SPACE, TYPE} from '../theme/tokens';
+import {MIN_TOUCH, SPACE, TYPE} from '../theme/tokens';
 import {MessageBubble} from '../components/MessageBubble';
 import {Icon, ic} from '../components/Icon';
 import {Pill} from '../components/Pill';
@@ -20,6 +20,7 @@ import {joinBodies, messageDetails, quoteReply, replySnippet, selectedInOrder} f
 import {haptic} from '../util/haptics';
 import {UndoSnackbar} from '../components/UndoSnackbar';
 import {callNumber, canCall} from '../util/call';
+import {useIconSize, useLargeText} from '../theme/scale';
 
 type Params = {threadId: number; address: string; name: string; query?: string; category?: Category | null};
 type Props = {route: {params: Params}; navigation: {goBack: () => void; navigate: (screen: string, params?: object) => void}};
@@ -36,6 +37,8 @@ export function ThreadScreen({route, navigation}: Props) {
   const senders = conv?.senders ?? [address];
   const {scheme} = useScheme();
   const insets = useSafeAreaInsets();
+  const iconSize = useIconSize();
+  const large = useLargeText();
   const [text, setText] = useState('');
   const [limit, setLimit] = useState(100);
   const [replies, setReplies] = useState<string[]>([]);
@@ -176,14 +179,15 @@ export function ThreadScreen({route, navigation}: Props) {
           <BarAction icon="back" label="Back" onPress={navigation.goBack} />
           <Appbar.Content title={name} titleStyle={TYPE.titleLarge}
             subtitle={senders.length > 1 ? senders.join(', ') : name !== address ? address : undefined}
-            titleMaxFontSizeMultiplier={MAX_FONT_MULTIPLIER}
             accessibilityLabel={`${name}${senders.length > 1 ? `, ${senders.length} senders: ${senders.join(', ')}` : ''}${category ? `, ${CATEGORY_LABEL[category]}` : ''}`} />
           {canCall(address, senders) ? (
             <BarAction icon="phone" label={`Call ${name}`} onPress={() => callNumber(address)} testID="thread-call" />
           ) : null}
-          {category ? <View style={styles.headerTag}><CategoryTag category={category} testID="thread-category" /></View> : null}
+          {category && !large ? <View style={styles.headerTag}><CategoryTag category={category} testID="thread-category" /></View> : null}
         </Appbar.Header>
       )}
+      {/* At large text the tag would squeeze the name to a few letters, so it sits under the bar. */}
+      {category && large && !sel.active ? <View style={styles.belowBar}><CategoryTag category={category} testID="thread-category" /></View> : null}
 
       <FlashList
         data={shown}
@@ -218,12 +222,12 @@ export function ThreadScreen({route, navigation}: Props) {
       {replyTo && !machine && (
         <View style={[styles.reply, {backgroundColor: scheme.surfaceContainer, borderLeftColor: scheme.primary}]} testID="reply-preview"
           accessibilityLabel={`Replying to ${replyTo.type === 1 ? name : 'yourself'}: ${replySnippet(replyTo.body)}. The quote is sent with your message.`}>
-          <Icon name="reply" size={20} color={scheme.primary} />
+          <Icon name="reply" size={iconSize(20)} color={scheme.primary} />
           <View style={styles.flex}>
-            <Text style={[TYPE.labelMedium, {color: scheme.primary}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>
+            <Text style={[TYPE.labelMedium, {color: scheme.primary}]}>
               Replying to {replyTo.type === 1 ? name : 'you'}
             </Text>
-            <Text numberOfLines={1} style={[TYPE.bodyMedium, {color: scheme.onSurfaceVariant}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>
+            <Text numberOfLines={1} style={[TYPE.bodyMedium, {color: scheme.onSurfaceVariant}]}>
               {replySnippet(replyTo.body, 80)}
             </Text>
           </View>
@@ -242,7 +246,6 @@ export function ThreadScreen({route, navigation}: Props) {
             placeholderTextColor={scheme.onSurfaceVariant}
             editable={isDefault}
             multiline
-            maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}
             accessibilityLabel="Message"
             style={[TYPE.bodyLarge, styles.input, {backgroundColor: scheme.surfaceContainerHigh, color: scheme.onSurface}]}
           />
@@ -254,16 +257,18 @@ export function ThreadScreen({route, navigation}: Props) {
         bottom={machine ? insets.bottom : 0} />
 
       <Portal>
-        <Dialog visible={!!details} onDismiss={() => setDetails(undefined)} testID="details-dialog">
+        <Dialog visible={!!details} onDismiss={() => setDetails(undefined)} style={styles.dialog} testID="details-dialog">
           <Dialog.Title>Message details</Dialog.Title>
-          <Dialog.Content style={styles.details}>
+          <Dialog.ScrollArea>
+            <ScrollView contentContainerStyle={styles.details}>
             {details && messageDetails(details, name, fullDate).map(d => (
               <View key={d.label} accessible accessibilityLabel={`${d.label}: ${d.value}`}>
-                <Text style={[TYPE.labelMedium, {color: scheme.onSurfaceVariant}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>{d.label}</Text>
-                <Text style={[TYPE.bodyLarge, {color: scheme.onSurface}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER} selectable>{d.value}</Text>
+                <Text style={[TYPE.labelMedium, {color: scheme.onSurfaceVariant}]}>{d.label}</Text>
+                <Text style={[TYPE.bodyLarge, {color: scheme.onSurface}]} selectable>{d.value}</Text>
               </View>
             ))}
-          </Dialog.Content>
+            </ScrollView>
+          </Dialog.ScrollArea>
           <Dialog.Actions>
             <Button onPress={() => { setDetails(undefined); sel.clear(); }} contentStyle={styles.dialogBtn}>Close</Button>
           </Dialog.Actions>
@@ -282,7 +287,9 @@ const styles = StyleSheet.create({
   send: {width: MIN_TOUCH, height: MIN_TOUCH, borderRadius: MIN_TOUCH / 2},
   reply: {flexDirection: 'row', alignItems: 'center', gap: SPACE.sm, marginHorizontal: SPACE.sm, marginTop: SPACE.xs, paddingLeft: SPACE.md,
     borderLeftWidth: 4, borderRadius: 12, minHeight: MIN_TOUCH},
-  details: {gap: SPACE.md},
+  belowBar: {paddingHorizontal: SPACE.lg, paddingBottom: SPACE.xs},
+  dialog: {maxHeight: '85%'},
+  details: {gap: SPACE.md, paddingVertical: SPACE.md},
   dialogBtn: {minHeight: MIN_TOUCH},
   input: {flex: 1, borderRadius: 24, paddingHorizontal: 16, paddingVertical: 10, minHeight: MIN_TOUCH, maxHeight: 160},
 });
