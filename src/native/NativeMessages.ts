@@ -39,6 +39,8 @@ export interface Spec extends TurboModule {
   lookupContact(address: string): Promise<Object>;
   /** Ranked recipient suggestions (ContactSuggestion[], see src/data/types.ts). Empty query: recents. */
   searchContacts(query: string, limit: number): Promise<Object[]>;
+  /** The conversation (Thread) containing this thread id: a company's sender threads are one. Null if gone. */
+  getConversation(threadId: number): Promise<Object | null>;
 
   readonly onMessagesChanged: CodegenTypes.EventEmitter<MessagesChangedEvent>;
   readonly onClassifyProgress: CodegenTypes.EventEmitter<ClassifyProgressEvent>;

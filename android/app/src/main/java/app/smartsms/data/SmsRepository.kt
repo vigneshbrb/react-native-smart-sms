@@ -53,7 +53,17 @@ class SmsRepository(private val context: Context) {
         return latest.values.sortedByDescending { it.date }.drop(offset).take(limit)
     }
 
-    fun messages(threadId: Long, offset: Int, limit: Int): List<Message> {
+    fun messages(threadId: Long, offset: Int, limit: Int): List<Message> = messages(listOf(threadId), offset, limit)
+
+    /** Messages of several threads (a grouped conversation), merged newest first. */
+    fun messages(threadIds: Collection<Long>, offset: Int, limit: Int): List<Message> {
+        if (threadIds.size == 1) return threadMessages(threadIds.first(), offset, limit)
+        // Each thread contributes at most offset+limit newest messages; merge and page.
+        return threadIds.distinct().flatMap { threadMessages(it, 0, offset + limit) }
+            .sortedByDescending { it.date }.drop(offset).take(limit)
+    }
+
+    private fun threadMessages(threadId: Long, offset: Int, limit: Int): List<Message> {
         val out = mutableListOf<Message>()
         cr.query(Sms.CONTENT_URI, arrayOf(Sms._ID, Sms.THREAD_ID, Sms.ADDRESS, Sms.BODY, Sms.DATE, Sms.TYPE, Sms.READ, Sms.STATUS),
             "${Sms.THREAD_ID}=?", arrayOf(threadId.toString()), "${Sms.DATE} DESC")?.use { c ->
@@ -160,6 +170,8 @@ class SmsRepository(private val context: Context) {
     }
 
     /** All message keys of a thread, without loading bodies. */
+    fun messageKeys(threadIds: Collection<Long>): List<String> = threadIds.distinct().flatMap(::messageKeys)
+
     fun messageKeys(threadId: Long): List<String> {
         val out = ArrayList<String>()
         val arg = arrayOf(threadId.toString())
@@ -175,6 +187,15 @@ class SmsRepository(private val context: Context) {
     fun threadAddress(threadId: Long): String =
         cr.query(Sms.CONTENT_URI, arrayOf(Sms.ADDRESS), "${Sms.THREAD_ID}=?", arrayOf(threadId.toString()), "${Sms.DATE} DESC LIMIT 1")
             ?.use { if (it.moveToFirst()) it.getString(0) ?: "" else "" } ?: ""
+
+    /** Address of every SMS thread (its newest message's), without loading bodies. */
+    fun threadAddresses(): Map<Long, String> {
+        val out = HashMap<Long, String>()
+        cr.query(Sms.CONTENT_URI, arrayOf(Sms.THREAD_ID, Sms.ADDRESS), null, null, "${Sms.DATE} DESC")?.use { c ->
+            while (c.moveToNext()) { val t = c.getLong(0); if (t !in out) out[t] = c.getString(1) ?: "" }
+        }
+        return out
+    }
 
     private fun mmsAddress(mmsId: Long): String =
         cr.query(Uri.parse("content://mms/$mmsId/addr"), arrayOf("address", "type"), "type=137", null, null)

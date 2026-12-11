@@ -21,6 +21,10 @@ export const CATEGORY_HINT: Record<CategoryFilter, string> = {
 export type Thread = {
   threadId: number; address: string; name: string; photoUri: string | null;
   snippet: string; date: number; unread: number; category: Category | null; lastType: number;
+  /** Every system thread in this conversation (several when one company uses several sender IDs). */
+  threadIds: number[];
+  /** Distinct sender addresses, newest first, e.g. ["JD-HDFCBK-S", "AX-HDFCBK"]. */
+  senders: string[];
 };
 
 export type OtpSpan = {code: string; start: number; end: number};
@@ -33,7 +37,7 @@ export type Message = {
 };
 
 export type CategoryCount = {category: CategoryFilter; total: number; unread: number};
-export type AppSettings = {keyboardOtp: boolean; otpOnLockScreen: boolean; smartReply: boolean};
+export type AppSettings = {keyboardOtp: boolean; otpOnLockScreen: boolean; smartReply: boolean; groupSenders: boolean};
 
 /** A recipient suggestion: one phone number of a contact, or a recent non-contact number (name ""). */
 export type ContactSuggestion = {

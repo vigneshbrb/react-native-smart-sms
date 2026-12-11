@@ -32,8 +32,9 @@ object IncomingPipeline {
         Channels.ensure(context)
         val otp = OtpExtractor.extract(body)
         val contact = Contacts(context).lookup(address)
-        val name = contact?.name ?: address
         val settings = runCatching { Settings(context) }.getOrNull()
+        // Business senders show their company name ("HDFC Bank"), matching the grouped conversation.
+        val name = contact?.name ?: (if (settings?.groupSenders != false) app.smartsms.core.SenderKey.displayName(address) else null) ?: address
 
         if (otp != null) {
             OtpCache.shared.put(OtpCache.Entry(otp.code, name, messageId, System.currentTimeMillis()))

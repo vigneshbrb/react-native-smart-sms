@@ -5,7 +5,7 @@ import {Appbar, IconButton} from 'react-native-paper';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import NativeSmsRole from '../native/NativeSmsRole';
 import {api, messageKey, useLive} from '../data/api';
-import {CATEGORY_LABEL, type Category, type Message} from '../data/types';
+import {CATEGORY_LABEL, type Category, type Message, type Thread} from '../data/types';
 import {useScheme} from '../theme/ThemeProvider';
 import {MAX_FONT_MULTIPLIER, MIN_TOUCH, SPACE, TYPE} from '../theme/tokens';
 import {MessageBubble} from '../components/MessageBubble';
@@ -21,7 +21,12 @@ type Params = {threadId: number; address: string; name: string; query?: string; 
 type Props = {route: {params: Params}; navigation: {goBack: () => void}};
 
 export function ThreadScreen({route, navigation}: Props) {
-  const {threadId, address, name, query, category} = route.params;
+  const {threadId, address, query} = route.params;
+  // A notification or search hit carries one system thread; the conversation may merge several sender IDs.
+  const [conv, setConv] = useState<Thread | null>(null);
+  const name = conv?.name ?? route.params.name;
+  const category = conv ? conv.category : route.params.category;
+  const senders = conv?.senders ?? [address];
   const {scheme} = useScheme();
   const insets = useSafeAreaInsets();
   const [text, setText] = useState('');
@@ -32,7 +37,13 @@ export function ThreadScreen({route, navigation}: Props) {
   const sel = useSelection<string>();
   const deleted = useRef(false);
 
-  const msgs = useLive(() => api.messages(threadId, 0, limit), [] as Message[], threadId);
+  // Machine senders can be a group whose new messages arrive in another member thread, so refresh on every change.
+  const msgs = useLive(() => api.messages(threadId, 0, limit), [] as Message[], machine ? undefined : threadId);
+  useEffect(() => {
+    let alive = true;
+    api.conversation(threadId).then(c => alive && c && setConv(c)).catch(() => {});
+    return () => { alive = false; };
+  }, [threadId, msgs.data]);
   useEffect(() => msgs.refresh(), [limit]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const last = msgs.data[0];
@@ -99,8 +110,10 @@ export function ThreadScreen({route, navigation}: Props) {
       ) : (
         <Appbar.Header statusBarHeight={insets.top} style={{backgroundColor: scheme.surface}}>
           <BarAction icon="back" label="Back" onPress={navigation.goBack} />
-          <Appbar.Content title={name} subtitle={name !== address ? address : undefined} titleStyle={TYPE.titleLarge}
-            titleMaxFontSizeMultiplier={MAX_FONT_MULTIPLIER} accessibilityLabel={`${name}${category ? `, ${CATEGORY_LABEL[category]}` : ''}`} />
+          <Appbar.Content title={name} titleStyle={TYPE.titleLarge}
+            subtitle={senders.length > 1 ? senders.join(', ') : name !== address ? address : undefined}
+            titleMaxFontSizeMultiplier={MAX_FONT_MULTIPLIER}
+            accessibilityLabel={`${name}${senders.length > 1 ? `, ${senders.length} senders: ${senders.join(', ')}` : ''}${category ? `, ${CATEGORY_LABEL[category]}` : ''}`} />
           {category ? <View style={styles.headerTag}><CategoryTag category={category} testID="thread-category" /></View> : null}
         </Appbar.Header>
       )}
@@ -109,11 +122,11 @@ export function ThreadScreen({route, navigation}: Props) {
         data={msgs.data}
         inverted
         keyExtractor={messageKey}
-        extraData={sel.selected}
+        extraData={[sel.selected, senders.length]}
         onEndReached={() => msgs.data.length >= limit && setLimit(limit + 100)}
         contentContainerStyle={styles.list}
         renderItem={({item}) => (
-          <MessageBubble message={item} query={query} selecting={sel.active} selected={sel.selected.has(messageKey(item))}
+          <MessageBubble message={item} query={query} showSender={senders.length > 1} selecting={sel.active} selected={sel.selected.has(messageKey(item))}
             onPress={() => sel.toggle(messageKey(item))} onLongPress={() => sel.toggle(messageKey(item))}
             onRetry={() => api.retry(item.id).catch(() => ToastAndroid.show('Retry failed', ToastAndroid.SHORT))} />
         )}

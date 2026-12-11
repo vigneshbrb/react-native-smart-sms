@@ -10,7 +10,7 @@ import {CATEGORY_TONES} from '../src/theme/tokens';
 
 const thread: Thread = {
   threadId: 1, address: '+919876543210', name: 'Asha', photoUri: null, snippet: 'Are you coming?',
-  date: Date.now(), unread: 2, category: 'PERSONAL', lastType: 1,
+  date: Date.now(), unread: 2, category: 'PERSONAL', lastType: 1, threadIds: [1], senders: ['+919876543210'],
 };
 
 function render(el: React.ReactElement) {
@@ -26,6 +26,14 @@ describe('accessibility', () => {
     const r = render(<ConversationRow thread={thread} onPress={() => {}} onLongPress={() => {}} />);
     const btn = r.root.find(n => n.props.accessibilityRole === 'button' && typeof n.props.accessibilityLabel === 'string');
     expect(btn.props.accessibilityLabel).toMatch(/Asha\. Are you coming\?\. .+\. 2 unread/);
+  });
+
+  it('grouped conversation row says how many senders it merges', () => {
+    const group: Thread = {...thread, name: 'HDFC Bank', address: 'JD-HDFCBK-S', threadIds: [4, 7, 9], senders: ['JD-HDFCBK-S', 'VD-HDFCBK-S', 'AX-HDFCBK']};
+    const r = render(<ConversationRow thread={group} onPress={() => {}} onLongPress={() => {}} />);
+    const btn = r.root.find(n => n.props.accessibilityRole === 'button' && typeof n.props.accessibilityLabel === 'string');
+    expect(btn.props.accessibilityLabel).toMatch(/^HDFC Bank, 3 senders\. /);
+    expect(r.root.findAll(n => n.props.testID === 'sender-count').length).toBeGreaterThan(0);
   });
 
   it('category chips start with All and expose tab state', () => {
