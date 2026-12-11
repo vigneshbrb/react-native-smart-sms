@@ -150,6 +150,19 @@ class SmsRepository(private val context: Context) {
         }
     }
 
+    /**
+     * Marks the newest received SMS across [threadIds] unread (what "Mark as unread" means in Google
+     * Messages). Takes every member thread so a merged company conversation picks its true newest message.
+     */
+    fun markThreadUnread(threadIds: Collection<Long>) {
+        val ids = threadIds.distinct()
+        if (ids.isEmpty()) return
+        val placeholders = ids.joinToString(",") { "?" }
+        val id = cr.query(Sms.CONTENT_URI, arrayOf(Sms._ID), "${Sms.THREAD_ID} IN ($placeholders) AND ${Sms.TYPE}=${Sms.MESSAGE_TYPE_INBOX}",
+            ids.map(Long::toString).toTypedArray(), "${Sms.DATE} DESC")?.use { c -> if (c.moveToFirst()) c.getLong(0) else null } ?: return
+        cr.update(Uri.withAppendedPath(Sms.CONTENT_URI, id.toString()), ContentValues().apply { put(Sms.READ, 0) }, null, null)
+    }
+
     fun markAllRead() {
         cr.update(Sms.CONTENT_URI, ContentValues().apply { put(Sms.READ, 1); put(Sms.SEEN, 1) }, "${Sms.READ}=0", null)
         cr.update(Telephony.Mms.CONTENT_URI, ContentValues().apply { put(Telephony.Mms.READ, 1) }, "${Telephony.Mms.READ}=0", null)
@@ -185,7 +198,7 @@ class SmsRepository(private val context: Context) {
     }
 
     fun threadAddress(threadId: Long): String =
-        cr.query(Sms.CONTENT_URI, arrayOf(Sms.ADDRESS), "${Sms.THREAD_ID}=?", arrayOf(threadId.toString()), "${Sms.DATE} DESC LIMIT 1")
+        cr.query(Sms.CONTENT_URI, arrayOf(Sms.ADDRESS), "${Sms.THREAD_ID}=?", arrayOf(threadId.toString()), "${Sms.DATE} DESC")
             ?.use { if (it.moveToFirst()) it.getString(0) ?: "" else "" } ?: ""
 
     /** Address of every SMS thread (its newest message's), without loading bodies. */

@@ -1,11 +1,12 @@
 import React from 'react';
-import {Image, Pressable, StyleSheet, Text, ToastAndroid, View} from 'react-native';
+import {Image, Pressable, StyleSheet, Text, ToastAndroid, View, type AccessibilityActionEvent} from 'react-native';
 import {useScheme} from '../theme/ThemeProvider';
 import {MAX_FONT_MULTIPLIER, TYPE} from '../theme/tokens';
 import type {Message} from '../data/types';
 import {api} from '../data/api';
 import {highlight, shortTime} from '../util/format';
 import {Icon} from './Icon';
+import {Swipeable} from './Swipeable';
 
 type Props = {
   message: Message; query?: string; onLongPress: () => void; onRetry: () => void;
@@ -13,12 +14,33 @@ type Props = {
   selecting?: boolean; selected?: boolean; onPress?: () => void;
   /** In a conversation that merges several sender IDs, name the one this message came from. */
   showSender?: boolean;
+  /** Swipe right (or the TalkBack "Reply" action) quotes this message above the compose box. Omit where replying is impossible. */
+  onReply?: () => void;
+  /** TalkBack actions for what the selection bar offers. */
+  onCopy?: () => void; onDelete?: () => void;
 };
+
+/** TalkBack custom actions: swipes and the selection bar are hard to reach, so each is offered here too. */
+export function bubbleActions({selecting, selected, reply, copy, del}: {selecting: boolean; selected: boolean; reply: boolean; copy: boolean; del: boolean}) {
+  return [
+    ...(reply && !selecting ? [{name: 'reply', label: 'Reply'}] : []),
+    {name: 'select', label: selected ? 'Deselect' : 'Select'},
+    ...(copy ? [{name: 'copy', label: 'Copy text'}] : []),
+    ...(del ? [{name: 'delete', label: 'Delete'}] : []),
+  ];
+}
 
 const STATE_LABEL = {received: '', sending: 'Sending…', sent: 'Sent', delivered: 'Delivered', failed: 'Not sent'};
 
-export const MessageBubble = React.memo(function Bubble({message: m, query, onLongPress, onRetry, selecting = false, selected = false, onPress, showSender = false}: Props) {
+export const MessageBubble = React.memo(function Bubble({message: m, query, onLongPress, onRetry, selecting = false, selected = false, onPress, showSender = false, onReply, onCopy, onDelete}: Props) {
   const {scheme, tones} = useScheme();
+  const onAction = (e: AccessibilityActionEvent) => {
+    const name = e.nativeEvent.actionName;
+    if (name === 'reply') onReply?.();
+    else if (name === 'select') (selecting ? onPress : onLongPress)?.();
+    else if (name === 'copy') onCopy?.();
+    else if (name === 'delete') onDelete?.();
+  };
   const otpTone = tones.OTP; // OTP code and its Copy button use the OTP category color everywhere
   const mine = m.type !== 1;
   const bg = mine ? scheme.primary : scheme.surfaceContainerHigh;
@@ -54,11 +76,16 @@ export const MessageBubble = React.memo(function Bubble({message: m, query, onLo
   };
 
   return (
+    <Swipeable disabled={selecting || !onReply} threshold={64} maxTravel={80} testID={`bubble-${m.id}`}
+      right={onReply ? {icon: 'reply', color: 'transparent', onColor: scheme.onSurfaceVariant, onSwipe: onReply} : undefined}>
     <View style={[styles.wrap, mine ? styles.right : styles.left, selected && {backgroundColor: scheme.secondaryContainer}]}>
       <Pressable
         onPress={selecting ? onPress : undefined}
         onLongPress={onLongPress}
         accessibilityState={selecting ? {selected} : undefined}
+        accessibilityHint={selecting ? 'Toggles selection.' : `Long press to select.${onReply ? ' Swipe right to reply.' : ''}`}
+        accessibilityActions={bubbleActions({selecting, selected, reply: !!onReply, copy: !!onCopy && !!m.body, del: !!onDelete})}
+        onAccessibilityAction={onAction}
         accessibilityLabel={`${mine ? 'You' : showSender ? `From ${m.address}` : 'Received'}: ${m.body}. ${shortTime(m.date)}. ${STATE_LABEL[m.state]}`}
         style={[styles.bubble, {backgroundColor: bg}, mine ? styles.mine : styles.theirs]}>
         {m.images.map(uri => (
@@ -94,6 +121,7 @@ export const MessageBubble = React.memo(function Bubble({message: m, query, onLo
         )}
       </View>
     </View>
+    </Swipeable>
   );
 });
 

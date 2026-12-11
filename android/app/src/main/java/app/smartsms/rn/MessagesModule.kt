@@ -165,6 +165,10 @@ class MessagesModule(private val ctx: ReactApplicationContext) : NativeMessagesS
         null
     }
 
+    override fun markThreadUnread(threadId: Double, promise: Promise) = async(promise) {
+        requireRole(); repo.markThreadUnread(convs.members(threadId.toLong())); changed(threadId.toLong()); null
+    }
+
     override fun markAllRead(category: String, promise: Promise) = async(promise) {
         requireRole()
         val ids = threadIdsIn(category)

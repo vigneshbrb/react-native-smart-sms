@@ -7,6 +7,10 @@ import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import android.provider.Telephony
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.view.HapticFeedbackConstants
+import com.facebook.react.bridge.UiThreadUtil
 import android.view.autofill.AutofillManager
 import androidx.core.app.NotificationManagerCompat
 import app.smartsms.rn.spec.NativeSmsRoleSpec
@@ -77,6 +81,20 @@ class SmsRoleModule(private val ctx: ReactApplicationContext) : NativeSmsRoleSpe
             }
         }
         return out
+    }
+
+    override fun haptic(kind: String) {
+        val view = ctx.currentActivity?.window?.decorView ?: return
+        val constant = when {
+            kind == "threshold" && Build.VERSION.SDK_INT >= 34 -> HapticFeedbackConstants.GESTURE_THRESHOLD_ACTIVATE
+            kind == "threshold" -> HapticFeedbackConstants.CLOCK_TICK
+            else -> HapticFeedbackConstants.LONG_PRESS
+        }
+        UiThreadUtil.runOnUiThread { view.performHapticFeedback(constant) }
+    }
+
+    override fun copyText(text: String) {
+        ctx.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(ClipData.newPlainText("Message", text))
     }
 
     private fun start(i: Intent) {

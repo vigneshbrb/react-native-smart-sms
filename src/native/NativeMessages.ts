@@ -19,6 +19,8 @@ export interface Spec extends TurboModule {
   /** Every message key ("s<id>" SMS, "m<id>" MMS) in a thread, without bodies. */
   getMessageKeys(threadId: number): Promise<string[]>;
   markThreadsRead(threadIds: ReadonlyArray<number>): Promise<void>;
+  /** Marks the newest received message of the conversation unread. */
+  markThreadUnread(threadId: number): Promise<void>;
   /** Marks every conversation in the tab read. Resolves the number of conversations. */
   markAllRead(category: string): Promise<number>;
   /** Resolves the number of conversations deleted. */
