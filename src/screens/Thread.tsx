@@ -19,6 +19,7 @@ import {deleteTitle, plural, useDeferredDelete, useSelection} from '../util/sele
 import {joinBodies, messageDetails, quoteReply, replySnippet, selectedInOrder} from '../util/messages';
 import {haptic} from '../util/haptics';
 import {UndoSnackbar} from '../components/UndoSnackbar';
+import {callNumber, canCall} from '../util/call';
 
 type Params = {threadId: number; address: string; name: string; query?: string; category?: Category | null};
 type Props = {route: {params: Params}; navigation: {goBack: () => void; navigate: (screen: string, params?: object) => void}};
@@ -177,6 +178,9 @@ export function ThreadScreen({route, navigation}: Props) {
             subtitle={senders.length > 1 ? senders.join(', ') : name !== address ? address : undefined}
             titleMaxFontSizeMultiplier={MAX_FONT_MULTIPLIER}
             accessibilityLabel={`${name}${senders.length > 1 ? `, ${senders.length} senders: ${senders.join(', ')}` : ''}${category ? `, ${CATEGORY_LABEL[category]}` : ''}`} />
+          {canCall(address, senders) ? (
+            <BarAction icon="phone" label={`Call ${name}`} onPress={() => callNumber(address)} testID="thread-call" />
+          ) : null}
           {category ? <View style={styles.headerTag}><CategoryTag category={category} testID="thread-category" /></View> : null}
         </Appbar.Header>
       )}

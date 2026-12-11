@@ -18,6 +18,7 @@ import {SelectionBar} from '../components/SelectionBar';
 import {deleteTitle, plural, useDeferredDelete, useSelection} from '../util/selection';
 import {UndoSnackbar} from '../components/UndoSnackbar';
 import {haptic} from '../util/haptics';
+import {callNumber, canCall} from '../util/call';
 
 type Nav = {navigate: (screen: string, params?: object) => void};
 const PAGE = 50;
@@ -134,7 +135,8 @@ export function Inbox({navigation}: {navigation: Nav}) {
           ...(single ? [{icon: 'label' as const, label: 'Move to category', onPress: () => moveTo(single)}] : []),
           {icon: 'doneAll', label: 'Mark as read', onPress: markSelectedRead, disabled: !perm.role},
           {icon: 'delete', label: 'Delete', onPress: deleteSelected, disabled: !perm.role},
-        ]} />
+        ]} overflow={single && canCall(single.address, single.senders)
+          ? [{icon: 'phone', label: `Call ${single.name}`, onPress: () => { sel.clear(); callNumber(single.address); }}] : []} />
       ) : (
         <Appbar.Header mode="small" statusBarHeight={insets.top} style={{backgroundColor: scheme.surface}}>
           <Appbar.Content title="Messages" titleStyle={TYPE.titleLarge} />
@@ -191,7 +193,8 @@ export function Inbox({navigation}: {navigation: Nav}) {
               : navigation.navigate('Thread', {threadId: item.threadId, address: item.address, name: item.name, category: item.category})}
             onLongPress={() => { if (!sel.active) haptic('longPress'); sel.toggle(item.threadId); }}
             onDelete={perm.role ? () => swipeDelete(item) : undefined}
-            onToggleRead={perm.role ? () => toggleRead(item) : undefined} />
+            onToggleRead={perm.role ? () => toggleRead(item) : undefined}
+            onCall={canCall(item.address, item.senders) ? () => callNumber(item.address) : undefined} />
         )}
       />
 

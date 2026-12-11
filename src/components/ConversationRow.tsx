@@ -16,23 +16,27 @@ type Props = {
   onDelete?: () => void;
   /** Swipe right (start → end), or the TalkBack "Mark as read/unread" action. */
   onToggleRead?: () => void;
+  /** Opens the dialer; only passed for a single personal phone number. */
+  onCall?: () => void;
 };
 
 /** TalkBack custom actions mirroring the swipes and long press. */
-export function rowActions({unread, selected, del, read}: {unread: boolean; selected: boolean; del: boolean; read: boolean}) {
+export function rowActions({unread, selected, del, read, call = false}: {unread: boolean; selected: boolean; del: boolean; read: boolean; call?: boolean}) {
   return [
+    ...(call ? [{name: 'call', label: 'Call'}] : []),
     ...(read ? [{name: 'toggleRead', label: unread ? 'Mark as read' : 'Mark as unread'}] : []),
     ...(del ? [{name: 'delete', label: 'Delete'}] : []),
     {name: 'select', label: selected ? 'Deselect' : 'Select'},
   ];
 }
 
-export const ConversationRow = React.memo(function Row({thread, onPress, onLongPress, selected = false, selecting = false, showCategory = false, onDelete, onToggleRead}: Props) {
+export const ConversationRow = React.memo(function Row({thread, onPress, onLongPress, selected = false, selecting = false, showCategory = false, onDelete, onToggleRead, onCall}: Props) {
   const {scheme} = useScheme();
   const unread = thread.unread > 0;
   const onAction = (e: AccessibilityActionEvent) => {
     const name = e.nativeEvent.actionName;
-    if (name === 'toggleRead') onToggleRead?.();
+    if (name === 'call') onCall?.();
+    else if (name === 'toggleRead') onToggleRead?.();
     else if (name === 'delete') onDelete?.();
     else if (name === 'select') (selecting ? onPress : onLongPress)();
   };
@@ -55,7 +59,7 @@ export const ConversationRow = React.memo(function Row({thread, onPress, onLongP
       accessibilityLabel={a11y}
       accessibilityHint={selecting ? 'Toggles selection.' : 'Opens the conversation. Long press to select.'}
       accessibilityState={selecting ? {selected} : undefined}
-      accessibilityActions={rowActions({unread, selected, del: !!onDelete, read: !!onToggleRead})}
+      accessibilityActions={rowActions({unread, selected, del: !!onDelete, read: !!onToggleRead, call: !!onCall})}
       onAccessibilityAction={onAction}
       style={[styles.row, {backgroundColor: selected ? scheme.secondaryContainer : scheme.background}]}>
       {selected ? (
