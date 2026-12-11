@@ -11,7 +11,7 @@ import {Icon} from '../components/Icon';
 import {BarAction} from '../components/BarAction';
 import {GestureSettingsSection} from '../components/GestureSettingsSection';
 
-export function SettingsScreen({navigation}: {navigation: {goBack: () => void}}) {
+export function SettingsScreen({navigation}: {navigation: {goBack: () => void; navigate?: (screen: string) => void}}) {
   const {scheme, tones} = useScheme();
   const insets = useSafeAreaInsets();
   const [s, setS] = useState<AppSettings | null>(null);
@@ -72,6 +72,11 @@ export function SettingsScreen({navigation}: {navigation: {goBack: () => void}})
       </List.Section>
       <Divider />
       <GestureSettingsSection />
+      <Divider />
+      <List.Section title="Do Not Disturb">
+        <List.Item title="Do Not Disturb" description="Auto-reply, and choose who can notify you while your phone is in Do Not Disturb."
+          titleNumberOfLines={0} descriptionNumberOfLines={0} onPress={() => navigation.navigate?.('DoNotDisturb')} accessibilityRole="button" testID="dnd-entry" />
+      </List.Section>
       <Divider />
       <List.Section title="Categories">
         {CATEGORIES.map(c => (

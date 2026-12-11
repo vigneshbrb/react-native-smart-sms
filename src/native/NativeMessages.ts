@@ -53,6 +53,11 @@ export interface Spec extends TurboModule {
   getSims(threadId: number, address: string, picked: number): Promise<Object>;
   /** Like send, on the given SIM. */
   sendOnSim(address: string, body: string, subId: number): Promise<number>;
+  /** Do Not Disturb mode: {config: DndSettings as JSON, active: is the phone in DND now}. */
+  getDnd(): Promise<Object>;
+  setDnd(config: string): Promise<void>;
+  /** Opens the system's Do Not Disturb settings. */
+  openDndSettings(): void;
 
   readonly onMessagesChanged: CodegenTypes.EventEmitter<MessagesChangedEvent>;
   readonly onClassifyProgress: CodegenTypes.EventEmitter<ClassifyProgressEvent>;

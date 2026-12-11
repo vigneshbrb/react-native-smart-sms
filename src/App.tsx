@@ -11,6 +11,7 @@ import {ThreadScreen} from './screens/Thread';
 import {Compose} from './screens/Compose';
 import {Search} from './screens/Search';
 import {SettingsScreen} from './screens/Settings';
+import {DoNotDisturbScreen} from './screens/DoNotDisturb';
 import {api} from './data/api';
 
 const Stack = createNativeStackNavigator();
@@ -77,6 +78,7 @@ function Root({recreated}: {recreated?: boolean}) {
             <Stack.Screen name="Compose" component={Compose as never} />
             <Stack.Screen name="Search" component={Search as never} />
             <Stack.Screen name="Settings" component={SettingsScreen as never} />
+            <Stack.Screen name="DoNotDisturb" component={DoNotDisturbScreen as never} />
           </Stack.Navigator>
         </NavigationContainer>
       )}

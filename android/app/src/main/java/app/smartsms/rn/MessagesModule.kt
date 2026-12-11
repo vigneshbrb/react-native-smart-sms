@@ -1,5 +1,6 @@
 package app.smartsms.rn
 
+import android.content.Intent
 import android.provider.Telephony.Sms
 import app.smartsms.core.BulkIds
 import app.smartsms.core.Category
@@ -7,6 +8,7 @@ import app.smartsms.core.OtpExtractor
 import app.smartsms.core.SimChoice
 import app.smartsms.data.Contacts
 import app.smartsms.data.Conversations
+import app.smartsms.data.DndStore
 import app.smartsms.data.MetadataDb
 import app.smartsms.data.Settings
 import app.smartsms.data.SmsRepository
@@ -16,6 +18,7 @@ import app.smartsms.notify.OtpNotifier
 import app.smartsms.otp.ClipboardOtp
 import app.smartsms.rn.spec.NativeMessagesSpec
 import app.smartsms.smartreply.SmartReplyEngine
+import app.smartsms.sms.Dnd
 import app.smartsms.sms.RoleState
 import app.smartsms.sms.SmsSender
 import app.smartsms.work.SmartSmsJobService
@@ -84,7 +87,10 @@ class MessagesModule(private val ctx: ReactApplicationContext) : NativeMessagesS
 
     override fun getMessages(threadId: Double, offset: Double, limit: Double, promise: Promise) = async(promise) {
         val out = Arguments.createArray()
-        for (m in repo.messages(convs.members(threadId.toLong()), offset.toInt(), limit.toInt())) out.pushMap(m.toMap())
+        val auto = DndStore(db).autoReplyIds()
+        for (m in repo.messages(convs.members(threadId.toLong()), offset.toInt(), limit.toInt())) out.pushMap(m.toMap().apply {
+            if (!m.isMms && m.id in auto) putBoolean("autoReply", true)
+        })
         out
     }
 
@@ -229,7 +235,10 @@ class MessagesModule(private val ctx: ReactApplicationContext) : NativeMessagesS
 
     override fun startBackfill() { if (RoleState.isDefaultSms(ctx)) SmartSmsJobService.startBackfill(ctx) }
 
-    override fun copyOtp(code: String) = ClipboardOtp.copy(ctx, code)
+    override fun copyOtp(code: String) {
+        ClipboardOtp.copy(ctx, code)
+        OtpNotifier.cancelCode(ctx, code)
+    }
 
     override fun smartReplies(threadId: Double, promise: Promise) = async(promise) {
         val out = Arguments.createArray()
@@ -314,5 +323,24 @@ class MessagesModule(private val ctx: ReactApplicationContext) : NativeMessagesS
         val r = SmsSender(ctx).send(address, body, subId = subId.toInt())
         Events.emit(Events.Event(Events.MESSAGES_CHANGED, r.threadId))
         r.threadId.toDouble()
+    }
+
+    override fun getDnd(promise: Promise) = async(promise) {
+        Dnd.sync(ctx)
+        Arguments.createMap().apply {
+            putString("config", DndStore.encode(DndStore(db).config)); putBoolean("active", Dnd.isActive(ctx))
+        }
+    }
+
+    override fun setDnd(config: String, promise: Promise) = async(promise) {
+        DndStore(db).config = DndStore.decode(config)
+        Dnd.sync(ctx)
+        null
+    }
+
+    override fun openDndSettings() {
+        fun open(action: String) = ctx.startActivity(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        runCatching { open(android.provider.Settings.ACTION_ZEN_MODE_PRIORITY_SETTINGS) }
+            .onFailure { runCatching { open(android.provider.Settings.ACTION_SOUND_SETTINGS) } }
     }
 }

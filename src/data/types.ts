@@ -36,6 +36,8 @@ export type Message = {
   name?: string;
   /** SIM (subscription) that sent or received it; -1 when unknown. */
   subId?: number;
+  /** Sent by Do Not Disturb auto-reply. */
+  autoReply?: boolean;
 };
 
 export type SimStatus = 'READY' | 'NO_SERVICE' | 'AIRPLANE_MODE' | 'NO_SMS';
@@ -56,4 +58,13 @@ export type ContactSuggestion = {
   name: string; number: string; label: string; photoUri: string | null; recent: boolean; contactId: number;
   /** [start, end) offsets of the matched text, for highlighting. */
   nameRanges: [number, number][]; numberRanges: [number, number][];
+};
+
+export type DndPick = {name: string; number: string};
+export type DndSettings = {
+  enabled: boolean; autoReply: boolean; message: string;
+  recipients: 'everyone' | 'contacts' | 'selected'; replyTo: DndPick[];
+  /** 0: once per Do Not Disturb session. */
+  replyAgainMinutes: number;
+  onlyAllowed: boolean; allowed: DndPick[];
 };

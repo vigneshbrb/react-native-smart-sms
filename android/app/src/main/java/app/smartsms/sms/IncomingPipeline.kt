@@ -3,6 +3,7 @@ package app.smartsms.sms
 import android.content.Context
 import android.net.Uri
 import app.smartsms.core.Category
+import app.smartsms.core.DndPolicy
 import app.smartsms.core.OtpCache
 import app.smartsms.core.OtpExtractor
 import app.smartsms.core.SecureLog
@@ -47,11 +48,19 @@ object IncomingPipeline {
         val category = runCatching { Categorizer(context).classifyAndStore(messageId, threadId, address, body, otp) }
             .getOrElse { if (otp != null) Category.OTP else Category.PERSONAL }
 
+        val dnd = Dnd.isActive(context)
+        val dndConfig = runCatching { Dnd.store(context).config }.getOrDefault(DndPolicy.Config())
+
         if (otp == null) {
             val suggestions = if (settings?.smartReply != false && category == Category.PERSONAL)
                 SmartReplyEngine(context).suggest(address, category, body) else emptyList()
-            MessageNotifier.show(context, threadId, address, name, contact?.photoUri, body, date, category, suggestions)
+            MessageNotifier.show(context, threadId, address, name, contact?.photoUri, body, date, category, suggestions,
+                held = DndPolicy.hold(dndConfig, dnd, address, isOtp = false))
         }
+        runCatching {
+            Dnd.maybeAutoReply(context, dndConfig, dnd, DndPolicy.Incoming(address, contact != null, otp != null, category), subId)
+            Dnd.sync(context)
+        }.onFailure { SecureLog.e(TAG, "dnd handling failed", it) }
         Events.emit(Events.Event(Events.MESSAGES_CHANGED, threadId))
     }
 }

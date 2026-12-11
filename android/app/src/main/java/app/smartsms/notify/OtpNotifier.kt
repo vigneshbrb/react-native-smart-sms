@@ -44,5 +44,13 @@ object OtpNotifier {
 
     fun cancel(context: Context, threadId: Long) = NotificationManagerCompat.from(context).cancel(id(threadId))
 
+    /** Dismisses the notification showing [code], once the code has been copied or filled in. */
+    fun cancelCode(context: Context, code: String) {
+        val nm = context.getSystemService(android.app.NotificationManager::class.java) ?: return
+        nm.activeNotifications
+            .filter { it.notification.channelId == Channels.OTP && it.notification.extras.getCharSequence(Notification.EXTRA_TITLE)?.toString() == code }
+            .forEach { nm.cancel(it.tag, it.id) }
+    }
+
     private const val OTP_BASE = 1_000_000L
 }
