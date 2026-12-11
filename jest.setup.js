@@ -42,6 +42,7 @@ jest.mock('./src/native/NativeMessages', () => ({
     smartReplies: jest.fn(() => Promise.resolve([])),
     getSettings: jest.fn(() => Promise.resolve({keyboardOtp: true, otpOnLockScreen: false, smartReply: true, groupSenders: true})),
     setSetting: jest.fn(() => Promise.resolve()),
+    setChoiceSetting: jest.fn(() => Promise.resolve()),
     cancelNotifications: jest.fn(),
     lookupContact: jest.fn(a => Promise.resolve({name: a, photoUri: null})),
     searchContacts: jest.fn(() => Promise.resolve([])),

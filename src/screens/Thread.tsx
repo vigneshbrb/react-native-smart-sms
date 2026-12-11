@@ -21,6 +21,7 @@ import {haptic} from '../util/haptics';
 import {UndoSnackbar} from '../components/UndoSnackbar';
 import {callNumber, canCall} from '../util/call';
 import {useIconSize, useLargeText} from '../theme/scale';
+import {activeSwipes, useGestures} from '../util/gestures';
 
 type Params = {threadId: number; address: string; name: string; query?: string; category?: Category | null};
 type Props = {route: {params: Params}; navigation: {goBack: () => void; navigate: (screen: string, params?: object) => void}};
@@ -45,6 +46,7 @@ export function ThreadScreen({route, navigation}: Props) {
   const isDefault = NativeSmsRole.isDefaultSmsApp();
   const machine = isMachineSender(address);
   const sel = useSelection<string>();
+  const {bubble: bubbleSwipe} = activeSwipes(useGestures());
   const deleted = useRef(false);
   const undoable = useDeferredDelete<string>();
   const [replyTo, setReplyTo] = useState<Message>();
@@ -193,13 +195,14 @@ export function ThreadScreen({route, navigation}: Props) {
         data={shown}
         inverted
         keyExtractor={messageKey}
-        extraData={[sel.selected, senders.length]}
+        extraData={[sel.selected, senders.length, bubbleSwipe]}
         onEndReached={() => msgs.data.length >= limit && setLimit(limit + 100)}
         contentContainerStyle={styles.list}
         renderItem={({item}) => (
           <MessageBubble message={item} query={query} showSender={senders.length > 1} selecting={sel.active} selected={sel.selected.has(messageKey(item))}
             onPress={() => sel.toggle(messageKey(item))} onLongPress={() => longPress(messageKey(item))}
             onReply={canReply ? () => reply(item) : undefined}
+            swipeRight={bubbleSwipe}
             onCopy={() => copy([item])}
             onDelete={isDefault ? () => deleteKeys([messageKey(item)]) : undefined}
             onRetry={() => api.retry(item.id).catch(() => ToastAndroid.show('Retry failed', ToastAndroid.SHORT))} />

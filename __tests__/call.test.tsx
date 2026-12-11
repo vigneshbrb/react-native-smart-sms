@@ -40,8 +40,8 @@ describe('conversation row Call action', () => {
     date: Date.now(), unread: 0, category: 'PERSONAL', lastType: 1, threadIds: [1], senders: ['+919876543210'],
   };
 
-  it('lists Call first only when a call handler is given', () => {
-    expect(rowActions({unread: false, selected: false, del: true, read: true, call: true})[0]).toEqual({name: 'call', label: 'Call'});
+  it('lists Call only when a call handler is given', () => {
+    expect(rowActions({unread: false, selected: false, del: true, read: true, call: true})).toContainEqual({name: 'call', label: 'Call'});
     expect(rowActions({unread: false, selected: false, del: true, read: true}).map(a => a.name)).not.toContain('call');
   });
 

@@ -37,6 +37,8 @@ export interface Spec extends TurboModule {
   smartReplies(threadId: number): Promise<string[]>;
   getSettings(): Promise<Object>;
   setSetting(key: string, value: boolean): Promise<void>;
+  /** String settings with fixed values (swipe gestures); rejects unknown keys or values. */
+  setChoiceSetting(key: string, value: string): Promise<void>;
   cancelNotifications(threadId: number): void;
   lookupContact(address: string): Promise<Object>;
   /** Ranked recipient suggestions (ContactSuggestion[], see src/data/types.ts). Empty query: recents. */

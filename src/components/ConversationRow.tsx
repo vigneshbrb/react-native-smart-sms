@@ -2,7 +2,8 @@ import React from 'react';
 import {Pressable, StyleSheet, Text, View, type AccessibilityActionEvent} from 'react-native';
 import {useScheme} from '../theme/ThemeProvider';
 import {SPACE, TYPE} from '../theme/tokens';
-import {CATEGORY_LABEL, type Thread} from '../data/types';
+import {CATEGORY_LABEL, type InboxSwipe, type Thread} from '../data/types';
+import {swipeFirst, swipeLook} from '../util/gestures';
 import {shortTime} from '../util/format';
 import {Avatar} from './Avatar';
 import {Icon} from './Icon';
@@ -13,25 +14,33 @@ import {useIconSize, useLargeText} from '../theme/scale';
 /** showCategory: draw the category tag (used in the All tab; inside a category it would repeat the chip). */
 type Props = {
   thread: Thread; onPress: () => void; onLongPress: () => void; selected?: boolean; selecting?: boolean; showCategory?: boolean;
-  /** Swipe left (end → start), or the TalkBack "Delete" action. */
+  /** Each is a TalkBack action, and a swipe when the settings choose it. */
   onDelete?: () => void;
-  /** Swipe right (start → end), or the TalkBack "Mark as read/unread" action. */
   onToggleRead?: () => void;
+  onMove?: () => void;
+  /** What swiping left (end → start) and right (start → end) does. */
+  swipeLeft?: InboxSwipe;
+  swipeRight?: InboxSwipe;
   /** Opens the dialer; only passed for a single personal phone number. */
   onCall?: () => void;
 };
 
 /** TalkBack custom actions mirroring the swipes and long press. */
-export function rowActions({unread, selected, del, read, call = false}: {unread: boolean; selected: boolean; del: boolean; read: boolean; call?: boolean}) {
-  return [
-    ...(call ? [{name: 'call', label: 'Call'}] : []),
+export function rowActions({unread, selected, del, read, move = false, call = false, swipeLeft = 'delete', swipeRight = 'read'}: {
+  unread: boolean; selected: boolean; del: boolean; read: boolean; move?: boolean; call?: boolean; swipeLeft?: InboxSwipe; swipeRight?: InboxSwipe;
+}) {
+  const actions = [
     ...(read ? [{name: 'toggleRead', label: unread ? 'Mark as read' : 'Mark as unread'}] : []),
     ...(del ? [{name: 'delete', label: 'Delete'}] : []),
+    ...(move ? [{name: 'move', label: 'Move to category'}] : []),
     {name: 'select', label: selected ? 'Deselect' : 'Select'},
   ];
+  // Turning a swipe off never removes an action here; the settings only decide which come first.
+  const ordered = swipeFirst(actions, [swipeRight, swipeLeft].map(a => (a === 'read' ? 'toggleRead' : a)));
+  return call ? [...ordered, {name: 'call', label: 'Call'}] : ordered;
 }
 
-export const ConversationRow = React.memo(function Row({thread, onPress, onLongPress, selected = false, selecting = false, showCategory = false, onDelete, onToggleRead, onCall}: Props) {
+export const ConversationRow = React.memo(function Row({thread, onPress, onLongPress, selected = false, selecting = false, showCategory = false, onDelete, onToggleRead, onMove, onCall, swipeLeft = 'delete', swipeRight = 'read'}: Props) {
   const {scheme} = useScheme();
   const unread = thread.unread > 0;
   const large = useLargeText();
@@ -41,6 +50,7 @@ export const ConversationRow = React.memo(function Row({thread, onPress, onLongP
     if (name === 'call') onCall?.();
     else if (name === 'toggleRead') onToggleRead?.();
     else if (name === 'delete') onDelete?.();
+    else if (name === 'move') onMove?.();
     else if (name === 'select') (selecting ? onPress : onLongPress)();
   };
   const spam = thread.category === 'SPAM';
@@ -57,10 +67,15 @@ export const ConversationRow = React.memo(function Row({thread, onPress, onLongP
       {senderCount} senders
     </Text>
   );
+  const side = (action: InboxSwipe) => {
+    const run = {delete: onDelete, read: onToggleRead, move: onMove, select: onLongPress, none: undefined}[action];
+    const look = swipeLook(action, scheme, unread);
+    return run && look ? {...look, onSwipe: run} : undefined;
+  };
   return (
-    <Swipeable disabled={selecting} dismissOnLeft threshold={96} maxTravel={160} style={{backgroundColor: scheme.background}}
-      right={onToggleRead ? {icon: unread ? 'markRead' : 'markUnread', color: scheme.primaryContainer, onColor: scheme.onPrimaryContainer, onSwipe: onToggleRead} : undefined}
-      left={onDelete ? {icon: 'delete', color: scheme.error, onColor: scheme.onError, onSwipe: onDelete} : undefined}>
+    <Swipeable disabled={selecting} absorb={!selecting} dismissOnLeft={swipeLeft === 'delete'} dismissOnRight={swipeRight === 'delete'} threshold={96} maxTravel={160} style={{backgroundColor: scheme.background}}
+      right={side(swipeRight)}
+      left={side(swipeLeft)}>
     <Pressable
       onPress={onPress}
       onLongPress={onLongPress}
@@ -69,7 +84,7 @@ export const ConversationRow = React.memo(function Row({thread, onPress, onLongP
       accessibilityLabel={a11y}
       accessibilityHint={selecting ? 'Toggles selection.' : 'Opens the conversation. Long press to select.'}
       accessibilityState={selecting ? {selected} : undefined}
-      accessibilityActions={rowActions({unread, selected, del: !!onDelete, read: !!onToggleRead, call: !!onCall})}
+      accessibilityActions={rowActions({unread, selected, del: !!onDelete, read: !!onToggleRead, move: !!onMove, call: !!onCall, swipeLeft, swipeRight})}
       onAccessibilityAction={onAction}
       style={[styles.row, {backgroundColor: selected ? scheme.secondaryContainer : scheme.background}]}>
       {selected ? (

@@ -241,13 +241,21 @@ class MessagesModule(private val ctx: ReactApplicationContext) : NativeMessagesS
     }
 
     override fun getSettings(promise: Promise) = async(promise) {
-        Arguments.createMap().apply { Settings(db).all().forEach { (k, v) -> putBoolean(k, v) } }
+        Arguments.createMap().apply {
+            Settings(db).all().forEach { (k, v) -> putBoolean(k, v) }
+            Settings(db).choices().forEach { (k, v) -> putString(k, v) }
+        }
     }
 
     override fun setSetting(key: String, value: Boolean, promise: Promise) = async(promise) {
         require(key in Settings.KEYS) { "unknown setting" }
         Settings(db).set(key, value)
         if (key == Settings.GROUP_SENDERS) changed() // the inbox regroups
+        null
+    }
+
+    override fun setChoiceSetting(key: String, value: String, promise: Promise) = async(promise) {
+        Settings(db).setChoice(key, value)
         null
     }
 

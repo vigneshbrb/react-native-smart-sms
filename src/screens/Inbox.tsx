@@ -20,6 +20,7 @@ import {UndoSnackbar} from '../components/UndoSnackbar';
 import {haptic} from '../util/haptics';
 import {callNumber, canCall} from '../util/call';
 import {NO_FONT_CAP} from '../theme/scale';
+import {activeSwipes, useGestures} from '../util/gestures';
 
 type Nav = {navigate: (screen: string, params?: object) => void};
 const PAGE = 50;
@@ -38,6 +39,8 @@ export function Inbox({navigation}: {navigation: Nav}) {
   const [perm, setPerm] = useState({role: true, notif: true, contacts: true});
   const [menuOpen, setMenuOpen] = useState(false);
   const sel = useSelection<number>();
+  const {left: swipeLeft, right: swipeRight} = activeSwipes(useGestures());
+  const rowData = useMemo(() => [sel.selected, swipeLeft, swipeRight], [sel.selected, swipeLeft, swipeRight]);
   const progress = useClassifyProgress();
 
   const checkPerms = useCallback(async () => {
@@ -65,13 +68,13 @@ export function Inbox({navigation}: {navigation: Nav}) {
     [threads.data, undoable.pending],
   );
 
-  // Swipe left: hidden at once, deleted from the phone when the Undo window closes (Gmail-style, no dialog).
+  // Delete from a row: hidden at once, deleted from the phone when the Undo window closes (Gmail-style, no dialog).
   const swipeDelete = useCallback((t: Thread) => {
     undoable.schedule([t.threadId], `Conversation with ${t.name} deleted`, ids =>
       api.deleteThreads(ids).catch(() => ToastAndroid.show('Could not delete', ToastAndroid.SHORT)));
   }, [undoable]);
 
-  // Swipe right: mark read / unread.
+  // Mark read / unread from a row.
   const toggleRead = useCallback((t: Thread) => {
     const done = t.unread > 0 ? api.markThreadsRead([t.threadId]) : api.markThreadUnread(t.threadId);
     done.then(() => ToastAndroid.show(t.unread > 0 ? 'Marked as read' : 'Marked as unread', ToastAndroid.SHORT))
@@ -186,7 +189,7 @@ export function Inbox({navigation}: {navigation: Nav}) {
               action={filter === 'ALL' && perm.role ? 'Start chat' : undefined} onAction={() => navigation.navigate('Compose')} />
           )
         }
-        extraData={sel.selected}
+        extraData={rowData}
         renderItem={({item}) => (
           <ConversationRow thread={item} showCategory={filter === 'ALL'} selecting={sel.active} selected={sel.selected.has(item.threadId)}
             onPress={() => sel.active
@@ -195,6 +198,7 @@ export function Inbox({navigation}: {navigation: Nav}) {
             onLongPress={() => { if (!sel.active) haptic('longPress'); sel.toggle(item.threadId); }}
             onDelete={perm.role ? () => swipeDelete(item) : undefined}
             onToggleRead={perm.role ? () => toggleRead(item) : undefined}
+            onMove={() => moveTo(item)} swipeLeft={swipeLeft} swipeRight={swipeRight}
             onCall={canCall(item.address, item.senders) ? () => callNumber(item.address) : undefined} />
         )}
       />
