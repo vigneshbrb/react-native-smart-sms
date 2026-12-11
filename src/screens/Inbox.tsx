@@ -1,7 +1,7 @@
 import React, {useCallback, useEffect, useState} from 'react';
 import {Alert, AppState, PermissionsAndroid, StyleSheet, Text, ToastAndroid, View} from 'react-native';
 import {FlashList} from '@shopify/flash-list';
-import {Appbar, FAB, Menu, ProgressBar} from 'react-native-paper';
+import {Appbar, Button, Dialog, FAB, List, Menu, Portal, ProgressBar} from 'react-native-paper';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import NativeSmsRole from '../native/NativeSmsRole';
 import {api, useClassifyProgress, useLive} from '../data/api';
@@ -50,14 +50,13 @@ export function Inbox({navigation}: {navigation: Nav}) {
   const counts = useLive(() => api.counts(), [] as CategoryCount[]);
   useEffect(() => threads.refresh(), [filter, limit]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const moveTo = (t: Thread) => {
-    Alert.alert('Move to category', `Future messages from ${t.name} will go here too.`, [
-      ...CATEGORY_FILTERS.filter((c): c is Category => c !== 'ALL' && c !== t.category).map(c => ({
-        text: CATEGORY_LABEL[c],
-        onPress: () => { api.setCategory(t.threadId, t.address, c); sel.clear(); },
-      })),
-      {text: 'Cancel', style: 'cancel' as const},
-    ]);
+  // A dialog, not Alert: Android alerts show at most 3 buttons, which hid most categories and Cancel.
+  const [moving, setMoving] = useState<Thread>();
+  const moveTo = (t: Thread) => setMoving(t);
+  const confirmMove = (c: Category) => {
+    if (moving) api.setCategory(moving.threadId, moving.address, c);
+    setMoving(undefined);
+    sel.clear();
   };
 
   const changeFilter = (c: CategoryFilter) => {
@@ -165,6 +164,26 @@ export function Inbox({navigation}: {navigation: Nav}) {
         style={[styles.fab, {bottom: insets.bottom + 16, backgroundColor: scheme.primaryContainer}]}
         color={scheme.onPrimaryContainer} disabled={!perm.role} visible={!sel.active}
         onPress={() => navigation.navigate('Compose')} accessibilityLabel="Start a new conversation" />
+
+      <Portal>
+        <Dialog visible={!!moving} onDismiss={() => setMoving(undefined)} testID="move-dialog">
+          <Dialog.Title>Move to category</Dialog.Title>
+          <Dialog.Content>
+            <Text style={[TYPE.bodyMedium, {color: scheme.onSurfaceVariant}]}>
+              Future messages from {moving?.name} will go here too.
+            </Text>
+          </Dialog.Content>
+          <Dialog.ScrollArea style={styles.moveList}>
+            {CATEGORY_FILTERS.filter((c): c is Category => c !== 'ALL' && c !== moving?.category).map(c => (
+              <List.Item key={c} title={CATEGORY_LABEL[c]} onPress={() => confirmMove(c)}
+                accessibilityRole="button" testID={`move-${c}`} />
+            ))}
+          </Dialog.ScrollArea>
+          <Dialog.Actions>
+            <Button onPress={() => setMoving(undefined)}>Cancel</Button>
+          </Dialog.Actions>
+        </Dialog>
+      </Portal>
     </View>
   );
 }
@@ -174,4 +193,5 @@ const styles = StyleSheet.create({
   fab: {position: 'absolute', right: 16},
   empty: {textAlign: 'center', marginTop: 64},
   progress: {paddingHorizontal: 16, gap: 4, paddingBottom: 4},
+  moveList: {paddingHorizontal: 0},
 });

@@ -9,7 +9,7 @@ type Props = {value: CategoryFilter; onChange: (c: CategoryFilter) => void; coun
 export function CategoryChips({value, onChange, counts}: Props) {
   const unread = (c: CategoryFilter) => counts.find(x => x.category === c)?.unread ?? 0;
   return (
-    <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.row} accessibilityRole="tablist">
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.bar} contentContainerStyle={styles.row} accessibilityRole="tablist">
       {CATEGORY_FILTERS.map(c => {
         const n = unread(c);
         const label = n > 0 ? `${CATEGORY_LABEL[c]} ${n > 99 ? '99+' : n}` : CATEGORY_LABEL[c];
@@ -34,6 +34,8 @@ export function CategoryChips({value, onChange, counts}: Props) {
 }
 
 const styles = StyleSheet.create({
+  // ScrollView defaults to flexGrow: 1; without this the chips stretch to share the inbox height.
+  bar: {flexGrow: 0},
   row: {paddingHorizontal: 12, paddingVertical: 8, gap: 8},
   chip: {minHeight: 40, justifyContent: 'center'},
 });
