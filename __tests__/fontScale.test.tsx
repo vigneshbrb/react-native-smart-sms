@@ -24,7 +24,7 @@ const thread: Thread = {
   date: Date.UTC(2026, 0, 2), unread: 120, category: 'TRANSACTIONS', lastType: 1, threadIds: [4, 7], senders: ['JD-HDFCBK-S', 'AX-HDFCBK'],
 };
 const otpMessage: Message = {
-  id: 1, threadId: 4, address: 'JD-HDFCBK-S', name: null, body: 'Your OTP is 482913', date: Date.UTC(2026, 0, 2), type: 1,
+  id: 1, threadId: 4, address: 'JD-HDFCBK-S', name: null, body: 'Your OTP is 482913', date: Date.now(), type: 1, // fresh, so the Copy button shows
   read: true, state: 'received', otp: {code: '482913', start: 12, end: 18}, images: [], isMms: false,
 } as unknown as Message;
 
