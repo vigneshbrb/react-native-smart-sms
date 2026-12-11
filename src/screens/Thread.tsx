@@ -19,6 +19,8 @@ import {deleteTitle, plural, useDeferredDelete, useSelection} from '../util/sele
 import {joinBodies, messageDetails, quoteReply, replySnippet, selectedInOrder} from '../util/messages';
 import {haptic} from '../util/haptics';
 import {UndoSnackbar} from '../components/UndoSnackbar';
+import {Launch, SendEntrance, useLaunch} from '../components/SendMotion';
+import {useSendTracker} from '../util/sendStatus';
 
 type Params = {threadId: number; address: string; name: string; query?: string; category?: Category | null};
 type Props = {route: {params: Params}; navigation: {goBack: () => void; navigate: (screen: string, params?: object) => void}};
@@ -62,6 +64,10 @@ export function ThreadScreen({route, navigation}: Props) {
   useEffect(() => msgs.refresh(), [limit]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const last = msgs.data[0];
+  const tracker = useSendTracker(msgs.data, msgs.loading);
+  const launch = useLaunch();
+  const newestMine = shown.find(m => m.type !== 1);
+  const latestKey = newestMine && messageKey(newestMine);
   // Opening the thread (and every new incoming message while open) marks it read.
   useEffect(() => {
     api.cancelNotifications(threadId);
@@ -81,6 +87,7 @@ export function ThreadScreen({route, navigation}: Props) {
   const send = async () => {
     const typed = text.trim();
     if (!typed) return;
+    launch.play();
     const quoted = replyTo;
     setText('');
     setReplies([]);
@@ -185,16 +192,18 @@ export function ThreadScreen({route, navigation}: Props) {
         data={shown}
         inverted
         keyExtractor={messageKey}
-        extraData={[sel.selected, senders.length]}
+        extraData={[sel.selected, senders.length, latestKey]}
         onEndReached={() => msgs.data.length >= limit && setLimit(limit + 100)}
         contentContainerStyle={styles.list}
         renderItem={({item}) => (
-          <MessageBubble message={item} query={query} showSender={senders.length > 1} selecting={sel.active} selected={sel.selected.has(messageKey(item))}
+          <SendEntrance id={messageKey(item)} enter={tracker.isFresh(messageKey(item))} onEnter={tracker.entered}>
+          <MessageBubble message={item} latest={messageKey(item) === latestKey} query={query} showSender={senders.length > 1} selecting={sel.active} selected={sel.selected.has(messageKey(item))}
             onPress={() => sel.toggle(messageKey(item))} onLongPress={() => longPress(messageKey(item))}
             onReply={canReply ? () => reply(item) : undefined}
             onCopy={() => copy([item])}
             onDelete={isDefault ? () => deleteKeys([messageKey(item)]) : undefined}
             onRetry={() => api.retry(item.id).catch(() => ToastAndroid.show('Retry failed', ToastAndroid.SHORT))} />
+          </SendEntrance>
         )}
       />
 
@@ -242,8 +251,10 @@ export function ThreadScreen({route, navigation}: Props) {
             accessibilityLabel="Message"
             style={[TYPE.bodyLarge, styles.input, {backgroundColor: scheme.surfaceContainerHigh, color: scheme.onSurface}]}
           />
+          <Launch style={launch.style}>
           <IconButton icon={ic('send')} mode="contained" size={24} disabled={!isDefault || !text.trim()} onPress={send}
             containerColor={scheme.primary} iconColor={scheme.onPrimary} accessibilityLabel="Send" style={styles.send} />
+          </Launch>
         </View>
       )}
       <UndoSnackbar visible={undoable.visible} label={undoable.label} onUndo={undoable.undo} onDismiss={undoable.flush}

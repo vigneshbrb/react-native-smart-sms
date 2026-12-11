@@ -3,10 +3,11 @@ import {Image, Pressable, StyleSheet, Text, ToastAndroid, View, type Accessibili
 import {useScheme} from '../theme/ThemeProvider';
 import {MAX_FONT_MULTIPLIER, TYPE} from '../theme/tokens';
 import type {Message} from '../data/types';
-import {api} from '../data/api';
+import {api, messageKey} from '../data/api';
 import {highlight, shortTime} from '../util/format';
 import {Icon} from './Icon';
 import {Swipeable} from './Swipeable';
+import {StatusIcon} from './SendMotion';
 
 type Props = {
   message: Message; query?: string; onLongPress: () => void; onRetry: () => void;
@@ -18,6 +19,8 @@ type Props = {
   onReply?: () => void;
   /** TalkBack actions for what the selection bar offers. */
   onCopy?: () => void; onDelete?: () => void;
+  /** The newest outgoing message carries the delivery indicator (sending and failed ones always do). */
+  latest?: boolean;
 };
 
 /** TalkBack custom actions: swipes and the selection bar are hard to reach, so each is offered here too. */
@@ -32,7 +35,7 @@ export function bubbleActions({selecting, selected, reply, copy, del}: {selectin
 
 const STATE_LABEL = {received: '', sending: 'Sending…', sent: 'Sent', delivered: 'Delivered', failed: 'Not sent'};
 
-export const MessageBubble = React.memo(function Bubble({message: m, query, onLongPress, onRetry, selecting = false, selected = false, onPress, showSender = false, onReply, onCopy, onDelete}: Props) {
+export const MessageBubble = React.memo(function Bubble({message: m, query, onLongPress, onRetry, selecting = false, selected = false, onPress, showSender = false, onReply, onCopy, onDelete, latest = false}: Props) {
   const {scheme, tones} = useScheme();
   const onAction = (e: AccessibilityActionEvent) => {
     const name = e.nativeEvent.actionName;
@@ -112,10 +115,9 @@ export const MessageBubble = React.memo(function Bubble({message: m, query, onLo
         <Text style={[TYPE.labelSmall, {color: m.state === 'failed' ? scheme.error : scheme.onSurfaceVariant}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>
           {showSender && !mine ? `${m.address} · ` : ''}{shortTime(m.date)}{STATE_LABEL[m.state] ? ` · ${STATE_LABEL[m.state]}` : ''}
         </Text>
-        {m.state === 'delivered' && <Icon name="doneAll" size={14} color={scheme.primary} />}
+        {mine && (latest || m.state === 'sending' || m.state === 'failed') && <StatusIcon id={messageKey(m)} state={m.state} />}
         {m.state === 'failed' && (
           <Pressable onPress={onRetry} accessibilityRole="button" accessibilityLabel="Retry sending" style={styles.retry}>
-            <Icon name="error" size={16} color={scheme.error} />
             <Text style={[TYPE.labelMedium, {color: scheme.primary}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>Retry</Text>
           </Pressable>
         )}
@@ -137,5 +139,5 @@ const styles = StyleSheet.create({
   image: {width: 220, height: 220, borderRadius: 12},
   meta: {flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2, paddingHorizontal: 6},
   metaRight: {justifyContent: 'flex-end'},
-  retry: {flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 48, paddingHorizontal: 8},
+  retry: {flexDirection: 'row', alignItems: 'center', justifyContent: 'center', minHeight: 48, minWidth: 48, paddingHorizontal: 8},
 });
