@@ -1,11 +1,13 @@
 import React from 'react';
 import {Image, Pressable, StyleSheet, Text, ToastAndroid, View, type AccessibilityActionEvent} from 'react-native';
+import {Button} from 'react-native-paper';
 import {useScheme} from '../theme/ThemeProvider';
 import {MAX_FONT_MULTIPLIER, TYPE} from '../theme/tokens';
 import type {Message} from '../data/types';
 import {api} from '../data/api';
 import {highlight, shortTime} from '../util/format';
-import {Icon} from './Icon';
+import {useOtpFresh} from '../util/otp';
+import {Icon, ic} from './Icon';
 import {Swipeable} from './Swipeable';
 
 type Props = {
@@ -33,7 +35,7 @@ export function bubbleActions({selecting, selected, reply, copy, del}: {selectin
 const STATE_LABEL = {received: '', sending: 'Sending…', sent: 'Sent', delivered: 'Delivered', failed: 'Not sent'};
 
 export const MessageBubble = React.memo(function Bubble({message: m, query, onLongPress, onRetry, selecting = false, selected = false, onPress, showSender = false, onReply, onCopy, onDelete}: Props) {
-  const {scheme, tones} = useScheme();
+  const {scheme} = useScheme();
   const onAction = (e: AccessibilityActionEvent) => {
     const name = e.nativeEvent.actionName;
     if (name === 'reply') onReply?.();
@@ -41,7 +43,7 @@ export const MessageBubble = React.memo(function Bubble({message: m, query, onLo
     else if (name === 'copy') onCopy?.();
     else if (name === 'delete') onDelete?.();
   };
-  const otpTone = tones.OTP; // OTP code and its Copy button use the OTP category color everywhere
+  const otp = useOtpFresh(m.otp ? m.date : undefined) ? m.otp : undefined; // an expired code is plain text
   const mine = m.type !== 1;
   const bg = mine ? scheme.primary : scheme.surfaceContainerHigh;
   const fg = mine ? scheme.onPrimary : scheme.onSurface;
@@ -53,14 +55,14 @@ export const MessageBubble = React.memo(function Bubble({message: m, query, onLo
   };
 
   const renderBody = () => {
-    if (!m.otp) {
+    if (!otp) {
       return highlight(m.body, query ?? '').map((c, i) => (
         <Text key={i} style={c.hit ? {backgroundColor: scheme.tertiaryContainer, color: scheme.onTertiaryContainer} : undefined}>
           {c.text}
         </Text>
       ));
     }
-    const {start, end, code} = m.otp;
+    const {start, end, code} = otp;
     return [
       <Text key="a">{m.body.slice(0, start)}</Text>,
       <Text
@@ -68,8 +70,8 @@ export const MessageBubble = React.memo(function Bubble({message: m, query, onLo
         onPress={() => copyOtp(code)}
         accessibilityRole="button"
         accessibilityLabel={`One-time password ${code.split('').join(' ')}. Tap to copy.`}
-        style={[styles.otp, {backgroundColor: otpTone.container, color: otpTone.onContainer}]}>
-        {' '}{m.body.slice(start, end)}{' '}
+        style={styles.otp}>
+        {m.body.slice(start, end)}
       </Text>,
       <Text key="b">{m.body.slice(end)}</Text>,
     ];
@@ -96,16 +98,17 @@ export const MessageBubble = React.memo(function Bubble({message: m, query, onLo
             {renderBody()}
           </Text>
         )}
-        {m.otp && (
-          <Pressable
-            onPress={() => copyOtp(m.otp!.code)}
-            android_ripple={{color: otpTone.onContainer + '1F'}}
-            accessibilityRole="button"
-            accessibilityLabel={`Copy code ${m.otp.code}`}
-            style={[styles.otpChip, {backgroundColor: otpTone.container}]}>
-            <Icon name="copy" size={18} color={otpTone.onContainer} />
-            <Text style={[TYPE.labelLarge, {color: otpTone.onContainer}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>Copy {m.otp.code}</Text>
-          </Pressable>
+        {otp && (
+          <Button
+            mode="contained-tonal"
+            icon={ic('copy')}
+            onPress={() => copyOtp(otp.code)}
+            accessibilityLabel={`Copy code ${otp.code}`}
+            maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}
+            style={styles.otpButton}
+            contentStyle={styles.otpButtonContent}>
+            Copy {otp.code}
+          </Button>
         )}
       </Pressable>
       <View style={[styles.meta, mine && styles.metaRight]}>
@@ -133,7 +136,8 @@ const styles = StyleSheet.create({
   mine: {borderBottomRightRadius: 6},
   theirs: {borderBottomLeftRadius: 6},
   otp: {fontWeight: '700', letterSpacing: 1},
-  otpChip: {flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingHorizontal: 12, minHeight: 48, borderRadius: 24},
+  otpButton: {alignSelf: 'flex-start', borderRadius: 24},
+  otpButtonContent: {minHeight: 48},
   image: {width: 220, height: 220, borderRadius: 12},
   meta: {flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2, paddingHorizontal: 6},
   metaRight: {justifyContent: 'flex-end'},
