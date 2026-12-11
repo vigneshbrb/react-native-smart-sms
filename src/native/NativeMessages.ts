@@ -44,6 +44,14 @@ export interface Spec extends TurboModule {
   /** The conversation (Thread) containing this thread id: a company's sender threads are one. Null if gone. */
   getConversation(threadId: number): Promise<Object | null>;
 
+  /**
+   * {sims: Sim[], selected, preferred} (see src/data/types.ts). threadId < 0: look history up by
+   * address. picked: subscription chosen on screen, -1 for none.
+   */
+  getSims(threadId: number, address: string, picked: number): Promise<Object>;
+  /** Like send, on the given SIM. */
+  sendOnSim(address: string, body: string, subId: number): Promise<number>;
+
   readonly onMessagesChanged: CodegenTypes.EventEmitter<MessagesChangedEvent>;
   readonly onClassifyProgress: CodegenTypes.EventEmitter<ClassifyProgressEvent>;
 }

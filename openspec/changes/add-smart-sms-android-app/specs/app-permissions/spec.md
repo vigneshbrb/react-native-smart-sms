@@ -7,11 +7,11 @@ Defines which permissions the app asks for, when and why, and how it coexists wi
 ## ADDED Requirements
 
 ### Requirement: Permission set
-The app SHALL request only: default SMS role (which covers SMS/MMS send, receive and read), READ_CONTACTS and POST_NOTIFICATIONS. It SHALL NOT request location, storage, phone-call, microphone, camera, accessibility or overlay permissions.
+The app SHALL request only: default SMS role (which covers SMS/MMS send, receive and read), READ_CONTACTS, POST_NOTIFICATIONS and READ_PHONE_STATE (only to list the active SIMs and their service state for dual-SIM sending; granted with the SMS role). It SHALL NOT request location, storage, phone-call, microphone, camera, accessibility or overlay permissions.
 
 #### Scenario: Manifest audit
 - **WHEN** the release merged manifest is inspected
-- **THEN** only SMS/MMS, READ_CONTACTS, POST_NOTIFICATIONS and RECEIVE_BOOT_COMPLETED permissions are listed
+- **THEN** only SMS/MMS, READ_CONTACTS, POST_NOTIFICATIONS, READ_PHONE_STATE and RECEIVE_BOOT_COMPLETED permissions are listed
 
 ### Requirement: Onboarding order with rationale
 On first launch the app SHALL show a short screen explaining each permission before asking: default SMS role first, then notifications, then contacts.

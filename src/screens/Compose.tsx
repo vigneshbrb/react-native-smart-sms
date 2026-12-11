@@ -15,6 +15,8 @@ import {Avatar} from '../components/Avatar';
 import {BarAction} from '../components/BarAction';
 import {ContactSuggestionRow} from '../components/ContactSuggestionRow';
 import {looksLikeNumber} from '../util/format';
+import {SimNote, SimSelector} from '../components/SimSelector';
+import {useSims} from '../util/sims';
 
 type Props = {
   route: {params?: {address?: string; body?: string}};
@@ -88,10 +90,12 @@ export function Compose({route, navigation}: Props) {
   };
 
   const to = (recipient?.number ?? query).trim();
+  // A half-typed number is not looked up; the SIM then follows the system default.
+  const sim = useSims(-1, recipient?.number ?? (looksLikeNumber(to) && to.replace(/\D/g, '').length >= 7 ? to : ''));
   const send = async () => {
-    if (!to || !body.trim()) return;
+    if (!to || !body.trim() || sim.blocked) return;
     try {
-      const threadId = await api.send(to, body.trim());
+      const threadId = await api.send(to, body.trim(), sim.subId);
       const c = await api.contact(to);
       navigation.replace('Thread', {threadId, address: to, name: c.name});
     } catch {
@@ -168,11 +172,13 @@ export function Compose({route, navigation}: Props) {
           ListHeaderComponent={header} style={styles.flex} testID="suggestions"
           renderItem={({item}) => <ContactSuggestionRow item={item} onPress={pick} />} />
       )}
+      <SimNote choice={sim} />
       <View style={[styles.compose, {paddingBottom: insets.bottom + 8}]}>
         <TextInput ref={bodyRef} value={body} onChangeText={setBody} placeholder="Text message" multiline autoFocus={!!recipient}
           placeholderTextColor={scheme.onSurfaceVariant} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER} accessibilityLabel="Message" style={[input, styles.flex]} />
-        <IconButton icon={ic('send')} mode="contained" size={24} disabled={!to || !body.trim()} onPress={send}
-          containerColor={scheme.primary} iconColor={scheme.onPrimary} accessibilityLabel="Send" style={styles.send} />
+        <SimSelector choice={sim} />
+        <IconButton icon={ic('send')} mode="contained" size={24} disabled={!to || !body.trim() || sim.blocked} onPress={send}
+          containerColor={scheme.primary} iconColor={scheme.onPrimary} accessibilityLabel={sim.sendLabel} style={styles.send} />
       </View>
     </KeyboardAvoidingView>
   );

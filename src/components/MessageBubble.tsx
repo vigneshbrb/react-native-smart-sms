@@ -2,7 +2,8 @@ import React from 'react';
 import {Image, Pressable, StyleSheet, Text, ToastAndroid, View, type AccessibilityActionEvent} from 'react-native';
 import {useScheme} from '../theme/ThemeProvider';
 import {MAX_FONT_MULTIPLIER, TYPE} from '../theme/tokens';
-import type {Message} from '../data/types';
+import type {Message, Sim} from '../data/types';
+import {simLabel, simSlot} from '../util/sims';
 import {api} from '../data/api';
 import {highlight, shortTime} from '../util/format';
 import {Icon} from './Icon';
@@ -18,6 +19,8 @@ type Props = {
   onReply?: () => void;
   /** TalkBack actions for what the selection bar offers. */
   onCopy?: () => void; onDelete?: () => void;
+  /** The SIM that sent or received this message; pass only on dual-SIM phones. */
+  sim?: Sim;
 };
 
 /** TalkBack custom actions: swipes and the selection bar are hard to reach, so each is offered here too. */
@@ -32,7 +35,7 @@ export function bubbleActions({selecting, selected, reply, copy, del}: {selectin
 
 const STATE_LABEL = {received: '', sending: 'Sending…', sent: 'Sent', delivered: 'Delivered', failed: 'Not sent'};
 
-export const MessageBubble = React.memo(function Bubble({message: m, query, onLongPress, onRetry, selecting = false, selected = false, onPress, showSender = false, onReply, onCopy, onDelete}: Props) {
+export const MessageBubble = React.memo(function Bubble({message: m, query, onLongPress, onRetry, selecting = false, selected = false, onPress, showSender = false, onReply, onCopy, onDelete, sim}: Props) {
   const {scheme, tones} = useScheme();
   const onAction = (e: AccessibilityActionEvent) => {
     const name = e.nativeEvent.actionName;
@@ -86,7 +89,7 @@ export const MessageBubble = React.memo(function Bubble({message: m, query, onLo
         accessibilityHint={selecting ? 'Toggles selection.' : `Long press to select.${onReply ? ' Swipe right to reply.' : ''}`}
         accessibilityActions={bubbleActions({selecting, selected, reply: !!onReply, copy: !!onCopy && !!m.body, del: !!onDelete})}
         onAccessibilityAction={onAction}
-        accessibilityLabel={`${mine ? 'You' : showSender ? `From ${m.address}` : 'Received'}: ${m.body}. ${shortTime(m.date)}. ${STATE_LABEL[m.state]}`}
+        accessibilityLabel={`${mine ? 'You' : showSender ? `From ${m.address}` : 'Received'}: ${m.body}. ${shortTime(m.date)}. ${STATE_LABEL[m.state]}${sim ? `. ${simLabel(sim)}` : ''}`}
         style={[styles.bubble, {backgroundColor: bg}, mine ? styles.mine : styles.theirs]}>
         {m.images.map(uri => (
           <Image key={uri} source={{uri}} style={styles.image} resizeMode="cover" accessibilityLabel="MMS image" />
@@ -112,9 +115,16 @@ export const MessageBubble = React.memo(function Bubble({message: m, query, onLo
         <Text style={[TYPE.labelSmall, {color: m.state === 'failed' ? scheme.error : scheme.onSurfaceVariant}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>
           {showSender && !mine ? `${m.address} · ` : ''}{shortTime(m.date)}{STATE_LABEL[m.state] ? ` · ${STATE_LABEL[m.state]}` : ''}
         </Text>
+        {sim && (
+          <View style={[styles.sim, {borderColor: scheme.outline}]} testID={`sim-badge-${m.id}`}
+            importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+            <View style={[styles.simDot, {backgroundColor: sim.color}]} />
+            <Text style={[TYPE.labelSmall, {color: scheme.onSurfaceVariant}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>{simSlot(sim)}</Text>
+          </View>
+        )}
         {m.state === 'delivered' && <Icon name="doneAll" size={14} color={scheme.primary} />}
         {m.state === 'failed' && (
-          <Pressable onPress={onRetry} accessibilityRole="button" accessibilityLabel="Retry sending" style={styles.retry}>
+          <Pressable onPress={onRetry} accessibilityRole="button" accessibilityLabel={sim ? `Retry sending with ${simLabel(sim)}` : 'Retry sending'} style={styles.retry}>
             <Icon name="error" size={16} color={scheme.error} />
             <Text style={[TYPE.labelMedium, {color: scheme.primary}]} maxFontSizeMultiplier={MAX_FONT_MULTIPLIER}>Retry</Text>
           </Pressable>
@@ -135,7 +145,9 @@ const styles = StyleSheet.create({
   otp: {fontWeight: '700', letterSpacing: 1},
   otpChip: {flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingHorizontal: 12, minHeight: 48, borderRadius: 24},
   image: {width: 220, height: 220, borderRadius: 12},
-  meta: {flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2, paddingHorizontal: 6},
+  sim: {flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderRadius: 6, paddingHorizontal: 4},
+  simDot: {width: 6, height: 6, borderRadius: 3},
+  meta: {flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 4, marginTop: 2, paddingHorizontal: 6},
   metaRight: {justifyContent: 'flex-end'},
   retry: {flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 48, paddingHorizontal: 8},
 });
