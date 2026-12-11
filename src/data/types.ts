@@ -34,6 +34,8 @@ export type Message = {
   id: number; threadId: number; address: string; body: string; date: number; type: number;
   read: boolean; status: number; isMms: boolean; state: MessageState; otp?: OtpSpan; images: string[];
   name?: string;
+  /** Sent by Do Not Disturb auto-reply. */
+  autoReply?: boolean;
 };
 
 export type CategoryCount = {category: CategoryFilter; total: number; unread: number};
@@ -44,4 +46,13 @@ export type ContactSuggestion = {
   name: string; number: string; label: string; photoUri: string | null; recent: boolean; contactId: number;
   /** [start, end) offsets of the matched text, for highlighting. */
   nameRanges: [number, number][]; numberRanges: [number, number][];
+};
+
+export type DndPick = {name: string; number: string};
+export type DndSettings = {
+  enabled: boolean; autoReply: boolean; message: string;
+  recipients: 'everyone' | 'contacts' | 'selected'; replyTo: DndPick[];
+  /** 0: once per Do Not Disturb session. */
+  replyAgainMinutes: number;
+  onlyAllowed: boolean; allowed: DndPick[];
 };

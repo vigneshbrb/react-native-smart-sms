@@ -11,6 +11,7 @@ object Channels {
     const val OTP = "otp"
     const val MESSAGES = "messages"
     const val SPAM = "spam"
+    const val HELD = "dnd_held"
 
     fun ensure(context: Context) {
         val nm = context.getSystemService(NotificationManager::class.java) ?: return
@@ -28,6 +29,11 @@ object Channels {
             },
             NotificationChannel(SPAM, context.getString(R.string.channel_spam), NotificationManager.IMPORTANCE_MIN).apply {
                 setSound(null, null); enableVibration(false); setShowBadge(false)
+            },
+            NotificationChannel(HELD, context.getString(R.string.channel_held), NotificationManager.IMPORTANCE_MIN).apply {
+                description = context.getString(R.string.channel_held_desc)
+                lockscreenVisibility = android.app.Notification.VISIBILITY_PRIVATE
+                setSound(null, null); enableVibration(false)
             },
         ))
     }

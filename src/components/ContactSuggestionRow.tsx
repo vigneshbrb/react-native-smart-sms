@@ -6,7 +6,7 @@ import type {ContactSuggestion} from '../data/types';
 import {splitRanges} from '../util/format';
 import {Avatar} from './Avatar';
 
-type Props = {item: ContactSuggestion; onPress: (item: ContactSuggestion) => void};
+type Props = {item: ContactSuggestion; onPress: (item: ContactSuggestion) => void; hint?: string};
 
 /** TalkBack label: who, which number, and whether you text them recently. */
 export function suggestionLabel(s: ContactSuggestion): string {
@@ -18,7 +18,7 @@ export function suggestionLabel(s: ContactSuggestion): string {
 }
 
 /** One recipient suggestion under the To field: avatar, name with the matched part bold, number and label. */
-export function ContactSuggestionRow({item, onPress}: Props) {
+export function ContactSuggestionRow({item, onPress, hint = 'Sends to this number'}: Props) {
   const {scheme} = useScheme();
   const title = item.name || item.number;
   const titleRanges = item.name ? item.nameRanges : item.numberRanges;
@@ -34,7 +34,7 @@ export function ContactSuggestionRow({item, onPress}: Props) {
       onPress={() => onPress(item)}
       accessibilityRole="button"
       accessibilityLabel={suggestionLabel(item)}
-      accessibilityHint="Sends to this number"
+      accessibilityHint={hint}
       testID={`suggestion-${item.number}`}
       android_ripple={{color: scheme.onSurface + '1F'}}
       style={styles.row}>

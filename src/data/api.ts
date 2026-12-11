@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import NativeMessages from '../native/NativeMessages';
-import type {AppSettings, CategoryCount, CategoryFilter, ContactSuggestion, Message, Thread} from './types';
+import type {AppSettings, CategoryCount, CategoryFilter, ContactSuggestion, DndSettings, Message, Thread} from './types';
 
 export const api = {
   threads: (offset: number, limit: number, category: CategoryFilter) =>
@@ -31,6 +31,12 @@ export const api = {
   conversation: (threadId: number) => NativeMessages.getConversation(threadId) as Promise<Thread | null>,
   contact: (address: string) => NativeMessages.lookupContact(address) as Promise<{name: string; photoUri: string | null}>,
   searchContacts: (q: string, limit = 20) => NativeMessages.searchContacts(q, limit) as Promise<ContactSuggestion[]>,
+  dnd: async () => {
+    const r = (await NativeMessages.getDnd()) as {config: string; active: boolean};
+    return {settings: JSON.parse(r.config) as DndSettings, active: r.active};
+  },
+  setDnd: (s: DndSettings) => NativeMessages.setDnd(JSON.stringify(s)),
+  openDndSettings: () => NativeMessages.openDndSettings(),
 };
 
 /** Re-runs [load] whenever native reports a message change (optionally only for one thread). */

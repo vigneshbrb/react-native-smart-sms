@@ -44,6 +44,12 @@ export interface Spec extends TurboModule {
   /** The conversation (Thread) containing this thread id: a company's sender threads are one. Null if gone. */
   getConversation(threadId: number): Promise<Object | null>;
 
+  /** Do Not Disturb mode: {config: DndSettings as JSON, active: is the phone in DND now}. */
+  getDnd(): Promise<Object>;
+  setDnd(config: string): Promise<void>;
+  /** Opens the system's Do Not Disturb settings. */
+  openDndSettings(): void;
+
   readonly onMessagesChanged: CodegenTypes.EventEmitter<MessagesChangedEvent>;
   readonly onClassifyProgress: CodegenTypes.EventEmitter<ClassifyProgressEvent>;
 }

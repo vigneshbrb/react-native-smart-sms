@@ -10,7 +10,7 @@ import {CATEGORY_ICON, MAX_FONT_MULTIPLIER, SPACE, TYPE} from '../theme/tokens';
 import {Icon} from '../components/Icon';
 import {BarAction} from '../components/BarAction';
 
-export function SettingsScreen({navigation}: {navigation: {goBack: () => void}}) {
+export function SettingsScreen({navigation}: {navigation: {goBack: () => void; navigate?: (screen: string) => void}}) {
   const {scheme, tones} = useScheme();
   const insets = useSafeAreaInsets();
   const [s, setS] = useState<AppSettings | null>(null);
@@ -68,6 +68,11 @@ export function SettingsScreen({navigation}: {navigation: {goBack: () => void}})
       <List.Section title="Conversations">
         {row('smartReply', 'Smart reply', 'Suggests short replies, generated on this phone.')}
         {row('groupSenders', 'Group business senders', 'Shows one conversation per company, e.g. JD-HDFCBK-S and AX-HDFCBK together as HDFC Bank.')}
+      </List.Section>
+      <Divider />
+      <List.Section title="Do Not Disturb">
+        <List.Item title="Do Not Disturb" description="Auto-reply, and choose who can notify you while your phone is in Do Not Disturb."
+          descriptionNumberOfLines={3} onPress={() => navigation.navigate?.('DoNotDisturb')} accessibilityRole="button" testID="dnd-entry" />
       </List.Section>
       <Divider />
       <List.Section title="Categories">
