@@ -6,6 +6,7 @@ import androidx.activity.OnBackPressedCallback
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
 import com.facebook.react.defaults.DefaultReactActivityDelegate
+import com.swmansion.rnscreens.fragment.restoration.RNScreensFragmentFactory
 
 class MainActivity : ReactActivity() {
 
@@ -37,6 +38,10 @@ class MainActivity : ReactActivity() {
       DefaultReactActivityDelegate(this, mainComponentName)
 
   override fun onCreate(savedInstanceState: Bundle?) {
+    // When Android recreates the activity (font size, language or display size change, or the
+    // process being killed in the background), react-native-screens' fragments must not be
+    // restored, or the app crashes. This factory makes them start empty; JS rebuilds the screens.
+    supportFragmentManager.fragmentFactory = RNScreensFragmentFactory()
     super.onCreate(savedInstanceState)
     val reactRegistersCallback =
         Build.VERSION.SDK_INT >= 36 && applicationInfo.targetSdkVersion >= 36
