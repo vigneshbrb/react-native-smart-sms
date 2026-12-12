@@ -1,6 +1,6 @@
 import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {Alert, KeyboardAvoidingView, Platform, ScrollView, Share, StyleSheet, Text, TextInput, ToastAndroid, View, type TextInputInstance} from 'react-native';
-import {FlashList} from '@shopify/flash-list';
+import {FlashList, type FlashListRef} from '@shopify/flash-list';
 import {Appbar, Button, Dialog, IconButton, Menu, Portal} from 'react-native-paper';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import NativeSmsRole from '../native/NativeSmsRole';
@@ -28,8 +28,10 @@ import {useSendTracker} from '../util/sendStatus';
 import {SimNote, SimSelector} from '../components/SimSelector';
 import {useSims} from '../util/sims';
 import {createPinch, DEFAULT_ZOOM, saveZoom, stepZoom, useZoom, ZOOM_STEPS, zoomLabel} from '../util/zoom';
-import {groupSimilar, threadRows, type Grouped, type Row} from '../util/similar';
+import {groupSimilar, threadRows, withDaySummaries, type Grouped, type Row} from '../util/similar';
 import {CollapsedGroup, GroupedMessage, SimilarToggle} from '../components/SimilarGroup';
+import {analyzeTxns, type TxnNote} from '../util/money';
+import {DaySummary, TxnFlags} from '../components/TxnNotes';
 
 type Params = {threadId: number; address: string; name: string; query?: string; category?: Category | null};
 type Props = {route: {params: Params}; navigation: {goBack: () => void; navigate: (screen: string, params?: object) => void}};
@@ -82,7 +84,14 @@ export function ThreadScreen({route, navigation}: Props) {
     () => (query ? shown.map(message => ({kind: 'message', message})) : groupSimilar(shown, machine)),
     [shown, machine, query],
   );
-  const rows = useMemo(() => threadRows(groups, expanded, messageKey), [groups, expanded]);
+  // Bank alerts: every transaction stays visible; repeats, possible duplicates and reversals are flagged instead.
+  const notes = useMemo<ReadonlyMap<string, TxnNote>>(() => (machine ? analyzeTxns(shown, messageKey) : new Map()), [shown, machine]);
+  const rows = useMemo(() => withDaySummaries(threadRows(groups, expanded, messageKey), notes), [groups, expanded, notes]);
+  const listRef = useRef<FlashListRef<Row>>(null);
+  const jumpTo = useCallback((key: string) => {
+    const index = rows.findIndex(r => r.key === key);
+    if (index >= 0) listRef.current?.scrollToIndex({index, animated: true, viewPosition: 0.5});
+  }, [rows]);
   const setGroupOpen = useCallback((group: Message[], open: boolean) => setExpanded(prev => {
     const next = new Set(prev);
     for (const m of group) {
@@ -236,14 +245,16 @@ export function ThreadScreen({route, navigation}: Props) {
 
       <View style={styles.flex} {...pinch.panHandlers}>
       <FlashList
+        ref={listRef}
         data={rows}
         inverted
         keyExtractor={(r: Row) => r.key}
         getItemType={(r: Row) => r.kind}
-        extraData={[sel.selected, senders.length, bubbleSwipe, latestKey, sim.sims, zoom]}
+        extraData={[sel.selected, senders.length, bubbleSwipe, latestKey, sim.sims, zoom, notes]}
         onEndReached={() => msgs.data.length >= limit && setLimit(limit + 100)}
         contentContainerStyle={styles.list}
         renderItem={({item: row}) => {
+          if (row.kind === 'summary') return <DaySummary day={row.day} text={row.text} testID={`summary-${row.key}`} />;
           if (row.kind === 'expanded') {
             return <SimilarToggle hidden={row.messages.length - 1} expanded onPress={() => setGroupOpen(row.messages, false)} testID={`similar-${row.key}`} />;
           }
@@ -259,6 +270,8 @@ export function ThreadScreen({route, navigation}: Props) {
               onRetry={() => api.retry(item.id).catch(() => ToastAndroid.show('Retry failed', ToastAndroid.SHORT))} />
             </SendEntrance>
           );
+          const note = row.kind === 'message' ? notes.get(row.key) : undefined;
+          if (note) return <>{bubble}<TxnFlags note={note} onJump={jumpTo} testID={`txn-${item.id}`} /></>;
           if (row.kind === 'collapsed') {
             return <CollapsedGroup count={row.messages.length} onExpand={() => setGroupOpen(row.messages, true)} testID={`similar-${row.key}`}>{bubble}</CollapsedGroup>;
           }

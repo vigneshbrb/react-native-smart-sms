@@ -1,4 +1,5 @@
 import type {Message} from '../data/types';
+import {dayKey, dayLabel, summarize, txnOf, type TxnNote} from './money';
 
 /**
  * Grouping of near-identical messages in a conversation (bank alerts, repeated offers, OTPs, delivery updates).
@@ -13,6 +14,10 @@ import type {Message} from '../data/types';
  *    reply never ends up hidden behind a collapsed card.
  * Personal conversations (phone numbers) are only grouped on equal templates, need 3+ messages, and never jump over
  * another message. Outgoing, MMS and very short messages are never grouped.
+ *
+ * Money is never grouped: every debit, credit or refund alert is a record of its own, and two alike ones may be the
+ * same money moving twice (see money.ts, which flags those instead). A transaction also closes every open group, so
+ * no collapsed card ever hides one between its members.
  */
 
 export const MACHINE_JACCARD = 0.75;
@@ -61,7 +66,7 @@ const cache = new Map<string, Shape>();
 const CACHE_MAX = 5000;
 
 function shape(m: Message): Shape | null {
-  if (m.type !== 1 || m.isMms || m.images.length || !m.body) return null;
+  if (m.type !== 1 || m.isMms || m.images.length || !m.body || txnOf(m)) return null;
   const id = m.otp ? `${m.otp.start}:${m.otp.end}:${m.body}` : m.body;
   let s = cache.get(id);
   if (!s) {
@@ -95,7 +100,7 @@ export function groupSimilar(messages: readonly Message[], machine: boolean): Gr
 
   messages.forEach((m, i) => {
     const s = shape(m);
-    if (m.type !== 1) { open = []; return; } // a reply closes every group
+    if (m.type !== 1 || txnOf(m)) { open = []; return; } // a reply or a transaction closes every group
     open = open.filter(g => i - g.last - 1 <= rule.gap);
     if (!s) return;
     const g = open.find(o => o.head.text === s.text || (rule.threshold < 1 && jaccard(o.head.words, s.words) >= rule.threshold));
@@ -120,11 +125,15 @@ export function groupSimilar(messages: readonly Message[], machine: boolean): Gr
   return out;
 }
 
-/** A FlashList row: a message (inside an expanded group or not), a collapsed group, or an expanded group's header. */
+/**
+ * A FlashList row: a message (inside an expanded group or not), a collapsed group, an expanded group's header, or a
+ * day's money summary.
+ */
 export type Row =
   | {kind: 'message'; key: string; message: Message; grouped?: boolean}
   | {kind: 'collapsed'; key: string; messages: Message[]}
-  | {kind: 'expanded'; key: string; messages: Message[]};
+  | {kind: 'expanded'; key: string; messages: Message[]}
+  | {kind: 'summary'; key: string; day: string; text: string};
 
 /**
  * Flattens groups into list rows. A group is expanded when any of its message keys is in [expanded], so it stays open
@@ -147,4 +156,36 @@ export function threadRows(groups: readonly Grouped[], expanded: ReadonlySet<str
     rows.push({kind: 'expanded', key: `h${keys[0]}`, messages: g.messages});
   }
   return rows;
+}
+
+/** A day needs this many transaction alerts before it gets a summary line. */
+export const SUMMARY_MIN = 2;
+
+/**
+ * Adds a money summary ("Today · 2 debits ₹2,450 · 1 credit ₹500") above each day that has {@link SUMMARY_MIN} or more
+ * transactions. Rows are newest first and the list is inverted, so the summary goes after the day's oldest row.
+ */
+export function withDaySummaries(rows: readonly Row[], notes: ReadonlyMap<string, TxnNote>, now = Date.now()): Row[] {
+  if (!notes.size) return rows as Row[];
+  const out: Row[] = [];
+  let day: string | null = null, dayTs = 0, dayNotes: TxnNote[] = [];
+  const flush = () => {
+    if (day !== null && dayNotes.length >= SUMMARY_MIN) {
+      out.push({kind: 'summary', key: `d${day}`, day: dayLabel(dayTs, now), text: summarize(dayNotes)});
+    }
+    dayNotes = [];
+  };
+  for (const r of rows) {
+    if (r.kind === 'summary') continue;
+    const m = r.kind === 'message' ? r.message : r.messages[0];
+    const k = dayKey(m.date);
+    if (k !== day) { flush(); day = k; dayTs = m.date; }
+    out.push(r);
+    if (r.kind === 'message') {
+      const n = notes.get(r.key);
+      if (n) dayNotes.push(n);
+    }
+  }
+  flush();
+  return out;
 }

@@ -41,6 +41,9 @@ object MessageNotifier {
         body: String, time: Long, category: Category, suggestions: List<String>,
         /** Do Not Disturb "only chosen contacts": arrive silently and minimised. */
         held: Boolean = false,
+        /** A line put in front of message [warningFor], e.g. a possible duplicate debit. */
+        warning: String? = null,
+        warningFor: Long = -1,
     ) {
         val nm = NotificationManagerCompat.from(context)
         if (!nm.areNotificationsEnabled()) return
@@ -52,13 +55,15 @@ object MessageNotifier {
         val style = style(context, sender, history.ifEmpty {
             // Store not readable (shouldn't happen as default SMS app): show at least the new message.
             listOf(SmsRepository.Message(-1, threadId, address, body, time, Sms.MESSAGE_TYPE_INBOX, false, -1))
-        }, spamLabel = spam)
+        }, spamLabel = spam, warning = warning?.let { warningFor to it })
 
         val b = base(context, threadId, address, if (spam) Channels.SPAM else if (held) Channels.HELD else Channels.MESSAGES, style)
             .setPriority(if (quiet) NotificationCompat.PRIORITY_MIN else NotificationCompat.PRIORITY_HIGH)
             .setSilent(quiet)
             .setNumber(unread.size)
         if (!quiet) b.addPerson(sender)
+        // Shown in the header even while the notification is collapsed.
+        if (warning != null) b.setSubText(context.getString(R.string.duplicate_subtext))
 
         val info = Sender(address, name, category)
         if (SmartReplies.canReply(address, category)) b.addAction(replyAction(context, threadId, info, suggestions))
@@ -121,11 +126,17 @@ object MessageNotifier {
         return recent.take(maxOf(CONTEXT_MESSAGES, unreadDepth)).reversed()
     }
 
-    private fun style(context: Context, sender: Person, messages: List<SmsRepository.Message>, spamLabel: Boolean): NotificationCompat.MessagingStyle {
+    private fun style(
+        context: Context, sender: Person, messages: List<SmsRepository.Message>, spamLabel: Boolean,
+        warning: Pair<Long, String>? = null,
+    ): NotificationCompat.MessagingStyle {
         val me = Person.Builder().setName(context.getString(R.string.you)).build()
         val style = NotificationCompat.MessagingStyle(me)
+        // The flagged message, or the newest incoming one if its id is not known.
+        val flagged = warning?.let { (id, _) -> messages.lastOrNull { it.id == id && id >= 0 } ?: messages.lastOrNull { it.incoming } }
         for (m in messages) {
             var text = m.body.ifBlank { if (m.isMms) context.getString(R.string.attachment) else "" }
+            if (m === flagged) text = "⚠ ${warning!!.second}\n$text"
             if (m.incoming && spamLabel && !m.read) text = context.getString(R.string.spam_label) + " · " + text
             if (m.type == Sms.MESSAGE_TYPE_FAILED) text += " · " + context.getString(R.string.not_sent_short)
             style.addMessage(text, m.date, if (m.incoming) sender else null)

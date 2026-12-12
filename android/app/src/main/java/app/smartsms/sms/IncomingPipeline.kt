@@ -7,6 +7,9 @@ import app.smartsms.core.DndPolicy
 import app.smartsms.core.OtpCache
 import app.smartsms.core.OtpExtractor
 import app.smartsms.core.SecureLog
+import app.smartsms.core.SenderKey
+import app.smartsms.core.Transactions
+import app.smartsms.data.Conversations
 import app.smartsms.data.Contacts
 import app.smartsms.data.MetadataDb
 import app.smartsms.data.Settings
@@ -52,10 +55,15 @@ object IncomingPipeline {
         val dndConfig = runCatching { Dnd.store(context).config }.getOrDefault(DndPolicy.Config())
 
         if (otp == null) {
+            // Money that may have moved twice: say so in the notification, while the user can still act on it.
+            val duplicate = if (category != Category.PERSONAL || SenderKey.header(address) != null)
+                runCatching { duplicateOf(context, repo, threadId, messageId, body, date) }
+                    .onFailure { SecureLog.e(TAG, "duplicate check failed", it) }.getOrNull() else null
             val suggestions = if (settings?.smartReply != false && category == Category.PERSONAL)
                 SmartReplyEngine(context).suggest(address, category, body, withDefaults = true) else emptyList()
             MessageNotifier.show(context, threadId, address, name, contact?.photoUri, body, date, category, suggestions,
-                held = DndPolicy.hold(dndConfig, dnd, address, isOtp = false))
+                held = DndPolicy.hold(dndConfig, dnd, address, isOtp = false),
+                warning = duplicate?.let(Transactions::warning), warningFor = messageId)
         }
         runCatching {
             Dnd.maybeAutoReply(context, dndConfig, dnd, DndPolicy.Incoming(address, contact != null, otp != null, category), subId)
@@ -63,4 +71,16 @@ object IncomingPipeline {
         }.onFailure { SecureLog.e(TAG, "dnd handling failed", it) }
         Events.emit(Events.Event(Events.MESSAGES_CHANGED, threadId))
     }
+
+    /** Recent incoming alerts of the whole conversation (all of a bank's sender IDs) checked against the new one. */
+    private fun duplicateOf(context: Context, repo: SmsRepository, threadId: Long, messageId: Long, body: String, date: Long): Transactions.Duplicate? {
+        if (threadId < 0 || Transactions.parse(body) == null) return null
+        val members = Conversations(repo, MetadataDb.get(context)).members(threadId)
+        val earlier = repo.messages(members, 0, RECENT_FOR_DUPLICATES)
+            .filter { it.type == android.provider.Telephony.Sms.MESSAGE_TYPE_INBOX && !it.isMms && it.id != messageId }
+            .map { Transactions.Earlier(it.body, it.date) }
+        return Transactions.findDuplicate(body, date, earlier)
+    }
+
+    private const val RECENT_FOR_DUPLICATES = 40
 }
