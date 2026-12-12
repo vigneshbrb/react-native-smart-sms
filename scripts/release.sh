@@ -7,12 +7,24 @@
 # The APK and zip keep fixed names (release/SmartSMS-arm64.apk and .apk.zip), so each release replaces the last
 # one; release/BUILD.txt records the version, the source commit and checksums. The zip is for apps that refuse
 # .apk attachments. Signing is whatever android/app/build.gradle picks (upload key if present, else debug).
+# Both files are stored in Git LFS (see .gitattributes), so clones only fetch the release they check out.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 COMMIT=true
 [[ "${1:-}" == "--no-commit" ]] && COMMIT=false
+
+# Without LFS the APK would go into plain git history and every clone would carry every release.
+if ! git lfs version >/dev/null 2>&1; then
+  echo "Git LFS is required for release/ (brew install git-lfs)." >&2
+  exit 1
+fi
+git lfs install --local >/dev/null
+if [[ "$(git check-attr filter -- release/SmartSMS-arm64.apk | sed 's/.*: //')" != lfs ]]; then
+  echo "release/*.apk is not tracked by LFS; check .gitattributes." >&2
+  exit 1
+fi
 
 if ! git diff --quiet HEAD -- . ':!release'; then
   echo "Uncommitted changes outside release/. Commit them first so the APK matches a commit." >&2
