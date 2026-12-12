@@ -1,6 +1,6 @@
 # Changelog
 
-Each version is published on the GitHub Releases page with the notes below and an arm64 APK (plus a zip, for apps that refuse `.apk` attachments). `npm run release` builds and commits the APK; `npm run publish-release` creates the GitHub release from the matching section here. Add a section for a new version before running them.
+Each version is published on the GitHub Releases page with the notes below. Only the latest release has a download: an arm64 APK, plus a zip for apps that refuse `.apk` attachments. `npm run release` builds and commits the APK; `npm run publish-release` creates the GitHub release from the matching section here. Add a section for a new version before running them.
 
 ## 1.4.0 — 2026-12-12
 
