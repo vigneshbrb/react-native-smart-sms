@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Builds the release APK (arm64) from the current commit and commits it, with a zip, to release/.
+#
+#   npm run release            tests, build, copy to release/, commit
+#   npm run release -- --no-commit   same, but leave the files uncommitted
+#
+# The APK and zip keep fixed names (release/SmartSMS-arm64.apk and .apk.zip), so each release replaces the last
+# one; release/BUILD.txt records the version, the source commit and checksums. The zip is for apps that refuse
+# .apk attachments. Signing is whatever android/app/build.gradle picks (upload key if present, else debug).
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+COMMIT=true
+[[ "${1:-}" == "--no-commit" ]] && COMMIT=false
+
+if ! git diff --quiet HEAD -- . ':!release'; then
+  echo "Uncommitted changes outside release/. Commit them first so the APK matches a commit." >&2
+  exit 1
+fi
+SRC="$(git rev-parse --short HEAD)"
+VERSION="$(sed -n 's/.*versionName "\(.*\)".*/\1/p' android/app/build.gradle | head -1)"
+CODE="$(sed -n 's/.*versionCode \([0-9]*\).*/\1/p' android/app/build.gradle | head -1)"
+
+echo "== Tests"
+npx jest --testPathIgnorePatterns '/.claude/' --silent
+(cd android && ./gradlew :app:testDebugUnitTest -q)
+
+echo "== Building release APK $VERSION ($SRC)"
+(cd android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a -q)
+APK=android/app/build/outputs/apk/release/app-release.apk
+[[ -f "$APK" ]] || { echo "No APK at $APK" >&2; exit 1; }
+
+mkdir -p release
+OUT=release/SmartSMS-arm64.apk
+cp "$APK" "$OUT"
+rm -f "$OUT.zip"
+(cd release && zip -q -9 SmartSMS-arm64.apk.zip SmartSMS-arm64.apk)
+
+sha() { shasum -a 256 "$1" | cut -d' ' -f1; }
+cat > release/BUILD.txt <<EOF
+Smart SMS $VERSION (versionCode $CODE), arm64-v8a release build
+Source commit: $(git rev-parse HEAD)
+Built: $(date -u +%Y-%m-%dT%H:%M:%SZ)
+
+SmartSMS-arm64.apk      $(du -h "$OUT" | cut -f1 | tr -d ' ')  sha256 $(sha "$OUT")
+SmartSMS-arm64.apk.zip  $(du -h "$OUT.zip" | cut -f1 | tr -d ' ')  sha256 $(sha "$OUT.zip")
+EOF
+cat release/BUILD.txt
+
+if $COMMIT; then
+  git add release/SmartSMS-arm64.apk release/SmartSMS-arm64.apk.zip release/BUILD.txt
+  git commit -q -m "Release $VERSION ($SRC): APK and zip"
+  echo "== Committed $(git rev-parse --short HEAD)"
+fi

@@ -1,5 +1,6 @@
 import type {Message} from '../src/data/types';
-import {groupSimilar, isSimilar, jaccard, template, threadRows} from '../src/util/similar';
+import {groupSimilar, isSimilar, jaccard, template, threadRows, withDaySummaries} from '../src/util/similar';
+import {analyzeTxns} from '../src/util/money';
 
 let nextId = 1;
 const msg = (body: string, extra: Partial<Message> = {}): Message => ({
@@ -37,11 +38,20 @@ describe('jaccard', () => {
 });
 
 describe('isSimilar', () => {
-  it('matches repeated transaction alerts with different numbers', () => {
+  it('matches repeated alerts with different numbers', () => {
+    expect(isSimilar(
+      msg('Your order OD4429 is out for delivery, arriving by 5 PM on 12-Dec-26'),
+      msg('Your order OD9981 is out for delivery, arriving by 7 PM on 14-Dec-26'),
+    )).toBe(true);
+  });
+
+  it('never matches transaction alerts, even identical ones', () => {
+    const body = 'Rs.500.00 debited from A/c XX1234 at SWIGGY on 12-Dec-26';
+    expect(isSimilar(msg(body), msg(body))).toBe(false);
     expect(isSimilar(
       msg('Rs.1,250.00 debited from A/c XX1234 on 12-Dec-26. Avl Bal Rs.45,210.11'),
       msg('Rs.80.00 debited from A/c XX1234 on 10-Dec-26. Avl Bal Rs.46,460.11'),
-    )).toBe(true);
+    )).toBe(false);
   });
 
   it('matches near-identical promos with a changed word', () => {
@@ -74,10 +84,11 @@ describe('isSimilar', () => {
 
 describe('groupSimilar', () => {
   const debit = (n: number) => msg(`Rs.${n}.00 debited from A/c XX1234 on 1${n % 10}-Dec-26. Avl Bal Rs.${n * 7}.11`);
+  const update = (n: number) => msg(`Your order OD${n}4429 is out for delivery, arriving by ${n} PM on 1${n % 10}-Dec-26`);
   const otp = (code: string) => msg(`${code} is your OTP for login. Do not share it with anyone.`, {otp: {code, start: 0, end: code.length}});
 
   it('groups a run of similar alerts where its newest message is', () => {
-    const list = [debit(1), debit(2), debit(3)];
+    const list = [update(1), update(2), update(3)];
     expect(shapeOf(list)).toEqual([[0, 1, 2]]);
   });
 
@@ -86,26 +97,35 @@ describe('groupSimilar', () => {
   });
 
   it('leaves single messages and unrelated ones alone', () => {
-    const list = [debit(1), msg('Your credit card statement for Nov is ready, pay by 20-Dec-26.'), otp('123456')];
+    const list = [update(1), msg('Your credit card statement for Nov is ready, pay by 20-Dec-26.'), otp('123456')];
     expect(shapeOf(list)).toEqual([0, 1, 2]);
   });
 
   it('joins nearby similar messages across a couple of others', () => {
-    const list = [debit(1), otp('111111'), debit(2), otp('222222'), debit(3)];
+    const list = [update(1), otp('111111'), update(2), otp('222222'), update(3)];
     expect(shapeOf(list)).toEqual([[0, 2, 4], [1, 3]]);
   });
 
   it('does not join across more than MAX_GAP other messages', () => {
     const other = (s: string) => msg(`Your parcel ${s} is out for delivery today with our partner.`);
-    const list = [debit(1), other('a'), msg('Statement ready for card ending 1111, view in app now'), msg('Welcome to premium banking, your manager will call you'), debit(2)];
+    const list = [update(1), other('a'), msg('Statement ready for card ending 1111, view in app now'), msg('Welcome to premium banking, your manager will call you'), update(2)];
     expect(shapeOf(list)).toEqual([0, 1, 2, 3, 4]);
   });
 
   it('never groups outgoing messages and lets a reply break a run', () => {
-    const list = [debit(1), msg('STOP', {type: 2}), debit(2), debit(3)];
+    const list = [update(1), msg('STOP', {type: 2}), update(2), update(3)];
     expect(shapeOf(list)).toEqual([0, 1, [2, 3]]);
     const mine = [msg('On my way, see you at 5', {type: 2}), msg('On my way, see you at 6', {type: 2})];
     expect(shapeOf(mine)).toEqual([0, 1]);
+  });
+
+  it('never groups transactions, and a transaction breaks a run', () => {
+    expect(shapeOf([debit(1), debit(2), debit(3)])).toEqual([0, 1, 2]);
+    const same = 'Rs.500.00 debited from A/c XX1234 at SWIGGY';
+    expect(shapeOf([msg(same), msg(same)])).toEqual([0, 1]); // possibly charged twice: both stay in view
+    // An OTP group may not hide a debit between its members.
+    expect(shapeOf([otp('111111'), debit(5), otp('222222')])).toEqual([0, 1, 2]);
+    expect(shapeOf([otp('111111'), otp('222222'), debit(5), otp('333333')])).toEqual([[0, 1], 2, 3]);
   });
 
   it('is conservative in personal conversations', () => {
@@ -119,7 +139,7 @@ describe('groupSimilar', () => {
   });
 
   it('is fast on long threads', () => {
-    const list = Array.from({length: 5000}, (_, i) => (i % 3 ? debit(i) : msg(`Offer ${i}: get cashback on bill pay via app, code PAY${i}`)));
+    const list = Array.from({length: 5000}, (_, i) => (i % 3 ? update(i) : msg(`Offer ${i}: get cashback on bill pay via app, code PAY${i}`)));
     const t = Date.now();
     const rows = groupSimilar(list, true);
     expect(Date.now() - t).toBeLessThan(500);
@@ -128,8 +148,8 @@ describe('groupSimilar', () => {
 });
 
 describe('threadRows', () => {
-  const a = msg('Rs.1.00 debited from A/c XX1234 today');
-  const b = msg('Rs.2.00 debited from A/c XX1234 today');
+  const a = msg('Your order OD1 is out for delivery today');
+  const b = msg('Your order OD2 is out for delivery today');
   const c = msg('Thanks for banking with us, have a nice day');
   const groups = groupSimilar([a, b, c], true);
 
@@ -139,5 +159,29 @@ describe('threadRows', () => {
 
   it('expands a group inline with its header above the oldest member', () => {
     expect(threadRows(groups, new Set([key(b)]), key).map(r => r.kind)).toEqual(['message', 'message', 'expanded', 'message']);
+  });
+});
+
+describe('withDaySummaries', () => {
+  const day = (d: number, h: number) => new Date(2026, 11, d, h).getTime();
+  const now = day(12, 20);
+  const list = [
+    msg('Rs.500 debited from A/c XX1234 at SWIGGY. Ref 1000001', {date: day(12, 18)}),
+    msg('Your order OD7 is out for delivery today', {date: day(12, 17)}),
+    msg('Rs.1,950 debited from A/c XX1234 at ZOMATO. Ref 1000002', {date: day(12, 9)}),
+    msg('Rs.200 credited to A/c XX1234 from RAHUL', {date: day(11, 9)}),
+  ];
+  const notes = analyzeTxns(list, key);
+  const rows = withDaySummaries(threadRows(groupSimilar(list, true), new Set(), key), notes, now);
+
+  it('puts a summary above each day with two or more transactions', () => {
+    expect(rows.map(r => (r.kind === 'summary' ? `${r.day}: ${r.text}` : r.key))).toEqual([
+      key(list[0]), key(list[1]), key(list[2]), 'Today: 2 debits ₹2,450', key(list[3]),
+    ]);
+  });
+
+  it('leaves conversations without transactions alone', () => {
+    const plain = threadRows(groupSimilar([list[1]], true), new Set(), key);
+    expect(withDaySummaries(plain, new Map(), now)).toBe(plain);
   });
 });
