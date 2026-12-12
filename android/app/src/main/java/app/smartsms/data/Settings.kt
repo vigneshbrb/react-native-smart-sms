@@ -3,6 +3,7 @@ package app.smartsms.data
 import android.content.Context
 import app.smartsms.core.ChoiceSetting
 import app.smartsms.core.GestureChoices
+import app.smartsms.core.ZoomChoices
 
 /** Typed user settings, stored in the encrypted metadata DB. */
 class Settings(private val db: MetadataDb) {
@@ -24,11 +25,12 @@ class Settings(private val db: MetadataDb) {
     fun choice(setting: ChoiceSetting): String = setting.read(db.getSetting(setting.key))
 
     fun setChoice(key: String, value: String) {
-        require(GestureChoices.ALL[key]?.allowed?.contains(value) == true) { "unknown setting" }
+        require((GestureChoices.ALL[key] ?: ZoomChoices.THREAD_ZOOM.takeIf { it.key == key })?.allowed?.contains(value) == true) { "unknown setting" }
         db.putSetting(key, value)
     }
 
-    fun choices(): Map<String, String> = GestureChoices.ALL.mapValues { choice(it.value) }
+    fun choices(): Map<String, String> =
+        (GestureChoices.ALL + (ZoomChoices.THREAD_ZOOM.key to ZoomChoices.THREAD_ZOOM)).mapValues { choice(it.value) }
 
     fun all(): Map<String, Boolean> = mapOf(
         KEYBOARD_OTP to keyboardOtp, OTP_LOCK_SCREEN to otpOnLockScreen, SMART_REPLY to smartReply,

@@ -30,6 +30,8 @@ export const api = {
   settings: () => NativeMessages.getSettings() as Promise<AppSettings>,
   setSetting: (k: keyof AppSettings, v: boolean) => NativeMessages.setSetting(k, v),
   gestures: () => NativeMessages.getSettings() as Promise<Partial<GestureSettings>>,
+  threadZoom: () => (NativeMessages.getSettings() as Promise<{threadZoom?: string}>).then(s => s.threadZoom),
+  setThreadZoom: (v: string) => NativeMessages.setChoiceSetting('threadZoom', v),
   setGesture: <K extends keyof GestureSettings>(k: K, v: GestureSettings[K]) =>
     typeof v === 'boolean' ? NativeMessages.setSetting(k, v) : NativeMessages.setChoiceSetting(k, v as string),
   cancelNotifications: (threadId: number) => NativeMessages.cancelNotifications(threadId),

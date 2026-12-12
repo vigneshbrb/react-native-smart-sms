@@ -13,6 +13,7 @@ import {Icon} from './Icon';
 import {Swipeable} from './Swipeable';
 import {useIconSize} from '../theme/scale';
 import {StatusIcon} from './SendMotion';
+import {zoomed} from '../util/zoom';
 
 type Props = {
   message: Message; query?: string; onLongPress: () => void; onRetry: () => void;
@@ -30,6 +31,8 @@ type Props = {
   latest?: boolean;
   /** The SIM that sent or received this message; pass only on dual-SIM phones. */
   sim?: Sim;
+  /** Conversation text zoom (1 = normal): scales the message text's size and line height only. */
+  zoom?: number;
 };
 
 /** TalkBack custom actions: swipes and the selection bar are hard to reach, so each is offered here too. */
@@ -47,7 +50,7 @@ export function bubbleActions({selecting, selected, reply, copy, del, swipeRight
 
 const STATE_LABEL = {received: '', sending: 'Sending…', sent: 'Sent', delivered: 'Delivered', failed: 'Not sent'};
 
-export const MessageBubble = React.memo(function Bubble({message: m, query, onLongPress, onRetry, selecting = false, selected = false, onPress, showSender = false, onReply, onCopy, onDelete, swipeRight = 'reply', latest = false, sim}: Props) {
+export const MessageBubble = React.memo(function Bubble({message: m, query, onLongPress, onRetry, selecting = false, selected = false, onPress, showSender = false, onReply, onCopy, onDelete, swipeRight = 'reply', latest = false, sim, zoom = 1}: Props) {
   const {scheme} = useScheme();
   const iconSize = useIconSize();
   const onAction = (e: AccessibilityActionEvent) => {
@@ -112,7 +115,7 @@ export const MessageBubble = React.memo(function Bubble({message: m, query, onLo
           <Image key={uri} source={{uri}} style={styles.image} resizeMode="cover" accessibilityLabel="MMS image" />
         ))}
         {!!m.body && (
-          <Text style={[TYPE.bodyLarge, {color: fg}]} selectable={!selecting}>
+          <Text style={[zoomed(TYPE.bodyLarge, zoom), {color: fg}]} selectable={!selecting}>
             {renderBody()}
           </Text>
         )}
