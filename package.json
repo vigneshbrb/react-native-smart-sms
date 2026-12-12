@@ -6,7 +6,8 @@
     "android": "react-native run-android",
     "lint": "eslint .",
     "start": "react-native start",
-    "test": "jest"
+    "test": "jest",
+    "release": "bash scripts/release.sh"
   },
   "dependencies": {
     "@react-native/new-app-screen": "0.89.0",
