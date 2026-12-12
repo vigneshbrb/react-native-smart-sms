@@ -1,13 +1,13 @@
 # Google Play listing
 
-**App name** (30 max): `Smart SMS: OTP & Private Texts`
+**App name** (30 max): `HushMS: Private SMS & OTP`
 
 **Short description** (80 max):
 `OTP highlighted instantly. Auto-sorted SMS. No internet permission, ever.`
 
 **Full description** (4000 max):
 
-Smart SMS is a fast, private messaging app for SMS. Everything happens on your phone.
+HushMS is a fast, private messaging app for SMS. Everything happens on your phone.
 
 🔐 OTPs, instantly
 • One-time passwords show up highlighted in the notification bar, in large text, with a Copy button
@@ -23,6 +23,8 @@ Smart SMS is a fast, private messaging app for SMS. Everything happens on your p
 💬 Smart replies
 • One-tap reply suggestions for personal chats, generated on your phone
 • Reply straight from the notification
+• Optional auto-reply while your phone is in Do Not Disturb
+• Choose which SIM sends on dual-SIM phones
 
 🎨 Looks like your phone
 • Uses your phone's Material You colours, system font and dark mode
@@ -38,8 +40,8 @@ SMS only. RCS chat is not supported.
 
 **Category:** Communication
 **Tags:** SMS, Messaging, OTP
-**Contact email:** _your support email_
-**Privacy policy URL:** _public URL of store/privacy-policy.md_
+**Contact email:** _your support email_ (shown publicly on Play)
+**Privacy policy URL:** https://github.com/vigneshbrb/react-native-smart-sms/blob/main/store/privacy-policy.md
 
 ## Graphics
 
@@ -47,4 +49,4 @@ SMS only. RCS chat is not supported.
 |---|---|---|
 | App icon 512×512 | `store/graphics/icon-512.png` | Ready |
 | Feature graphic 1024×500 | `store/graphics/feature-graphic-1024x500.png` | Ready |
-| Phone screenshots (2–8, 1080×1920 or larger) | — | **Needed:** capture from the device or emulator (inbox, OTP notification, thread with smart replies, categories, settings) |
+| Phone screenshots (2–8, 1080×1920 or larger) | — | Ready: `store/graphics/screenshots/` |

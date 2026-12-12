@@ -60,7 +60,7 @@ export function SettingsScreen({navigation}: {navigation: {goBack: () => void; n
         {row('otpOnLockScreen', 'Show OTP on lock screen', 'Off: the lock screen shows "OTP from sender" without the code.')}
         <List.Item
           title={autofill ? 'Autofill OTP is on' : 'Enable Autofill OTP'}
-          description={autofill ? 'Smart SMS is your Autofill service. Change it in system settings.' : 'Offers the latest OTP directly in the keyboard strip of OTP fields (Android 11+).'}
+          description={autofill ? 'HushMS is your Autofill service. Change it in system settings.' : 'Offers the latest OTP directly in the keyboard strip of OTP fields (Android 11+).'}
           descriptionNumberOfLines={0} titleNumberOfLines={0}
           onPress={() => (autofill ? NativeSmsRole.openAutofillSettings() : setDisclose(true))}
         />
@@ -92,7 +92,7 @@ export function SettingsScreen({navigation}: {navigation: {goBack: () => void; n
       <Divider />
       <List.Section title="Default SMS app">
         <List.Item
-          title={isDefault ? 'Change default SMS app' : 'Set Smart SMS as default'}
+          title={isDefault ? 'Change default SMS app' : 'Set HushMS as default'}
           description={isDefault ? 'Hand messaging back to another app. Your messages stay on the phone.' : 'Needed to send, delete and receive messages here.'}
           descriptionNumberOfLines={0} titleNumberOfLines={0}
           onPress={() => (isDefault ? NativeSmsRole.openDefaultAppsSettings() : NativeSmsRole.requestDefaultSmsApp().then(refresh))}
@@ -101,7 +101,7 @@ export function SettingsScreen({navigation}: {navigation: {goBack: () => void; n
       <Divider />
       <List.Section title="Privacy">
         <Text style={[TYPE.bodyMedium, styles.note, {color: scheme.onSurfaceVariant}]}>
-          Smart SMS has no internet permission. Messages, contacts, categories and suggestions are processed and stored only on this
+          HushMS has no internet permission. Messages, contacts, categories and suggestions are processed and stored only on this
           phone, encrypted, and excluded from cloud backup.
         </Text>
       </List.Section>
@@ -112,7 +112,7 @@ export function SettingsScreen({navigation}: {navigation: {goBack: () => void; n
           <Dialog.ScrollArea>
             <ScrollView contentContainerStyle={styles.dialogText}>
             <Text style={[TYPE.bodyMedium, {color: scheme.onSurfaceVariant}]}>
-              Android allows one Autofill service. Selecting Smart SMS replaces your current one (for example your password manager).
+              Android allows one Autofill service. Selecting HushMS replaces your current one (for example your password manager).
               You can switch back any time in system settings.
             </Text>
             </ScrollView>

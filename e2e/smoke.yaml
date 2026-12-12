@@ -1,5 +1,5 @@
-appId: app.smartsms
+appId: app.hushms
 ---
 - launchApp
 - assertVisible:
-    text: "Make Smart SMS your SMS app|Messages"
+    text: "Make HushMS your SMS app|Messages"

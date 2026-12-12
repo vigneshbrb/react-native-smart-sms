@@ -6,7 +6,7 @@
 | Is all user data encrypted in transit? | Not applicable: no data is transmitted. The app has no internet permission. |
 | Do you provide a way for users to request that their data is deleted? | Data never leaves the device. Uninstalling deletes all app data. |
 
-Why "No" is accurate: Google defines "collect" as transmitting data off the device. Smart SMS processes messages
+Why "No" is accurate: Google defines "collect" as transmitting data off the device. HushMS processes messages
 and contacts only on the device and cannot transmit them (no `INTERNET` permission in the release manifest,
 enforced by `:app:verifyReleaseManifest`).
 

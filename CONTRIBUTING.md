@@ -56,7 +56,7 @@ request with just that folder.
 
 ## License
 
-Smart SMS is licensed under [Apache-2.0](LICENSE). What you contribute is under the same license (section 5),
+HushMS is licensed under [Apache-2.0](LICENSE). What you contribute is under the same license (section 5),
 so only send work you have the right to share. If you add, remove or upgrade a dependency, run
 `npm run notices` and commit the result; copyleft licenses are rejected.
 

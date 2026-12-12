@@ -1,5 +1,5 @@
 # Pre-step (run.sh) sends: bank debit, promo, delivery update, personal.
-appId: app.smartsms
+appId: app.hushms
 ---
 - launchApp
 - assertVisible: {id: "chip-ALL"}

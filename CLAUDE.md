@@ -1,4 +1,4 @@
-# Smart SMS
+# HushMS
 
 Android-only default SMS app: React Native 0.89 (New Architecture) UI over a Kotlin core. Privacy is the
 product: it has no internet permission, and messages never leave the device.

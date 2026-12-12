@@ -323,7 +323,7 @@ export function ThreadScreen({route, navigation}: Props) {
             ref={input}
             value={text}
             onChangeText={setText}
-            placeholder={isDefault ? 'Text message' : 'Set Smart SMS as default to send'}
+            placeholder={isDefault ? 'Text message' : 'Set HushMS as default to send'}
             placeholderTextColor={scheme.onSurfaceVariant}
             editable={isDefault}
             multiline

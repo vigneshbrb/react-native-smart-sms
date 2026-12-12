@@ -1,4 +1,4 @@
-# Smart SMS
+# HushMS
 
 A privacy-first Android SMS app in React Native (New Architecture). It surfaces OTPs instantly (highlighted
 notification + keyboard suggestion), sorts messages into categories on the device, and suggests replies,

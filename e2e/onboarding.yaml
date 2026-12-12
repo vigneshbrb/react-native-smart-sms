@@ -1,14 +1,14 @@
 # Fresh install: SMS role -> notifications -> contacts, each with a rationale first.
-appId: app.smartsms
+appId: app.hushms
 ---
 - launchApp:
     clearState: true
-- assertVisible: "Make Smart SMS your SMS app"
+- assertVisible: "Make HushMS your SMS app"
 - assertVisible: "No internet access. Nothing leaves your device."
 - tapOn:
     id: "onboarding-grant"
 # System role dialog
-- tapOn: "Smart SMS"
+- tapOn: "HushMS"
 - tapOn: "Set as default"
 # Steps already granted with the SMS role are skipped, so the next two only run when shown.
 - runFlow:

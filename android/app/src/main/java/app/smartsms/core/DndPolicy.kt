@@ -1,6 +1,6 @@
 package app.smartsms.core
 
-/** What Smart SMS does while the phone is in Do Not Disturb. Pure logic, so it runs in JVM unit tests. */
+/** What HushMS does while the phone is in Do Not Disturb. Pure logic, so it runs in JVM unit tests. */
 object DndPolicy {
 
     enum class Recipients { EVERYONE, CONTACTS, SELECTED;

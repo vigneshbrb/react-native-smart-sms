@@ -154,7 +154,7 @@ export function Inbox({navigation}: {navigation: Nav}) {
       )}
 
       {!perm.role && (
-        <LimitedBanner icon="sms" text="Smart SMS isn't your SMS app. Sending, deleting and marking as read are off."
+        <LimitedBanner icon="sms" text="HushMS isn't your SMS app. Sending, deleting and marking as read are off."
           action="Set default" onAction={() => NativeSmsRole.requestDefaultSmsApp().then(checkPerms)} />
       )}
       {perm.role && !perm.notif && (
