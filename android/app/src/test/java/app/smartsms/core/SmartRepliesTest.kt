@@ -21,4 +21,12 @@ class SmartRepliesTest {
     @Test fun notEligibleForMachineSender() = assertFalse(SmartReplies.eligible("VM-ICICIB", null))
     @Test fun notEligibleForPromotions() = assertFalse(SmartReplies.eligible("+919876543210", Category.PROMOTIONS))
     @Test fun eligibleForPersonal() = assertTrue(SmartReplies.eligible("+919876543210", Category.PERSONAL))
+    @Test fun defaultsWhenNothingMatched() = assertEquals(SmartReplies.defaults, SmartReplies.suggestOrDefault("blue elephant"))
+    @Test fun intentWinsOverDefaults() = assertTrue(SmartReplies.suggestOrDefault("Are you coming?").contains("Yes"))
+    @Test fun noDefaultsForBlank() = assertTrue(SmartReplies.suggestOrDefault("  ").isEmpty())
+    @Test fun canReplyToAnyNumberButSpam() {
+        assertTrue(SmartReplies.canReply("+919876543210", Category.TRANSACTIONS))
+        assertFalse(SmartReplies.canReply("+919876543210", Category.SPAM))
+        assertFalse(SmartReplies.canReply("VM-ICICIB", Category.PERSONAL))
+    }
 }

@@ -54,6 +54,20 @@ object SmartReplies {
         return repliesFor(intent).distinct().take(3)
     }
 
+    /**
+     * Generic replies for the notification when no intent matched, so a Personal message always offers
+     * one-tap answers in the notification shade.
+     */
+    val defaults: List<String> = listOf("Okay", "Thanks!", "Talk to you later")
+
+    /** [suggest], or [defaults] when nothing matched. For the notification only; the thread keeps [suggest]. */
+    fun suggestOrDefault(text: String, modelIntent: ReplyIntent? = null): List<String> =
+        suggest(text, modelIntent).ifEmpty { if (text.isBlank()) emptyList() else defaults }
+
+    /** A typed reply is possible to any phone number that is not marked spam. Machine senders cannot receive SMS. */
+    fun canReply(sender: String, category: Category?): Boolean =
+        CategoryRules.isPhoneNumber(sender) && category != Category.SPAM
+
     /** Suggestions only for Personal threads from numeric senders (spec: no replies to machine senders). */
     fun eligible(sender: String, category: Category?): Boolean =
         CategoryRules.isPhoneNumber(sender) && (category == null || category == Category.PERSONAL)

@@ -53,7 +53,7 @@ object IncomingPipeline {
 
         if (otp == null) {
             val suggestions = if (settings?.smartReply != false && category == Category.PERSONAL)
-                SmartReplyEngine(context).suggest(address, category, body) else emptyList()
+                SmartReplyEngine(context).suggest(address, category, body, withDefaults = true) else emptyList()
             MessageNotifier.show(context, threadId, address, name, contact?.photoUri, body, date, category, suggestions,
                 held = DndPolicy.hold(dndConfig, dnd, address, isOtp = false))
         }

@@ -39,11 +39,25 @@ Suggestions SHALL be generated on the device with no network access, and SHALL a
 - **THEN** suggestions still appear
 
 ### Requirement: Suggestions in notification
-The message notification for a Personal message SHALL include an inline Reply action and the same suggestions as system smart-reply choices.
+The message notification for a Personal message SHALL include an inline Reply action and the same suggestions as system smart-reply choices. When no intent is detected it SHALL offer generic replies ("Okay", "Thanks!", "Talk to you later").
 
 #### Scenario: Reply from notification
 - **WHEN** the user taps a suggestion in the notification
 - **THEN** the reply is sent and the notification updates to show it
+
+### Requirement: Conversation-style reply in notification
+The message notification SHALL show the recent conversation (both sides, every unread message) when expanded, and SHALL offer an inline Reply to any phone-number sender that is not spam. After a reply is sent the notification SHALL show it as "You: ..." and dismiss itself after a few seconds; if the network rejects it, a "Message not sent" notification SHALL open the conversation.
+
+#### Scenario: Typed reply
+- **WHEN** the user expands a message notification, taps Reply, types and sends
+- **THEN** the SMS is sent, the conversation is marked read, and the notification briefly shows the reply before dismissing
+
+### Requirement: Mark read and delete from notification
+The message notification SHALL offer Mark as read and Delete. Delete SHALL remove only the new messages the notification shows, not the conversation, and SHALL require unlocking on a locked device.
+
+#### Scenario: Delete from notification
+- **WHEN** the user taps Delete on a message notification
+- **THEN** those messages are removed from the system message store and the notification is dismissed
 
 ### Requirement: Smart reply can be turned off
 The app SHALL provide a setting to turn off reply suggestions.
