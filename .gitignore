@@ -80,3 +80,7 @@ android/keystore.properties
 *.keystore
 !android/app/debug.keystore
 __pycache__/
+
+# Claude Code: personal settings and local worktrees (shared config in .claude/ is committed)
+.claude/settings.local.json
+.claude/worktrees/

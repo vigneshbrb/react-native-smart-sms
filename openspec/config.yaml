@@ -1,5 +1,15 @@
 schema: spec-driven
 
+context: |
+  Android-only default SMS app (React Native New Architecture UI, Kotlin core). Constraints every change must keep:
+  - No network permission, no telemetry, no dependency that needs the internet.
+  - SMS receive, OTP and notifications run natively, without the JS runtime.
+  - The system Telephony provider is the source of truth; app metadata never copies message bodies.
+  - System font and Material You colors only.
+  - Test data is synthetic; message content is never logged.
+  Full rules: CLAUDE.md.
+
+
 # Project context (optional)
 # Add only constraints that should guide OpenSpec artifacts and workflows.
 # Include constraints an agent cannot infer by reading the code.

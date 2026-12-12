@@ -5,6 +5,7 @@ notification + keyboard suggestion), sorts messages into categories on the devic
 with no internet permission at all.
 
 Spec and design: `openspec/changes/add-smart-sms-android-app/`.
+Want to add a feature? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Features
 
@@ -69,6 +70,7 @@ scripts/send-sms.sh HDFCBK "845210 is your OTP for login. Do not share it."
 
 | Suite | Command |
 |---|---|
+| Everything JS (guards, lint, types, Jest) | `npm run verify` |
 | JS unit (Jest) | `npm test` |
 | Lint (bans `fontFamily`) | `npm run lint` |
 | Types | `npx tsc --noEmit` |

@@ -1,6 +1,7 @@
 module.exports = {
   root: true,
   extends: '@react-native',
+  ignorePatterns: ['android/**/build/', '.claude/worktrees/'],
   rules: {
     // native-theming spec: text must always render in the OS system font.
     'no-restricted-syntax': [

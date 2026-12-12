@@ -8,7 +8,10 @@
     "start": "react-native start",
     "test": "jest",
     "release": "bash scripts/release.sh",
-    "publish-release": "bash scripts/publish-release.sh"
+    "publish-release": "bash scripts/publish-release.sh",
+    "verify": "node scripts/guard.js && eslint . && tsc --noEmit && jest",
+    "verify:android": "cd android && ./gradlew :app:testDebugUnitTest",
+    "hooks": "bash scripts/install-git-hooks.sh"
   },
   "dependencies": {
     "@react-native/new-app-screen": "0.89.0",
