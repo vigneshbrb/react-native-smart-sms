@@ -1,6 +1,6 @@
-Smart SMS 1.1 (versionCode 2), arm64-v8a release build
-Source commit: c2babb2cae2a885c784e8a23ca83278cf31a9144
-Built: 2026-12-12T13:25:10Z
+Smart SMS 1.4.0 (versionCode 5), arm64-v8a release build
+Source commit: 0adfa0c9fc8f2b0277c738d1f81ebb32deceef0d
+Built: 2026-12-12T14:33:21Z
 
-SmartSMS-arm64.apk      35M  sha256 49278e0c4e079130f7c3efba17e8e427c3f08a7c0609a5eae82f3e0671eced99
-SmartSMS-arm64.apk.zip  18M  sha256 c0c17b60d57a1410e4321309713bc1656d14ba344e5b43a9c6cf916d73dd7131
+SmartSMS-arm64.apk      35M  sha256 9c7037b73ce70fd19f93f1ce152fd7d405e19d9c4a2bd0e431e7a47fca662601
+SmartSMS-arm64.apk.zip  18M  sha256 762534a599581800a9c8f9e0d6eb283043f2c7c3592306d3ccde100a03d56eff
