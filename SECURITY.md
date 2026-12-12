@@ -14,7 +14,9 @@ Those APKs are signed with `android/app/debug.keystore`, which is in this reposi
 with it that Android accepts as an update, giving it the app's SMS access and data.
 
 - Install APKs only from this repository's Releases page, or build the app yourself.
-- From 1.5.0, releases are signed with a private key. Uninstall an older app before installing it. Messages stay
+- From 1.5.0, releases are signed with a private key. Uninstall an older app before installing it.
+- A genuine APK has this signing certificate SHA-256 (check with `apksigner verify --print-certs`):
+  `289b3e09a01304dfcdc11190b6909cbfb5dd7e8f173569c7048865ae3457bd80` Messages stay
   in Android's SMS store; categories and settings are reset.
 
 ## What the app protects, and what it does not
