@@ -28,6 +28,8 @@ import {useSendTracker} from '../util/sendStatus';
 import {SimNote, SimSelector} from '../components/SimSelector';
 import {useSims} from '../util/sims';
 import {createPinch, DEFAULT_ZOOM, saveZoom, stepZoom, useZoom, ZOOM_STEPS, zoomLabel} from '../util/zoom';
+import {groupSimilar, threadRows, type Grouped, type Row} from '../util/similar';
+import {CollapsedGroup, GroupedMessage, SimilarToggle} from '../components/SimilarGroup';
 
 type Params = {threadId: number; address: string; name: string; query?: string; category?: Category | null};
 type Props = {route: {params: Params}; navigation: {goBack: () => void; navigate: (screen: string, params?: object) => void}};
@@ -74,6 +76,21 @@ export function ThreadScreen({route, navigation}: Props) {
     () => (undoable.pending.size ? msgs.data.filter(m => !undoable.pending.has(messageKey(m))) : msgs.data),
     [msgs.data, undoable.pending],
   );
+  // Runs of similar machine alerts (or identical personal ones) collapse into one card; a search hit opens them all.
+  const [expanded, setExpanded] = useState<ReadonlySet<string>>(new Set());
+  const groups = useMemo<Grouped[]>(
+    () => (query ? shown.map(message => ({kind: 'message', message})) : groupSimilar(shown, machine)),
+    [shown, machine, query],
+  );
+  const rows = useMemo(() => threadRows(groups, expanded, messageKey), [groups, expanded]);
+  const setGroupOpen = useCallback((group: Message[], open: boolean) => setExpanded(prev => {
+    const next = new Set(prev);
+    for (const m of group) {
+      if (open) next.add(messageKey(m));
+      else next.delete(messageKey(m));
+    }
+    return next;
+  }), []);
   useEffect(() => msgs.refresh(), [limit]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const sim = useSims(threadId, address, msgs.data);
@@ -219,23 +236,34 @@ export function ThreadScreen({route, navigation}: Props) {
 
       <View style={styles.flex} {...pinch.panHandlers}>
       <FlashList
-        data={shown}
+        data={rows}
         inverted
-        keyExtractor={messageKey}
+        keyExtractor={(r: Row) => r.key}
+        getItemType={(r: Row) => r.kind}
         extraData={[sel.selected, senders.length, bubbleSwipe, latestKey, sim.sims, zoom]}
         onEndReached={() => msgs.data.length >= limit && setLimit(limit + 100)}
         contentContainerStyle={styles.list}
-        renderItem={({item}) => (
-          <SendEntrance id={messageKey(item)} enter={tracker.isFresh(messageKey(item))} onEnter={tracker.entered}>
-          <MessageBubble message={item} latest={messageKey(item) === latestKey} sim={sim.dual ? sim.sims.find(s => s.subId === item.subId) : undefined} query={query} showSender={senders.length > 1} zoom={zoom} selecting={sel.active} selected={sel.selected.has(messageKey(item))}
-            onPress={() => sel.toggle(messageKey(item))} onLongPress={() => longPress(messageKey(item))}
-            onReply={canReply ? () => reply(item) : undefined}
-            swipeRight={bubbleSwipe}
-            onCopy={() => copy([item])}
-            onDelete={isDefault ? () => deleteKeys([messageKey(item)]) : undefined}
-            onRetry={() => api.retry(item.id).catch(() => ToastAndroid.show('Retry failed', ToastAndroid.SHORT))} />
-          </SendEntrance>
-        )}
+        renderItem={({item: row}) => {
+          if (row.kind === 'expanded') {
+            return <SimilarToggle hidden={row.messages.length - 1} expanded onPress={() => setGroupOpen(row.messages, false)} testID={`similar-${row.key}`} />;
+          }
+          const item = row.kind === 'message' ? row.message : row.messages[0];
+          const bubble = (
+            <SendEntrance id={messageKey(item)} enter={tracker.isFresh(messageKey(item))} onEnter={tracker.entered}>
+            <MessageBubble message={item} latest={messageKey(item) === latestKey} sim={sim.dual ? sim.sims.find(s => s.subId === item.subId) : undefined} query={query} showSender={senders.length > 1} zoom={zoom} selecting={sel.active} selected={sel.selected.has(messageKey(item))}
+              onPress={() => sel.toggle(messageKey(item))} onLongPress={() => longPress(messageKey(item))}
+              onReply={canReply ? () => reply(item) : undefined}
+              swipeRight={bubbleSwipe}
+              onCopy={() => copy([item])}
+              onDelete={isDefault ? () => deleteKeys([messageKey(item)]) : undefined}
+              onRetry={() => api.retry(item.id).catch(() => ToastAndroid.show('Retry failed', ToastAndroid.SHORT))} />
+            </SendEntrance>
+          );
+          if (row.kind === 'collapsed') {
+            return <CollapsedGroup count={row.messages.length} onExpand={() => setGroupOpen(row.messages, true)} testID={`similar-${row.key}`}>{bubble}</CollapsedGroup>;
+          }
+          return row.grouped ? <GroupedMessage>{bubble}</GroupedMessage> : bubble;
+        }}
       />
       </View>
 
