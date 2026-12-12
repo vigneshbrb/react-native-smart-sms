@@ -8,10 +8,11 @@ import app.smartsms.ml.TextModel
 
 /** Keyword intents + on-device intent model + curated templates. Offline. */
 class SmartReplyEngine(private val context: Context) {
-    fun suggest(sender: String, category: Category?, lastIncoming: String): List<String> {
+    /** [withDefaults]: fall back to generic replies when no intent matched (notification shade). */
+    fun suggest(sender: String, category: Category?, lastIncoming: String, withDefaults: Boolean = false): List<String> {
         if (!SmartReplies.eligible(sender, category)) return emptyList()
         val keyword = SmartReplies.detect(lastIncoming)
-        val model = if (keyword == null) ReplyIntent.parse(TextModel.intent(context).classify(lastIncoming)) else null
-        return SmartReplies.suggest(lastIncoming, model)
+        val model = if (keyword == null) runCatching { ReplyIntent.parse(TextModel.intent(context).classify(lastIncoming)) }.getOrNull() else null
+        return if (withDefaults) SmartReplies.suggestOrDefault(lastIncoming, model) else SmartReplies.suggest(lastIncoming, model)
     }
 }

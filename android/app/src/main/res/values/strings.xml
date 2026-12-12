@@ -9,6 +9,16 @@
     <string name="otp_copied">OTP copied</string>
     <string name="reply">Reply</string>
     <string name="mark_read">Mark as read</string>
+    <string name="delete">Delete</string>
+    <string name="reply_hint">Message %1$s</string>
+    <string name="attachment">Attachment</string>
+    <string name="not_sent_short">Not sent</string>
+    <string name="not_sent_title">Message to %1$s not sent</string>
+    <string name="not_sent_text">Tap to open and try again</string>
+    <plurals name="messages_deleted">
+        <item quantity="one">Message deleted</item>
+        <item quantity="other">%1$d messages deleted</item>
+    </plurals>
     <string name="you">You</string>
     <string name="spam_label">Spam</string>
     <string name="autofill_service_label">Smart SMS OTP</string>

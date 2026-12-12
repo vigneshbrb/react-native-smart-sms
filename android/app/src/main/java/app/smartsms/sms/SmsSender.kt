@@ -11,13 +11,15 @@ import app.smartsms.data.SmsRepository
 
 /** Sends SMS with multipart split; status updates land in [SmsStatusReceiver]. */
 class SmsSender(private val context: Context) {
-    data class Result(val uri: Uri?, val threadId: Long)
+    data class Result(val uri: Uri?, val threadId: Long, val failed: Boolean = false)
 
     /**
      * [subId]: the SIM chosen on screen. Without one (retry, notification reply, respond-via-message)
      * a retry reuses the row's SIM and a new message the conversation's last SIM, else the system default.
+     * [notifyIfNotSent]: the user is not looking at the app (notification reply), so a network failure
+     * posts a "Not sent" notification instead of failing silently. Immediate failures show in [Result.failed].
      */
-    fun send(address: String, body: String, existing: Uri? = null, subId: Int = SimChoice.NONE): Result {
+    fun send(address: String, body: String, existing: Uri? = null, subId: Int = SimChoice.NONE, notifyIfNotSent: Boolean = false): Result {
         val repo = SmsRepository(context)
         val sim = if (subId != SimChoice.NONE) subId else simFor(repo, address, existing)
         val uri = existing ?: repo.insertOutgoing(address, body, sim)
@@ -31,17 +33,19 @@ class SmsSender(private val context: Context) {
         val sent = ArrayList<PendingIntent>(n)
         val delivered = ArrayList<PendingIntent>(n)
         for (i in 0 until n) {
-            sent += status(SmsStatusReceiver.ACTION_SENT, uri, i, n)
-            delivered += status(SmsStatusReceiver.ACTION_DELIVERED, uri, i, n)
+            sent += status(SmsStatusReceiver.ACTION_SENT, uri, i, n, notifyIfNotSent)
+            delivered += status(SmsStatusReceiver.ACTION_DELIVERED, uri, i, n, false)
         }
+        var failed = false
         try {
             if (n > 1) sm.sendMultipartTextMessage(address, null, parts, sent, delivered)
             else sm.sendTextMessage(address, null, body, sent[0], delivered[0])
         } catch (t: Throwable) {
             SecureLog.e("SmsSender", "send failed", t)
+            failed = true
             uri?.let { repo.setType(it, Sms.MESSAGE_TYPE_FAILED); repo.setStatus(it, Sms.STATUS_FAILED) }
         }
-        return Result(uri, uri?.let(repo::threadIdOf) ?: -1)
+        return Result(uri, uri?.let(repo::threadIdOf) ?: -1, failed)
     }
 
     /** No screen here to explain a switch, so an unavailable SIM is not swapped for the other one. */
@@ -56,9 +60,10 @@ class SmsSender(private val context: Context) {
         return SimChoice.forRetry(active.map { it.subId }, repo.subscriptionOf(existing), fallback)
     }
 
-    private fun status(action: String, uri: Uri?, part: Int, total: Int): PendingIntent {
+    private fun status(action: String, uri: Uri?, part: Int, total: Int, notifyIfNotSent: Boolean): PendingIntent {
         val i = Intent(action, uri, context, SmsStatusReceiver::class.java)
             .putExtra(SmsStatusReceiver.EXTRA_PART, part).putExtra(SmsStatusReceiver.EXTRA_TOTAL, total)
+            .putExtra(SmsStatusReceiver.EXTRA_NOTIFY_FAIL, notifyIfNotSent)
         val req = ((uri?.lastPathSegment?.toLongOrNull() ?: 0L) * 31 + part * 2 + if (action == SmsStatusReceiver.ACTION_SENT) 0 else 1).toInt()
         return PendingIntent.getBroadcast(context, req, i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     }

@@ -19,6 +19,12 @@ class SmsStatusReceiver : BroadcastReceiver() {
                 if (last) { repo.setType(uri, Sms.MESSAGE_TYPE_SENT); repo.setStatus(uri, Sms.STATUS_PENDING) }
             } else {
                 repo.setType(uri, Sms.MESSAGE_TYPE_FAILED); repo.setStatus(uri, Sms.STATUS_FAILED)
+                // Each failing part reports; the notification has one id per thread and alerts only once.
+                if (intent.getBooleanExtra(EXTRA_NOTIFY_FAIL, false)) {
+                    repo.message(uri.lastPathSegment?.toLongOrNull() ?: -1)?.let {
+                        app.smartsms.notify.MessageNotifier.showNotSent(context, it.threadId, it.address)
+                    }
+                }
             }
             ACTION_DELIVERED -> if (last) repo.setStatus(uri, Sms.STATUS_COMPLETE)
         }
@@ -29,5 +35,6 @@ class SmsStatusReceiver : BroadcastReceiver() {
         const val ACTION_DELIVERED = "app.smartsms.SMS_DELIVERED"
         const val EXTRA_PART = "part"
         const val EXTRA_TOTAL = "total"
+        const val EXTRA_NOTIFY_FAIL = "notifyFail"
     }
 }
