@@ -1,0 +1,25 @@
+# Monthly dependency updates. React and React Native are upgraded by hand with the upgrade helper.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    ignore:
+      - dependency-name: react
+      - dependency-name: react-test-renderer
+      - dependency-name: react-native
+      - dependency-name: '@react-native/*'
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: gradle
+    directory: /android
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

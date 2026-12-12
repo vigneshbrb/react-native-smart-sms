@@ -40,9 +40,11 @@ const fullDate = (ts: number) =>
   new Date(ts).toLocaleString(undefined, {weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit'});
 
 export function ThreadScreen({route, navigation}: Props) {
-  const {threadId, address, query} = route.params;
+  const {threadId, query} = route.params;
   // A notification or search hit carries one system thread; the conversation may merge several sender IDs.
   const [conv, setConv] = useState<Thread | null>(null);
+  // The route comes from a link any app can send, so the number to reply to and call is the conversation's own.
+  const address = conv?.address ?? route.params.address;
   const name = conv?.name ?? route.params.name;
   const category = conv ? conv.category : route.params.category;
   const senders = conv?.senders ?? [address];

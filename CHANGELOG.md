@@ -4,8 +4,14 @@ Each version is published on the GitHub Releases page with the notes below. Only
 
 ## Unreleased
 
+### Security
+- A link from another app can no longer change which number a conversation replies to or calls.
+- Releases must be signed with a private key. Versions up to 1.4.0 were signed with the public Android debug key; see SECURITY.md.
+- Updated the database encryption library (SQLCipher 4.12.0 to 4.21.0) and Okio.
+
 ### Behind the scenes
-- Contributor guide, Claude Code skills and hooks, and `npm run verify`.
+- Apache-2.0 license, third-party notices and a security policy.
+- Contributor guide, Claude Code skills and hooks, `npm run verify` and pull request checks.
 
 ## 1.4.0 — 2026-12-12
 

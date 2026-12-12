@@ -17,6 +17,9 @@ product: it has no internet permission, and messages never leave the device.
 | New code that writes to the SMS store checks the default-SMS role first (`requireRole()` in modules, `RoleState` in receivers) | review |
 | Money alerts are never hidden or grouped | tests |
 
+Changing a dependency: run `npm run notices` (fails on non-permissive licenses) and commit
+`assets/THIRD_PARTY_NOTICES.txt`. Releases must be signed with the maintainer's key, never `debug.keystore`.
+
 ## Map
 
 ```
