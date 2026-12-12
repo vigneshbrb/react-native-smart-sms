@@ -3,6 +3,7 @@
 #
 #   npm run release            tests, build, copy to release/, commit
 #   npm run release -- --no-commit   same, but leave the files uncommitted
+#   npm run publish-release    after pushing: GitHub release v<version> with the CHANGELOG notes, APK and zip
 #
 # The APK and zip keep fixed names (release/SmartSMS-arm64.apk and .apk.zip), so each release replaces the last
 # one; release/BUILD.txt records the version, the source commit and checksums. The zip is for apps that refuse
@@ -33,6 +34,11 @@ fi
 SRC="$(git rev-parse --short HEAD)"
 VERSION="$(sed -n 's/.*versionName "\(.*\)".*/\1/p' android/app/build.gradle | head -1)"
 CODE="$(sed -n 's/.*versionCode \([0-9]*\).*/\1/p' android/app/build.gradle | head -1)"
+# Every release ships with notes; publish-release.sh puts this section on the GitHub release.
+if ! grep -q "^## $VERSION " CHANGELOG.md; then
+  echo "CHANGELOG.md has no \"## $VERSION\" section. Bump versionName/versionCode and write the notes first." >&2
+  exit 1
+fi
 
 echo "== Tests"
 npx jest --testPathIgnorePatterns '/.claude/' --silent
@@ -63,5 +69,5 @@ cat release/BUILD.txt
 if $COMMIT; then
   git add release/SmartSMS-arm64.apk release/SmartSMS-arm64.apk.zip release/BUILD.txt
   git commit -q -m "Release $VERSION ($SRC): APK and zip"
-  echo "== Committed $(git rev-parse --short HEAD)"
+  echo "== Committed $(git rev-parse --short HEAD). Push, then: npm run publish-release"
 fi

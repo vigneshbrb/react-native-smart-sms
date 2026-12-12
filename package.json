@@ -1,13 +1,14 @@
 {
   "name": "smart-sms",
-  "version": "0.0.1",
+  "version": "1.4.0",
   "private": true,
   "scripts": {
     "android": "react-native run-android",
     "lint": "eslint .",
     "start": "react-native start",
     "test": "jest",
-    "release": "bash scripts/release.sh"
+    "release": "bash scripts/release.sh",
+    "publish-release": "bash scripts/publish-release.sh"
   },
   "dependencies": {
     "@react-native/new-app-screen": "0.89.0",
