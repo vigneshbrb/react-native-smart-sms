@@ -1,7 +1,7 @@
 import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {Alert, KeyboardAvoidingView, Platform, ScrollView, Share, StyleSheet, Text, TextInput, ToastAndroid, View, type TextInputInstance} from 'react-native';
 import {FlashList} from '@shopify/flash-list';
-import {Appbar, Button, Dialog, IconButton, Portal} from 'react-native-paper';
+import {Appbar, Button, Dialog, IconButton, Menu, Portal} from 'react-native-paper';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import NativeSmsRole from '../native/NativeSmsRole';
 import {api, messageKey, useLive} from '../data/api';
@@ -21,12 +21,13 @@ import {haptic} from '../util/haptics';
 import {useOtpFresh} from '../util/otp';
 import {UndoSnackbar} from '../components/UndoSnackbar';
 import {callNumber, canCall} from '../util/call';
-import {useIconSize, useLargeText} from '../theme/scale';
+import {NO_FONT_CAP, useIconSize, useLargeText} from '../theme/scale';
 import {activeSwipes, useGestures} from '../util/gestures';
 import {Launch, SendEntrance, useLaunch} from '../components/SendMotion';
 import {useSendTracker} from '../util/sendStatus';
 import {SimNote, SimSelector} from '../components/SimSelector';
 import {useSims} from '../util/sims';
+import {createPinch, DEFAULT_ZOOM, saveZoom, stepZoom, useZoom, ZOOM_STEPS, zoomLabel} from '../util/zoom';
 
 type Params = {threadId: number; address: string; name: string; query?: string; category?: Category | null};
 type Props = {route: {params: Params}; navigation: {goBack: () => void; navigate: (screen: string, params?: object) => void}};
@@ -57,6 +58,9 @@ export function ThreadScreen({route, navigation}: Props) {
   const [replyTo, setReplyTo] = useState<Message>();
   const [details, setDetails] = useState<Message>();
   const input = useRef<TextInputInstance>(null);
+  const zoom = useZoom();
+  const pinch = useRef(createPinch()).current;
+  const [zoomMenu, setZoomMenu] = useState(false);
   const canReply = !machine && isDefault;
 
   // Machine senders can be a group whose new messages arrive in another member thread, so refresh on every change.
@@ -198,22 +202,32 @@ export function ThreadScreen({route, navigation}: Props) {
           {canCall(address, senders) ? (
             <BarAction icon="phone" label={`Call ${name}`} onPress={() => callNumber(address)} testID="thread-call" />
           ) : null}
+          <Menu visible={zoomMenu} onDismiss={() => setZoomMenu(false)}
+            anchor={<BarAction icon="more" label="Text size" onPress={() => setZoomMenu(true)} testID="thread-zoom-menu" />}>
+            <Menu.Item title={`Zoom in (${zoomLabel(zoom)})`} disabled={zoom >= ZOOM_STEPS[ZOOM_STEPS.length - 1]} testID="zoom-in"
+              titleMaxFontSizeMultiplier={NO_FONT_CAP} onPress={() => saveZoom(stepZoom(zoom, 1))} />
+            <Menu.Item title="Zoom out" disabled={zoom <= ZOOM_STEPS[0]} testID="zoom-out"
+              titleMaxFontSizeMultiplier={NO_FONT_CAP} onPress={() => saveZoom(stepZoom(zoom, -1))} />
+            <Menu.Item title="Reset zoom" disabled={zoom === DEFAULT_ZOOM} testID="zoom-reset"
+              titleMaxFontSizeMultiplier={NO_FONT_CAP} onPress={() => { setZoomMenu(false); saveZoom(DEFAULT_ZOOM); }} />
+          </Menu>
           {category && !large ? <View style={styles.headerTag}><CategoryTag category={category} testID="thread-category" /></View> : null}
         </Appbar.Header>
       )}
       {/* At large text the tag would squeeze the name to a few letters, so it sits under the bar. */}
       {category && large && !sel.active ? <View style={styles.belowBar}><CategoryTag category={category} testID="thread-category" /></View> : null}
 
+      <View style={styles.flex} {...pinch.panHandlers}>
       <FlashList
         data={shown}
         inverted
         keyExtractor={messageKey}
-        extraData={[sel.selected, senders.length, bubbleSwipe, latestKey, sim.sims]}
+        extraData={[sel.selected, senders.length, bubbleSwipe, latestKey, sim.sims, zoom]}
         onEndReached={() => msgs.data.length >= limit && setLimit(limit + 100)}
         contentContainerStyle={styles.list}
         renderItem={({item}) => (
           <SendEntrance id={messageKey(item)} enter={tracker.isFresh(messageKey(item))} onEnter={tracker.entered}>
-          <MessageBubble message={item} latest={messageKey(item) === latestKey} sim={sim.dual ? sim.sims.find(s => s.subId === item.subId) : undefined} query={query} showSender={senders.length > 1} selecting={sel.active} selected={sel.selected.has(messageKey(item))}
+          <MessageBubble message={item} latest={messageKey(item) === latestKey} sim={sim.dual ? sim.sims.find(s => s.subId === item.subId) : undefined} query={query} showSender={senders.length > 1} zoom={zoom} selecting={sel.active} selected={sel.selected.has(messageKey(item))}
             onPress={() => sel.toggle(messageKey(item))} onLongPress={() => longPress(messageKey(item))}
             onReply={canReply ? () => reply(item) : undefined}
             swipeRight={bubbleSwipe}
@@ -223,6 +237,7 @@ export function ThreadScreen({route, navigation}: Props) {
           </SendEntrance>
         )}
       />
+      </View>
 
       {(chips.length > 0 || replies.length > 0) && (
         <View style={[styles.chips, machine && {paddingBottom: insets.bottom + SPACE.sm}]} accessibilityLabel="Suggestions">
