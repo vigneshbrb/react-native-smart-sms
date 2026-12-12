@@ -86,8 +86,18 @@ cd android && ./gradlew assembleRelease
 ```
 
 The build fails if the merged manifest gains a network permission, a permission outside the allowed set,
-or enables backup. Signing currently uses the debug keystore; set up a release keystore before
-distributing.
+or enables backup. Without `android/keystore.properties` the build is signed with the public debug key: fine for local
+testing, but `npm run release` refuses it. Releases up to 1.4.0 were signed this way; see
+[SECURITY.md](SECURITY.md).
+
+## Security
+
+Report vulnerabilities as described in [SECURITY.md](SECURITY.md).
+
+## License
+
+[Apache-2.0](LICENSE). Licenses of the software inside the app:
+[THIRD_PARTY_NOTICES.txt](android/app/src/main/assets/THIRD_PARTY_NOTICES.txt), which also ships in the APK.
 
 ## Models
 

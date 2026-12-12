@@ -2,6 +2,7 @@
   "name": "smart-sms",
   "version": "1.4.0",
   "private": true,
+  "license": "Apache-2.0",
   "scripts": {
     "android": "react-native run-android",
     "lint": "eslint .",
@@ -11,10 +12,10 @@
     "publish-release": "bash scripts/publish-release.sh",
     "verify": "node scripts/guard.js && eslint . && tsc --noEmit && jest",
     "verify:android": "cd android && ./gradlew :app:testDebugUnitTest",
-    "hooks": "bash scripts/install-git-hooks.sh"
+    "hooks": "bash scripts/install-git-hooks.sh",
+    "notices": "node scripts/third-party-notices.js"
   },
   "dependencies": {
-    "@react-native/new-app-screen": "0.89.0",
     "@react-navigation/native": "^7.5.3",
     "@react-navigation/native-stack": "^7.21.2",
     "@shopify/flash-list": "^2.3.3",

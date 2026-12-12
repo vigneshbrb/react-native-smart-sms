@@ -9,6 +9,19 @@
    Google can reset it.
 4. Publish `store/privacy-policy.md` at a public URL.
 
+## Signing GitHub releases
+
+`npm run release` needs a private key. Create one once, keep it and its password out of git, and back both up:
+losing it means users cannot update.
+
+```bash
+keytool -genkeypair -v -keystore android/smartsms-upload.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000
+```
+
+Then create `android/keystore.properties` with `storeFile=../smartsms-upload.jks`, `storePassword`,
+`keyAlias=upload` and `keyPassword`. An app already installed from a debug-signed release must be uninstalled
+before the newly signed one will install.
+
 ## Build the bundle
 
 ```bash

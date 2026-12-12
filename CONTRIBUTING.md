@@ -54,6 +54,12 @@ npm install -g @fission-ai/openspec
 It adds `openspec/changes/<name>/` with a proposal, design, specs and tasks. Open an issue or a draft pull
 request with just that folder.
 
+## License
+
+Smart SMS is licensed under [Apache-2.0](LICENSE). What you contribute is under the same license (section 5),
+so only send work you have the right to share. If you add, remove or upgrade a dependency, run
+`npm run notices` and commit the result; copyleft licenses are rejected.
+
 ## Using Claude Code
 
 The repo is set up for it. Open the folder and accept the workspace trust prompt after reading

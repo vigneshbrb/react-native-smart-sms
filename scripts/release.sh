@@ -7,7 +7,7 @@
 #
 # The APK and zip keep fixed names (release/SmartSMS-arm64.apk and .apk.zip), so each release replaces the last
 # one; release/BUILD.txt records the version, the source commit and checksums. The zip is for apps that refuse
-# .apk attachments. Signing is whatever android/app/build.gradle picks (upload key if present, else debug).
+# .apk attachments. Needs android/keystore.properties: a debug-signed APK is refused.
 # Both files are stored in Git LFS (see .gitattributes), so clones only fetch the release they check out.
 set -euo pipefail
 
@@ -40,6 +40,12 @@ if ! grep -q "^## $VERSION " CHANGELOG.md; then
   exit 1
 fi
 
+# Checked again on the built APK; this just fails before the slow build.
+if [[ ! -f android/keystore.properties ]]; then
+  echo "No android/keystore.properties: the build would be signed with the public debug key. See store/RELEASE.md." >&2
+  exit 1
+fi
+
 echo "== Tests"
 npx jest --testPathIgnorePatterns '/.claude/' --silent
 (cd android && ./gradlew :app:testDebugUnitTest -q)
@@ -48,6 +54,7 @@ echo "== Building release APK $VERSION ($SRC)"
 (cd android && ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a -q)
 APK=android/app/build/outputs/apk/release/app-release.apk
 [[ -f "$APK" ]] || { echo "No APK at $APK" >&2; exit 1; }
+bash scripts/check-signing.sh "$APK"
 
 mkdir -p release
 OUT=release/SmartSMS-arm64.apk

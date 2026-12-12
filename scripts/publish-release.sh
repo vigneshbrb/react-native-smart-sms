@@ -40,6 +40,7 @@ if ! $NOTES_ONLY; then
     echo "release/BUILD.txt is not a $VERSION build. Run npm run release first." >&2
     exit 1
   fi
+  bash scripts/check-signing.sh "$APK"
 fi
 if ! git branch -r --contains "$TARGET" | grep -q .; then
   echo "Commit ${TARGET:0:7} is not on GitHub yet. Push it first." >&2
