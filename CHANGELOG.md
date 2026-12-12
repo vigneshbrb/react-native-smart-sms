@@ -2,6 +2,11 @@
 
 Each version is published on the GitHub Releases page with the notes below. Only the latest release has a download: an arm64 APK, plus a zip for apps that refuse `.apk` attachments. `npm run release` builds and commits the APK; `npm run publish-release` creates the GitHub release from the matching section here. Add a section for a new version before running them.
 
+## Unreleased
+
+### Behind the scenes
+- Contributor guide, Claude Code skills and hooks, and `npm run verify`.
+
 ## 1.4.0 — 2026-12-12
 
 Money alerts you can trust: bank messages are never hidden, and a second charge is called out.
