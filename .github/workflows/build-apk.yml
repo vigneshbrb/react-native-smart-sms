@@ -1,0 +1,101 @@
+# Builds the release APK (arm64) and a zip of it.
+# - Every pull request update: uploaded as a workflow artifact, and the PR gets a comment with the download link.
+# - Every merge into main: also published as a GitHub pre-release, downloadable without signing in.
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-apk-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write        # create releases on main
+  pull-requests: write   # comment the download link on PRs
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Install JS dependencies
+        run: npm ci
+
+      - name: Name the build
+        id: meta
+        run: |
+          version=$(grep -m1 -oP 'versionName "\K[^"]+' android/app/build.gradle)
+          sha=$(git rev-parse --short=7 HEAD)
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            sha=$(git rev-parse --short=7 "${{ github.event.pull_request.head.sha }}")
+          fi
+          name="SmartSMS-${version}-arm64-${sha}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      # Signed with android/app/debug.keystore (committed), the same key as local builds,
+      # so each build installs over the previous one.
+      - name: Build release APK
+        working-directory: android
+        run: ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon
+
+      - name: Package APK and zip
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/release/app-release.apk "out/${{ steps.meta.outputs.name }}.apk"
+          (cd out && zip -9 -q "${{ steps.meta.outputs.name }}.apk.zip" "${{ steps.meta.outputs.name }}.apk")
+          ls -la out
+
+      - name: Upload artifact
+        id: artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.meta.outputs.name }}
+          path: out/*
+          retention-days: 30
+
+      - name: Comment download link on the PR
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          body="**APK build for ${{ steps.meta.outputs.sha }}**: [download ${{ steps.meta.outputs.name }} (APK + zip)](${{ steps.artifact.outputs.artifact-url }})
+          <sub>Requires being signed in to GitHub. Kept for 30 days.</sub>"
+          gh pr comment "${{ github.event.pull_request.number }}" --edit-last --body "$body" \
+            || gh pr comment "${{ github.event.pull_request.number }}" --body "$body"
+
+      - name: Publish pre-release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v${{ steps.meta.outputs.version }}-${{ steps.meta.outputs.sha }}"
+          # A re-run of the same commit replaces the files on its existing release.
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" out/* --clobber
+            exit 0
+          fi
+          gh release create "$tag" out/* \
+            --target "$GITHUB_SHA" \
+            --prerelease \
+            --title "Smart SMS ${{ steps.meta.outputs.version }} (${{ steps.meta.outputs.sha }})" \
+            --notes "Automatic build of main at ${GITHUB_SHA}. Arm64 APK, signed with the repo's debug key (installs over earlier builds)."
