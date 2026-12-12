@@ -2,7 +2,11 @@
 
 Each version is published on the GitHub Releases page with the notes below. Only the latest release has a download: an arm64 APK, plus a zip for apps that refuse `.apk` attachments. `npm run release` builds and commits the APK; `npm run publish-release` creates the GitHub release from the matching section here. Add a section for a new version before running them.
 
-## Unreleased
+## 1.5.0 — 2026-12-12
+
+Signed with a private key, and safer replies.
+
+**Before installing:** if you have version 1.4.0 or earlier, uninstall it first. Your messages stay on the phone; categories and app settings reset.
 
 ### Security
 - A link from another app can no longer change which number a conversation replies to or calls.
