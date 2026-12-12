@@ -1,4 +1,4 @@
-appId: app.smartsms
+appId: app.hushms
 # Needs 3 unread messages from 5550000001..3 (injected by run.sh).
 ---
 - launchApp

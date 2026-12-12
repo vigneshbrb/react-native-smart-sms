@@ -1,22 +1,22 @@
-appId: app.smartsms
+appId: app.hushms
 ---
 - launchApp
 - tapOn: "Start chat"
 - tapOn: "To: phone number"
 - inputText: "5551112222"
 - tapOn: "Text message"
-- inputText: "Hello from Smart SMS"
+- inputText: "Hello from HushMS"
 - tapOn: "Send"
-- assertVisible: "Hello from Smart SMS"
+- assertVisible: "Hello from HushMS"
 - assertVisible: "Sent|Delivered|Sending…"
-- longPressOn: "Hello from Smart SMS"
+- longPressOn: "Hello from HushMS"
 - assertVisible: "1 selected"
 - tapOn: "Delete"
 - assertVisible: "Delete 1 message?"
 - tapOn:
     text: "Delete"
     index: 1
-- assertNotVisible: "Hello from Smart SMS"
+- assertNotVisible: "Hello from HushMS"
 - pressKey: back
 - tapOn: "Search messages"
 - inputText: "dinner"

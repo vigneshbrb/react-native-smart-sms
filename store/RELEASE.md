@@ -3,11 +3,11 @@
 ## One-time setup (you)
 
 1. Create a Google Play developer account at play.google.com/console ($25, ID verification).
-2. Create the app: name "Smart SMS", default language, App, Free.
+2. Create the app: name "HushMS", default language, App, Free.
 3. Keep the upload key safe: `smartsms-upload.jks` + `keystore.properties` (sent to you separately, never in git).
    Put both in `android/` locally. Play App Signing holds the real app-signing key; if you lose the upload key,
    Google can reset it.
-4. Publish `store/privacy-policy.md` at a public URL.
+4. Privacy policy URL: https://github.com/vigneshbrb/react-native-smart-sms/blob/main/store/privacy-policy.md
 
 ## Signing GitHub releases
 
@@ -32,6 +32,11 @@ Output: `android/app/build/outputs/bundle/release/app-release.aab`. The build fa
 network permission or a permission outside the allowed set.
 
 Before each new upload, raise `versionCode` (and `versionName`) in `android/app/build.gradle`.
+
+Package name: `app.hushms`. An app's package name can never change after the first upload.
+
+**Internal testing first:** Testing → Internal testing → create a release, upload the `.aab`, add your own Google
+account as a tester, and open the opt-in link on the phone.
 
 ## Play Console steps
 

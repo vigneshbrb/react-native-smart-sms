@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Smart SMS</string>
+    <string name="app_name">HushMS</string>
     <string name="channel_otp">One-time passwords</string>
     <string name="channel_otp_desc">Highlighted alerts for verification codes</string>
     <string name="channel_messages">Messages</string>
@@ -22,7 +22,7 @@
     <string name="you">You</string>
     <string name="spam_label">Spam</string>
     <string name="duplicate_subtext">Possible duplicate</string>
-    <string name="autofill_service_label">Smart SMS OTP</string>
+    <string name="autofill_service_label">HushMS OTP</string>
     <string name="autofill_otp_label">OTP %1$s from SMS</string>
     <string name="channel_held">Held during Do Not Disturb</string>
     <string name="channel_held_desc">Silent messages from people not on your allowed list</string>

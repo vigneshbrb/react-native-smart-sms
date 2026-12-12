@@ -1,4 +1,4 @@
-appId: app.smartsms
+appId: app.hushms
 ---
 - launchApp
 - tapOn: {id: "chip-OTP"}

@@ -1,5 +1,5 @@
 # Pre-step (run.sh): adb emu sms send 5551234567 "Are you coming for dinner tonight?"
-appId: app.smartsms
+appId: app.hushms
 ---
 - launchApp
 - tapOn: "5551234567"

@@ -16,7 +16,7 @@ import app.smartsms.core.SecureLog
  * confirm the clip is still ours; if the OS blocks the read, it leaves the clipboard unchanged.
  */
 object ClipboardOtp {
-    const val LABEL = "Smart SMS OTP"
+    const val LABEL = "HushMS OTP"
     const val CLEAR_MS = 60_000L
     private val handler = Handler(Looper.getMainLooper())
     private var pending: Runnable? = null

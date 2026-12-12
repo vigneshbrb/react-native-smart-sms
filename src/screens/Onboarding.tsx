@@ -12,7 +12,7 @@ type Step = {key: 'role' | 'notifications' | 'contacts'; icon: IconName; title: 
 
 /** Order per spec app-permissions: SMS role, notifications, contacts. Each with a one-line reason. */
 const STEPS: Step[] = [
-  {key: 'role', icon: 'sms', title: 'Make Smart SMS your SMS app', why: 'Needed to receive, send and organise your messages. Your messages stay on this phone.', cta: 'Set as default'},
+  {key: 'role', icon: 'sms', title: 'Make HushMS your SMS app', why: 'Needed to receive, send and organise your messages. Your messages stay on this phone.', cta: 'Set as default'},
   {key: 'notifications', icon: 'bell', title: 'Allow notifications', why: 'So OTPs and new messages show up instantly in the notification bar.', cta: 'Allow'},
   {key: 'contacts', icon: 'person', title: 'Show contact names', why: 'Used only on this phone to show names and photos instead of numbers.', cta: 'Allow'},
 ];

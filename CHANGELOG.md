@@ -2,6 +2,14 @@
 
 Each version is published on the GitHub Releases page with the notes below. Only the latest release has a download: an arm64 APK, plus a zip for apps that refuse `.apk` attachments. `npm run release` builds and commits the APK; `npm run publish-release` creates the GitHub release from the matching section here. Add a section for a new version before running them.
 
+## 1.5.1 — 2026-12-12
+
+A new name and icon: Smart SMS is now HushMS.
+
+### Improved
+- Renamed to HushMS. The Android package is now `app.hushms`, so it installs next to an older Smart SMS instead of updating it. Set HushMS as your default SMS app, then remove the old one. Your messages stay on the phone; category corrections and settings do not carry over.
+- New icon: a privacy shield holding two conversation bubbles. It takes your launcher's shape, follows themed icons, and has dark-mode colors. The notification icon matches.
+
 ## 1.5.0 — 2026-12-12
 
 Signed with a private key, and safer replies.
