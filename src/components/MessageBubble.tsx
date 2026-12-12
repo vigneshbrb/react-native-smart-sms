@@ -122,38 +122,48 @@ export const MessageBubble = React.memo(function Bubble({message: m, query, onLo
   // action and the TalkBack "Select" action (and a bubble without text keeps its long press).
   const textSelectable = !!m.body && !selecting;
 
+  const shell = {
+    accessibilityState: selecting ? {selected} : undefined,
+    accessibilityHint: selecting ? 'Toggles selection.' : `Long press to select.${side ? ` Swipe right to ${swipeRight}.` : ''}`,
+    accessibilityActions: bubbleActions({selecting, selected, reply: !!onReply, copy: !!onCopy && !!m.body, del: !!onDelete, swipeRight}),
+    onAccessibilityAction: onAction,
+    accessibilityLabel: `${mine ? (m.autoReply ? 'You, auto-reply' : 'You') : showSender ? `From ${m.address}` : 'Received'}: ${m.body}. ${shortTime(m.date)}. ${STATE_LABEL[m.state]}${sim ? `. ${simLabel(sim)}` : ''}`,
+    style: [styles.bubble, {backgroundColor: bg}, mine ? styles.mine : styles.theirs],
+  };
+  const content = (
+    <>
+      {m.images.map(uri => (
+        <Image key={uri} source={{uri}} style={styles.image} resizeMode="cover" accessibilityLabel="MMS image" />
+      ))}
+      {!!m.body && (
+        <Text style={[zoomed(TYPE.bodyLarge, zoom), {color: fg}]} selectable={textSelectable}>
+          {renderBody()}
+        </Text>
+      )}
+      {otp && (
+        <Button
+          mode="contained-tonal"
+          icon={({color}) => <Icon name="copy" size={iconSize(18)} color={color} />}
+          onPress={() => copyOtp(otp.code)}
+          accessibilityLabel={`Copy code ${otp.code}`}
+          style={styles.otpButton}
+          contentStyle={styles.otpButtonContent}>
+          Copy {otp.code}
+        </Button>
+      )}
+    </>
+  );
+
   return (
     <Swipeable disabled={selecting || !side} threshold={64} maxTravel={80} testID={`bubble-${m.id}`} right={side}>
     <View style={[styles.wrap, mine ? styles.right : styles.left, selected && {backgroundColor: scheme.secondaryContainer}]}>
-      <Pressable
-        onPress={selecting ? onPress : undefined}
-        onLongPress={textSelectable ? undefined : onLongPress}
-        accessibilityState={selecting ? {selected} : undefined}
-        accessibilityHint={selecting ? 'Toggles selection.' : `Long press to select.${side ? ` Swipe right to ${swipeRight}.` : ''}`}
-        accessibilityActions={bubbleActions({selecting, selected, reply: !!onReply, copy: !!onCopy && !!m.body, del: !!onDelete, swipeRight})}
-        onAccessibilityAction={onAction}
-        accessibilityLabel={`${mine ? (m.autoReply ? 'You, auto-reply' : 'You') : showSender ? `From ${m.address}` : 'Received'}: ${m.body}. ${shortTime(m.date)}. ${STATE_LABEL[m.state]}${sim ? `. ${simLabel(sim)}` : ''}`}
-        style={[styles.bubble, {backgroundColor: bg}, mine ? styles.mine : styles.theirs]}>
-        {m.images.map(uri => (
-          <Image key={uri} source={{uri}} style={styles.image} resizeMode="cover" accessibilityLabel="MMS image" />
-        ))}
-        {!!m.body && (
-          <Text style={[zoomed(TYPE.bodyLarge, zoom), {color: fg}]} selectable={textSelectable}>
-            {renderBody()}
-          </Text>
-        )}
-        {otp && (
-          <Button
-            mode="contained-tonal"
-            icon={({color}) => <Icon name="copy" size={iconSize(18)} color={color} />}
-            onPress={() => copyOtp(otp.code)}
-            accessibilityLabel={`Copy code ${otp.code}`}
-            style={styles.otpButton}
-            contentStyle={styles.otpButtonContent}>
-            Copy {otp.code}
-          </Button>
-        )}
-      </Pressable>
+      {textSelectable ? (
+        // A Pressable here would claim the JS touch responder, and the root view then keeps the long press away
+        // from the native TextView, so no selection handles appear. A plain accessible View leaves it alone.
+        <View accessible {...shell}>{content}</View>
+      ) : (
+        <Pressable onPress={selecting ? onPress : undefined} onLongPress={onLongPress} {...shell}>{content}</Pressable>
+      )}
       <Pressable onLongPress={onLongPress} onPress={selecting ? onPress : undefined} accessible={false} style={[styles.meta, mine && styles.metaRight]}>
         {sim && (
           <View style={[styles.sim, {borderColor: scheme.outline}]} testID={`sim-badge-${m.id}`}
